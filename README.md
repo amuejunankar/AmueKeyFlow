@@ -61,7 +61,7 @@ import/export are all built in.
 - **Caffeine** — one switch keeps the display and the computer awake while it is on, so
   long recordings, calls and downloads never get interrupted by the screensaver or sleep.
   It lives on the dashboard and in the tray menu, and the choice survives a restart.
-- **System tray** — closing the window keeps the engine running; tray menu exposes
+- **System tray** — the icon stays while the app runs and the tray menu exposes
   enable/disable, pause/resume, profile switching, Caffeine, settings and exit.
 - **Per-user startup** — `HKCU\…\Run` entry, no administrator rights, no duplicates,
   optional "start minimized to tray".
@@ -96,7 +96,7 @@ python main.py
 ```
 
 The app starts minimized only if you configured it to; otherwise the dashboard opens.
-Closing the window keeps it in the tray. Exit from the tray menu.
+Minimise to the tray with **Settings → Minimize to tray**; closing the window exits.
 
 > The keyboard hook is per-session and does **not** require administrator rights for
 > normal desktop applications. Elevated windows are covered in
