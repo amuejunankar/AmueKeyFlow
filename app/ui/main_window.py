@@ -27,17 +27,6 @@ from app.ui.voice_fx import VoiceFxPage
 
 log = logging.getLogger(__name__)
 
-PAGE_ORDER = [
-    "dashboard",
-    "mapper",
-    "tester",
-    "voice",
-    "profiles",
-    "activity",
-    "tools",
-    "settings",
-]
-
 #: DwmSetWindowAttribute ids for the native caption bar (Windows 10/11).
 _DWMWA_USE_IMMERSIVE_DARK_MODE = 20
 _DWMWA_CAPTION_COLOR = 35
@@ -50,7 +39,7 @@ class MainWindow(QWidget):
         self.controller = controller
         self.setWindowTitle(APP_NAME)
         self.setWindowIcon(app_icon(128))
-        self.setMinimumSize(1020, 660)
+        self.setMinimumSize(960, 640)
         self.resize(1240, 820)
         self._allow_close = False
         self._tray_hint_shown = False
@@ -77,18 +66,20 @@ class MainWindow(QWidget):
         content_layout.addWidget(self.topbar)
 
         self.stack = QStackedWidget()
-        self.pages: dict[str, QWidget] = {
-            "dashboard": DashboardPage(controller),
-            "mapper": KeyMapperPage(controller),
-            "tester": KeyTesterPage(controller),
-            "voice": VoiceFxPage(controller),
-            "profiles": ProfilesPage(controller),
-            "activity": ActivityPage(controller),
-            "tools": ToolsPage(controller),
-            "settings": SettingsPage(controller),
+        # Pages are built the first time they are opened.  Constructing all
+        # eight up front cost startup time and kept a large widget tree (and
+        # its timers) resident for pages nobody had visited yet.
+        self._page_factories = {
+            "dashboard": DashboardPage,
+            "mapper": KeyMapperPage,
+            "tester": KeyTesterPage,
+            "voice": VoiceFxPage,
+            "profiles": ProfilesPage,
+            "activity": ActivityPage,
+            "tools": ToolsPage,
+            "settings": SettingsPage,
         }
-        for key in PAGE_ORDER:
-            self.stack.addWidget(self.pages[key])
+        self.pages: dict[str, QWidget] = {}
         content_layout.addWidget(self.stack, 1)
         root.addWidget(content, 1)
 
@@ -114,10 +105,19 @@ class MainWindow(QWidget):
         dialog.exec()
 
     # -- navigation --------------------------------------------------------
+    def _page(self, key: str) -> QWidget:
+        """Return a page, building it on first visit."""
+        page = self.pages.get(key)
+        if page is None:
+            page = self._page_factories[key](self.controller)
+            self.pages[key] = page
+            self.stack.addWidget(page)
+        return page
+
     def navigate(self, key: str) -> None:
-        if key not in self.pages:
+        if key not in self._page_factories:
             return
-        page = self.pages[key]
+        page = self._page(key)
         self.stack.setCurrentWidget(page)
         self.current_page_key = key
         self.sidebar.set_active(key)
@@ -154,13 +154,11 @@ class MainWindow(QWidget):
         self.setWindowTitle(" ".join(parts))
 
     def refresh_all_pages(self) -> None:
-        for key, page in self.pages.items():
-            if key == self.current_page_key:
-                continue
-            try:
-                page.refresh()
-            except Exception:  # pragma: no cover
-                log.exception("Refreshing %s failed", key)
+        """Refresh the visible page; hidden pages refresh when next shown.
+
+        Every page already refreshes in ``on_shown``, so rebuilding hidden
+        widget trees here only wasted time on profile and theme changes.
+        """
         self.refresh_current_page()
 
     # -- window ------------------------------------------------------------
@@ -178,8 +176,6 @@ class MainWindow(QWidget):
                 # finished handling it, otherwise Windows keeps the taskbar entry.
                 QTimer.singleShot(0, self.hide)
             self._apply_native_frame()
-        elif event.type() == QEvent.ActivationChange:
-            self.sidebar.update()
 
     def showEvent(self, event):  # noqa: N802
         super().showEvent(event)

@@ -99,6 +99,15 @@ class TopBar(QWidget):
         self.pause_button.clicked.connect(self.pause_clicked.emit)
         layout.addWidget(self.pause_button)
 
+    # -- responsive --------------------------------------------------------
+    def resizeEvent(self, event):  # noqa: N802
+        super().resizeEvent(event)
+        width = self.width()
+        text = "Search" if width < 760 else "Search  ·  Ctrl K"
+        if self.search_button.text() != text:
+            self.search_button.setText(text)
+        self.mappings_label.setVisible(width >= 620)
+
     # -- state -------------------------------------------------------------
     def set_page(self, title: str, subtitle: str) -> None:
         self.title_label.setText(title)

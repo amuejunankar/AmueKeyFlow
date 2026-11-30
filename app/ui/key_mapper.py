@@ -37,27 +37,31 @@ class KeyMapperPage(BasePage):
         self._scope_override_id: str | None = None
         self._scope_guard = False
         self._toggle_guard = False
+        self._compact: bool | None = None
 
         toolbar = QHBoxLayout()
         toolbar.setSpacing(10)
         self.scope = QComboBox()
-        self.scope.setFixedWidth(232)
+        self.scope.setMinimumWidth(160)
+        self.scope.setMaximumWidth(232)
         self.scope.setToolTip("Profile-wide mappings or one app's override")
         self.scope.currentIndexChanged.connect(self._on_scope_changed)
         toolbar.addWidget(self.scope)
         self.search = QLineEdit()
-        self.search.setPlaceholderText("Search mappings, keys or outputs…")
+        self.search.setPlaceholderText("Search mappings or keys…")
         self.search.setClearButtonEnabled(True)
-        self.search.setFixedWidth(320)
+        self.search.setMinimumWidth(150)
+        self.search.setMaximumWidth(320)
         self.search.textChanged.connect(self._render)
-        toolbar.addWidget(self.search)
+        toolbar.addWidget(self.search, 1)
 
         self.filter = QComboBox()
         self.filter.addItem("All mappings", "all")
         self.filter.addItem("Enabled", "enabled")
         self.filter.addItem("Disabled", "disabled")
         self.filter.addItem("Conflicts", "conflicts")
-        self.filter.setFixedWidth(150)
+        self.filter.setMinimumWidth(120)
+        self.filter.setMaximumWidth(160)
         self.filter.currentIndexChanged.connect(self._render)
         toolbar.addWidget(self.filter)
         toolbar.addStretch(1)
@@ -219,6 +223,19 @@ class KeyMapperPage(BasePage):
         index = self.filter.findData("conflicts")
         if index >= 0:
             self.filter.setCurrentIndex(index)
+
+    # -- responsive --------------------------------------------------------
+    def resizeEvent(self, event):  # noqa: N802
+        super().resizeEvent(event)
+        compact = self.width() < 880
+        if compact == self._compact:
+            return
+        self._compact = compact
+        self.count_label.setVisible(not compact)
+        self.add_button.setText("Add" if compact else "Add New Mapping")
+        self.scope.setMaximumWidth(196 if compact else 232)
+        self.filter.setMaximumWidth(132 if compact else 160)
+        self.search.setPlaceholderText("Search…" if compact else "Search mappings or keys…")
 
     def refresh(self) -> None:
         self._populate_scopes()

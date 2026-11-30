@@ -61,7 +61,7 @@ class EmptyState(QWidget):
         self.description.setProperty("muted", True)
         self.description.setAlignment(Qt.AlignCenter)
         self.description.setWordWrap(True)
-        self.description.setMinimumWidth(420)
+        self.description.setMinimumWidth(240)
         self.description.setMaximumWidth(470)
         policy = self.description.sizePolicy()
         policy.setHeightForWidth(True)

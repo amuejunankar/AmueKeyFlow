@@ -108,7 +108,8 @@ class ActivityPage(BasePage):
         self.search = QLineEdit()
         self.search.setPlaceholderText("Search activity…")
         self.search.setClearButtonEnabled(True)
-        self.search.setFixedWidth(300)
+        self.search.setMinimumWidth(180)
+        self.search.setMaximumWidth(300)
         self.search.textChanged.connect(lambda _: self.refresh())
         toolbar.addWidget(self.search)
         toolbar.addStretch(1)
@@ -158,7 +159,7 @@ class ActivityPage(BasePage):
             if widget is not None:
                 widget.deleteLater()
 
-        entries = self.controller.activity.entries(limit=200, search=self.search.text().strip())
+        entries = self.controller.activity.entries(limit=120, search=self.search.text().strip())
         self.empty.setVisible(not entries)
         self.scroll.setVisible(bool(entries))
         if not entries:

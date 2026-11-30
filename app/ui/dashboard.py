@@ -47,21 +47,18 @@ class DashboardPage(ScrollPage):
         self.whats_new_card = self._build_whats_new()
         self.layout_main.addWidget(self.whats_new_card)
 
-        stats = QGridLayout()
-        stats.setSpacing(16)
+        self._layout_state: tuple[int, bool] | None = None
+        self.stats_grid = QGridLayout()
+        self.stats_grid.setSpacing(16)
         self.total_card = StatCard("Mappings", "keyboard")
         self.profile_card = StatCard("Active profile", "profiles")
         self.status_card = StatCard("Status", "power")
         self.fired_card = StatCard("Fired today", "activity")
-        for index, card in enumerate(
-            (self.total_card, self.profile_card, self.status_card, self.fired_card)
-        ):
-            stats.addWidget(card, 0, index)
-            stats.setColumnStretch(index, 1)
-        self.layout_main.addLayout(stats)
+        self.stat_cards = (self.total_card, self.profile_card, self.status_card, self.fired_card)
+        self.layout_main.addLayout(self.stats_grid)
 
-        columns = QHBoxLayout()
-        columns.setSpacing(18)
+        self.columns_grid = QGridLayout()
+        self.columns_grid.setSpacing(18)
 
         self.recent_card = SectionCard("Recent mappings", "Last created or edited")
         self.create_button = make_button("New mapping", "primary", "plus")
@@ -77,9 +74,10 @@ class DashboardPage(ScrollPage):
         self.recent_empty.action.clicked.connect(self.controller.create_mapping)
         self.recent_body.addWidget(self.recent_empty)
         self.recent_card.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
-        columns.addWidget(self.recent_card, 3)
 
-        side = QVBoxLayout()
+        self.side_widget = QWidget()
+        side = QVBoxLayout(self.side_widget)
+        side.setContentsMargins(0, 0, 0, 0)
         side.setSpacing(16)
         engine_card = SectionCard("Engine", "Live status")
         self.engine_pill = Pill("STARTING", "muted", compact=True)
@@ -119,15 +117,58 @@ class DashboardPage(ScrollPage):
         caffeine_card.body.addWidget(caffeine_row)
         side.addWidget(caffeine_card, 0, Qt.AlignTop)
         side.addStretch(1)
-        columns.addLayout(side, 1)
 
-        self.layout_main.addLayout(columns, 1)
+        self.layout_main.addLayout(self.columns_grid, 1)
+        self._relayout()
 
-        # Keeps "Last fired 3m ago" honest while the window sits open.
+        # Keeps "Last fired 3m ago" honest while the page is on screen.
         self._fired_timer = QTimer(self)
         self._fired_timer.setInterval(15000)
         self._fired_timer.timeout.connect(self._tick_last_fired)
+
+    # -- responsive layout -------------------------------------------------
+    def _relayout(self) -> None:
+        """Reflow the stats and columns for the space this page actually has."""
+        width = self.width()
+        stats_columns = 4 if width >= 880 else 2
+        stacked = width < 780
+        state = (stats_columns, stacked)
+        if state == self._layout_state:
+            return
+        self._layout_state = state
+
+        for card in self.stat_cards:
+            self.stats_grid.removeWidget(card)
+        for index, card in enumerate(self.stat_cards):
+            self.stats_grid.addWidget(card, index // stats_columns, index % stats_columns)
+        for column in range(4):
+            self.stats_grid.setColumnStretch(column, 1 if column < stats_columns else 0)
+
+        self.columns_grid.removeWidget(self.recent_card)
+        self.columns_grid.removeWidget(self.side_widget)
+        if stacked:
+            self.columns_grid.addWidget(self.recent_card, 0, 0, 1, 2)
+            self.columns_grid.addWidget(self.side_widget, 1, 0, 1, 2)
+            self.columns_grid.setColumnStretch(0, 1)
+            self.columns_grid.setColumnStretch(1, 0)
+        else:
+            self.columns_grid.addWidget(self.recent_card, 0, 0)
+            self.columns_grid.addWidget(self.side_widget, 0, 1)
+            self.columns_grid.setColumnStretch(0, 3)
+            self.columns_grid.setColumnStretch(1, 1)
+
+    def resizeEvent(self, event):  # noqa: N802
+        super().resizeEvent(event)
+        self._relayout()
+
+    def showEvent(self, event):  # noqa: N802
+        super().showEvent(event)
         self._fired_timer.start()
+        self._relayout()
+
+    def hideEvent(self, event):  # noqa: N802
+        self._fired_timer.stop()
+        super().hideEvent(event)
 
     # -- what's new --------------------------------------------------------
     def _build_whats_new(self) -> SectionCard:

@@ -261,7 +261,10 @@ class _StatusCard(QFrame):
         layout.addStretch(1)
 
     def set_state(self, running: bool, enabled: bool, paused: bool, emergency: bool) -> None:
-        self._running, self._enabled, self._paused, self._emergency = running, enabled, paused, emergency
+        state = (running, enabled, paused, emergency)
+        if state == (self._running, self._enabled, self._paused, self._emergency):
+            return
+        self._running, self._enabled, self._paused, self._emergency = state
         if emergency:
             self._title.setText("Emergency stop")
             self._subtitle.setText("Keyboard restored")

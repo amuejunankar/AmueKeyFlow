@@ -88,11 +88,11 @@ class ToolsPage(QWidget):
             "duplicates": DuplicatesTool,
         }
 
+        # Each utility is built when its row is picked, so opening Tools does
+        # not create ten widget trees (and their polling timers) at once.
+        self._factories = factories
         self.pages: dict[str, QWidget] = {}
         for key, label in TOOLS:
-            page = factories[key](controller)
-            self.pages[key] = page
-            self.stack.addWidget(page)
             item = QListWidgetItem(label)
             item.setData(Qt.UserRole, key)
             self.list.addItem(item)
@@ -100,12 +100,23 @@ class ToolsPage(QWidget):
         self.list.currentRowChanged.connect(self._on_row_changed)
         self.list.setCurrentRow(0)
 
+    def _tool(self, key: str) -> QWidget | None:
+        page = self.pages.get(key)
+        if page is None:
+            factory = self._factories.get(key)
+            if factory is None:
+                return None
+            page = factory(self.controller)
+            self.pages[key] = page
+            self.stack.addWidget(page)
+        return page
+
     def _on_row_changed(self, row_index: int) -> None:
         if row_index < 0:
             return
         item = self.list.item(row_index)
         key = item.data(Qt.UserRole)
-        page = self.pages.get(key)
+        page = self._tool(key)
         if page is None:
             return
         self.stack.setCurrentWidget(page)

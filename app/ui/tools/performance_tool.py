@@ -145,15 +145,22 @@ class PerformanceTool(ScrollPage):
         if self._gpu_worker is None:
             worker = _GpuWorker(self)
             worker.value.connect(self._on_gpu)
+            # Stopped workers are dropped on hide; delete them once they exit
+            # instead of leaving a thread object per visit behind.
+            worker.finished.connect(worker.deleteLater)
             self._gpu_worker = worker
             worker.start()
         elif not self._gpu_worker.isRunning():
             self._gpu_worker.start()
 
     def hideEvent(self, event):  # noqa: N802
-        # The sampler keeps running: one PowerShell call can outlive the page,
-        # and stopping it here would block the UI. It is joined on quit.
+        # Stop polling and let the GPU thread exit on its own: waiting here
+        # would block the UI while a PowerShell call finishes.
         self._timer.stop()
+        worker = self._gpu_worker
+        if worker is not None and worker.isRunning():
+            worker.stop()
+        self._gpu_worker = None
         super().hideEvent(event)
 
     def _stop_gpu(self) -> None:

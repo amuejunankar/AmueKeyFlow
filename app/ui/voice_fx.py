@@ -432,11 +432,21 @@ class VoiceFxPage(ScrollPage):
         self._apply_timer.setInterval(140)
         self._apply_timer.timeout.connect(self._apply_audio_settings)
 
+        # Polls the audio meter at ~12 Hz, but only while this page is on
+        # screen; a hidden page should not wake the CPU twenty times a second.
         self._timer = QTimer(self)
         self._timer.setInterval(80)
         self._timer.timeout.connect(self._poll)
-        self._timer.start()
         self._building = False
+
+    def showEvent(self, event):  # noqa: N802
+        super().showEvent(event)
+        self._timer.start()
+        self._poll()
+
+    def hideEvent(self, event):  # noqa: N802
+        self._timer.stop()
+        super().hideEvent(event)
 
     # -- builders ----------------------------------------------------------
     def _section(self, title: str, subtitle: str) -> SectionCard:
@@ -536,14 +546,16 @@ class VoiceFxPage(ScrollPage):
         card = self._section("Microphone & output", "Where the voice comes from and goes")
 
         self.input_combo = QComboBox()
-        self.input_combo.setFixedWidth(340)
+        self.input_combo.setMinimumWidth(200)
+        self.input_combo.setMaximumWidth(360)
         self.input_combo.currentIndexChanged.connect(self._on_input_changed)
         card.body.addWidget(
             SettingRow("Microphone", "The device that is processed.", self.input_combo)
         )
 
         self.output_combo = QComboBox()
-        self.output_combo.setFixedWidth(340)
+        self.output_combo.setMinimumWidth(200)
+        self.output_combo.setMaximumWidth(360)
         self.output_combo.currentIndexChanged.connect(self._on_output_changed)
         card.body.addWidget(
             SettingRow(
