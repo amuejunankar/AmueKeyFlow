@@ -101,7 +101,9 @@ class MainWindow(QWidget):
 
         self._restore_geometry()
         self.sidebar.set_collapsed(
-            bool(self._settings.value("window/sidebar_collapsed", False)),
+            # QSettings stores booleans as the strings "true"/"false", and
+            # bool("false") is True, so the type has to be requested.
+            bool(self._settings.value("window/sidebar_collapsed", False, type=bool)),
         )
 
     def show_shortcuts(self) -> None:
