@@ -252,7 +252,8 @@ class ShortcutsDialog(FramelessSheet):
     """One quiet page listing every keyboard shortcut the app listens for."""
 
     SHORTCUTS: tuple[tuple[dict, str], ...] = (
-        ({"mods": ["ctrl"], "key": "k"}, "Search every mapping"),
+        ({"mods": ["ctrl"], "key": "k"}, "Quick jump: pages, tools, mappings and actions"),
+        ({"mods": ["alt"], "key": "1"}, "Jump to each page (Alt+1 … Alt+8)"),
         ({"mods": ["ctrl"], "key": "n"}, "Create a new mapping"),
         ({"mods": ["ctrl", "shift"], "key": "p"}, "Pause or resume mappings"),
         ({"mods": ["ctrl", "alt", "shift"], "key": "f12"}, "Emergency stop"),

@@ -29,6 +29,7 @@ from app.engine.conflict_detector import conflicts_by_mapping
 from app.engine.engine import MappingEngine
 from app.engine.safety_manager import SafetyManager
 from app.services.activity_logger import ActivityLogger
+from app.services.crash_handler import collect_diagnostics, install_crash_handler
 from app.services.import_export import (
     ImportValidationError,
     import_payload,
@@ -231,12 +232,20 @@ class AppController(QObject):
             log.info("%s", text)
 
     def open_search(self) -> None:
+        """Open the quick-jump palette: pages, tools, mappings and actions."""
         if self.window is None:
             return
-        dialog = SearchDialog(self, self.window)
+        from app.ui.components.command_palette import CommandPalette
+
+        dialog = CommandPalette(self, self.window)
         dialog.center_on_parent()
-        if dialog.exec() == dialog.Accepted and dialog.selected_id:
-            self.edit_mapping(dialog.selected_id)
+        dialog.exec()
+
+    def open_tool(self, key: str) -> None:
+        """Jump straight to one utility inside the Tools page."""
+        self.show_window()
+        if self.window is not None:
+            self.window.open_tool(key)
 
     # -- appearance --------------------------------------------------------
     def _system_is_dark(self) -> bool:
@@ -255,6 +264,7 @@ class AppController(QObject):
         self.app.setStyleSheet(theme.stylesheet())
         if self.window is not None:
             self.window.refresh_all_pages()
+            self.window.refresh_theme()
             self.window.update()
             self.window._apply_native_frame()
         if self.tray is not None:
@@ -370,6 +380,12 @@ class AppController(QObject):
     def open_config_folder(self) -> None:
         DATA_DIR.mkdir(parents=True, exist_ok=True)
         QDesktopServices.openUrl(QUrl.fromLocalFile(str(DATA_DIR)))
+
+    def copy_diagnostics(self) -> None:
+        """Copy version, engine state and the log tail for a support report."""
+        text = collect_diagnostics(self)
+        QGuiApplication.clipboard().setText(text)
+        self.notify("Diagnostics copied to the clipboard.", "success")
 
     def request_close(self) -> None:
         """The window's close button quits, like any other Windows app.
@@ -899,6 +915,10 @@ def run() -> int:
             ctypes_windll.shell32.SetCurrentProcessExplicitAppUserModelID("Amue.KeyFlow.1")
         except Exception:
             pass
+
+    # Installed before any UI exists: an exception while the window is being
+    # built should also leave a report, and the windowed build has no console.
+    install_crash_handler()
 
     QGuiApplication.setHighDpiScaleFactorRoundingPolicy(Qt.HighDpiScaleFactorRoundingPolicy.PassThrough)
     app = QApplication(sys.argv)

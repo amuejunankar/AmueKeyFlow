@@ -3,461 +3,605 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Amue KeyFlow — keyboard mapper, Voice FX and desktop tools for Windows</title>
-<meta name="description" content="Remap any key to a shortcut, action, text or macro. Live key tester, voice effects and ten desktop tools. Free Windows installer, offline by design.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Amue KeyFlow — your keyboard, exactly the way you want it</title>
+<meta name="description" content="Amue KeyFlow is a native Windows keyboard remapper, macro runner and voice changer with ten desktop tools. Eleven themes, a Ctrl+K quick jump, no account, no telemetry.">
+<meta name="theme-color" content="#0b0b0f">
+<link rel="icon" href="assets/app-icon.png">
+<meta property="og:title" content="Amue KeyFlow 1.7.0">
+<meta property="og:description" content="Remap keys, build macros, reshape your voice and get ten desktop tools — a fast, offline Windows app.">
+<meta property="og:type" content="website">
 <style>
-  :root{
-    --bg:#0b0c12;
-    --bg2:#11131c;
-    --card:rgba(255,255,255,.04);
-    --brd:rgba(255,255,255,.09);
-    --brd-strong:rgba(255,255,255,.2);
-    --text:#eef0f7;
-    --muted:#9aa1b4;
-    --accent:#8b7cf8;
-    --accent2:#5eead4;
-    --radius:20px;
-    --maxw:1140px;
-    --font:"Plus Jakarta Sans",Inter,"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  :root {
+    --bg: #08090c;
+    --bg-soft: #0d0e13;
+    --panel: rgba(255, 255, 255, 0.035);
+    --panel-strong: rgba(255, 255, 255, 0.06);
+    --line: rgba(255, 255, 255, 0.09);
+    --line-strong: rgba(255, 255, 255, 0.16);
+    --text: #f4f5f8;
+    --muted: #a2a6b3;
+    --faint: #6c7180;
+    --violet: #7c6af7;
+    --violet-2: #a78bfa;
+    --cyan: #38bdf8;
+    --green: #34d399;
+    --radius: 18px;
+    --max: 1180px;
+    --font: "Plus Jakarta Sans", "Segoe UI Variable Display", "Segoe UI", Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, monospace;
   }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0;background:var(--bg);color:var(--text);
-    font:16px/1.65 var(--font);
-    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
-  body::before{
-    content:"";position:fixed;inset:-20% -10% auto -10%;height:85vh;z-index:-2;pointer-events:none;
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
     background:
-      radial-gradient(40% 50% at 18% 12%,rgba(139,124,248,.22),transparent 70%),
-      radial-gradient(40% 50% at 82% 4%,rgba(94,234,212,.14),transparent 70%);
-    animation:drift 22s ease-in-out infinite alternate;
+      radial-gradient(680px 420px at 12% -8%, rgba(124, 106, 247, 0.26), transparent 65%),
+      radial-gradient(720px 480px at 88% 4%, rgba(56, 189, 248, 0.14), transparent 62%),
+      radial-gradient(900px 600px at 50% 108%, rgba(167, 139, 250, 0.10), transparent 70%);
+    z-index: -1;
   }
-  @keyframes drift{
-    from{transform:translate3d(-2%,0,0) scale(1)}
-    to{transform:translate3d(2%,2%,0) scale(1.08)}
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; height: auto; display: block; }
+  code, pre { font-family: var(--mono); font-size: 0.88em; }
+  code { overflow-wrap: anywhere; }
+  .step > div, .card, .cta > div, .grid > * { min-width: 0; }
+  .wrap { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12.5px; font-weight: 700; letter-spacing: 0.10em; text-transform: uppercase;
+    color: var(--violet-2);
   }
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 26px}
-  .eyebrow{
-    display:inline-flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.16em;
-    text-transform:uppercase;color:var(--accent2);font-weight:700;
+  .eyebrow::before {
+    content: ""; width: 7px; height: 7px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--violet), var(--cyan));
+    box-shadow: 0 0 12px rgba(124, 106, 247, 0.8);
   }
-  .eyebrow::before{content:"";width:24px;height:1px;background:var(--accent2);opacity:.8}
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    height: 46px; padding: 0 20px; border-radius: 12px;
+    font-weight: 650; font-size: 14.5px; letter-spacing: -0.01em;
+    border: 1px solid transparent; transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
+    white-space: nowrap;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary {
+    color: #fff;
+    background: linear-gradient(135deg, #6d5df6, #8b7cff 55%, #a78bfa);
+    box-shadow: 0 10px 30px -10px rgba(124, 106, 247, 0.85), inset 0 1px 0 rgba(255,255,255,.28);
+  }
+  .btn-primary:hover { box-shadow: 0 16px 40px -12px rgba(124, 106, 247, 0.95), inset 0 1px 0 rgba(255,255,255,.35); }
+  .btn-ghost { border-color: var(--line-strong); background: rgba(255,255,255,.03); color: var(--text); }
+  .btn-ghost:hover { background: rgba(255,255,255,.07); }
+  .btn small { font-weight: 500; color: rgba(255,255,255,.72); font-size: 12.5px; }
 
   /* header */
-  header{
-    position:sticky;top:0;z-index:30;backdrop-filter:blur(18px);
-    background:rgba(11,12,18,.72);border-bottom:1px solid rgba(255,255,255,.06);
+  header {
+    position: sticky; top: 0; z-index: 60;
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border-bottom: 1px solid transparent;
+    transition: background .25s ease, border-color .25s ease;
   }
-  .nav{display:flex;align-items:center;gap:14px;height:70px}
-  .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.01em}
-  .brand img{width:34px;height:34px;border-radius:10px;display:block}
-  .brand small{display:block;font-size:10px;letter-spacing:.2em;color:var(--muted);font-weight:700}
-  .nav-links{margin-left:auto;display:flex;align-items:center;gap:26px;font-size:14.5px;font-weight:500;color:var(--muted)}
-  .nav-links a:hover{color:var(--text)}
-  .nav-cta{
-    margin-left:6px;padding:10px 19px;border-radius:999px;font-size:14px;font-weight:700;
-    color:#0a0b12;background:linear-gradient(135deg,#a99bff,#5eead4);
-    transition:transform .18s ease,box-shadow .18s ease;
+  header.scrolled { background: rgba(8, 9, 12, 0.78); border-bottom-color: var(--line); }
+  .nav { display: flex; align-items: center; gap: 26px; height: 74px; }
+  .brand { display: flex; align-items: center; gap: 11px; font-weight: 750; letter-spacing: -0.02em; font-size: 16px; }
+  .brand img { width: 30px; height: 30px; border-radius: 9px; box-shadow: 0 6px 18px -6px rgba(124,106,247,.9); }
+  .nav-links { display: flex; gap: 4px; margin-left: 8px; }
+  .nav-links a {
+    color: var(--muted); font-size: 14px; font-weight: 550; padding: 8px 12px; border-radius: 9px;
+    transition: color .16s ease, background .16s ease;
   }
-  .nav-cta:hover{transform:translateY(-1px);box-shadow:0 12px 26px -14px rgba(139,124,248,.9)}
-  @media (max-width:840px){.nav-links a:not(.nav-cta){display:none}}
+  .nav-links a:hover { color: var(--text); background: rgba(255,255,255,.05); }
+  .nav-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+  .nav-right .ghost-link { color: var(--muted); font-size: 14px; font-weight: 550; display: inline-flex; align-items: center; gap: 7px; }
+  .nav-right .ghost-link:hover { color: var(--text); }
+  .nav .btn { height: 40px; padding: 0 16px; font-size: 13.5px; }
 
   /* hero */
-  .hero{padding:70px 0 46px;display:grid;grid-template-columns:1.04fr .96fr;gap:54px;align-items:center}
-  @media (max-width:960px){.hero{grid-template-columns:1fr;gap:36px;padding-top:46px}}
-  h1{font-size:clamp(2.3rem,4.6vw,3.55rem);line-height:1.05;margin:16px 0 18px;letter-spacing:-.035em;font-weight:800}
-  h1 em{font-style:normal;background:linear-gradient(115deg,#a99bff,#5eead4);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .lede{color:var(--muted);font-size:17px;max-width:33em;margin:0 0 28px}
-  .actions{display:flex;flex-wrap:wrap;gap:13px;align-items:center}
-  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 25px;border-radius:14px;font-weight:700;font-size:15.5px;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
-  .btn-primary{color:#0a0b12;background:linear-gradient(135deg,#a99bff,#5eead4);box-shadow:0 16px 38px -18px rgba(139,124,248,.9)}
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 22px 44px -18px rgba(139,124,248,1)}
-  .btn-ghost{border:1px solid var(--brd);background:rgba(255,255,255,.02);color:var(--text)}
-  .btn-ghost:hover{border-color:var(--brd-strong);transform:translateY(-2px)}
-  .btn svg{width:18px;height:18px}
-  .meta{display:flex;flex-wrap:wrap;gap:16px;margin-top:20px;font-size:13px;color:var(--muted)}
-  .meta span{display:inline-flex;align-items:center;gap:7px}
-  .dot{width:5px;height:5px;border-radius:50%;background:var(--accent2);opacity:.9}
-  .whatsnew{
-    margin:18px 0 0;padding:11px 15px;border-radius:12px;font-size:13.5px;color:var(--muted);
-    border:1px solid rgba(139,124,248,.28);background:rgba(139,124,248,.09);
+  .hero { padding: 76px 0 26px; position: relative; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); gap: 54px; align-items: center; }
+  .hero h1 {
+    margin: 18px 0 0;
+    font-size: clamp(38px, 5.4vw, 66px);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    font-weight: 780;
   }
-  .whatsnew strong{color:#c4bbff;font-weight:700}
+  .hero h1 .grad {
+    background: linear-gradient(100deg, #c4b5fd 0%, #a78bfa 35%, #67e8f9 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero p.lead { color: var(--muted); font-size: clamp(16px, 1.35vw, 18.5px); max-width: 52ch; margin: 20px 0 0; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; color: var(--faint); font-size: 13px; }
+  .hero-meta span { display: inline-flex; align-items: center; gap: 7px; }
+  .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--faint); }
+  .hero-visual { position: relative; }
+  .shot-frame {
+    border-radius: 16px;
+    border: 1px solid var(--line-strong);
+    background: rgba(255,255,255,.02);
+    padding: 8px;
+    box-shadow: 0 50px 90px -40px rgba(0,0,0,.95), 0 0 0 1px rgba(0,0,0,.35), 0 0 90px -30px rgba(124,106,247,.55);
+    transform: perspective(1400px) rotateY(-6deg) rotateX(2deg);
+    transform-origin: center left;
+    transition: transform .5s cubic-bezier(.2,.8,.2,1);
+  }
+  .hero-visual:hover .shot-frame { transform: perspective(1400px) rotateY(-2deg) rotateX(0deg); }
+  .shot-frame img { border-radius: 10px; }
+  .shot-caption { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; color: var(--faint); font-size: 12.5px; }
+  .shot-caption strong { color: var(--muted); font-weight: 600; }
 
-  /* keyboard animation */
-  .keys{display:flex;gap:6px;margin-top:26px}
-  .keys kbd{
-    font:600 11px/1 var(--font);letter-spacing:.06em;color:#c9cfe0;
-    padding:9px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.12);
-    background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));
-    animation:press 3.6s ease-in-out infinite;
+  /* stats */
+  .stats {
+    margin-top: 54px;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border: 1px solid var(--line); border-radius: var(--radius);
+    background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.015));
+    overflow: hidden;
   }
-  .keys kbd:nth-child(2){animation-delay:.35s}
-  .keys kbd:nth-child(3){animation-delay:.7s}
-  .keys kbd:nth-child(4){animation-delay:1.05s}
-  .keys kbd:nth-child(5){animation-delay:1.4s}
-  .keys kbd:nth-child(6){animation-delay:1.75s}
-  @keyframes press{
-    0%,62%,100%{transform:translateY(0);border-color:rgba(255,255,255,.12);color:#c9cfe0;box-shadow:none}
-    70%{transform:translateY(3px);border-color:rgba(139,124,248,.85);color:#fff;box-shadow:0 0 0 3px rgba(139,124,248,.18)}
-    82%{transform:translateY(0);border-color:rgba(94,234,212,.6);color:#d8fff8}
-  }
+  .stat { padding: 22px 26px; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: none; }
+  .stat b { display: block; font-size: 30px; letter-spacing: -0.03em; line-height: 1.1; }
+  .stat span { color: var(--faint); font-size: 13px; }
 
-  /* window frame */
-  .shot{
-    position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--brd);
-    background:var(--bg2);box-shadow:0 44px 90px -55px #000,0 0 0 1px rgba(255,255,255,.03) inset;
-    transition:transform .4s ease;
-  }
-  .shot:hover{transform:translateY(-4px)}
-  .titlebar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:rgba(255,255,255,.035);border-bottom:1px solid rgba(255,255,255,.06)}
-  .titlebar .t{font-size:11.5px;letter-spacing:.05em;color:var(--muted);display:flex;align-items:center;gap:7px}
-  .titlebar .t i{width:7px;height:7px;border-radius:50%;background:var(--accent2);box-shadow:0 0 8px var(--accent2)}
-  .winctl{margin-left:auto;display:flex;gap:16px;color:#8d93a5;font-size:12px;line-height:1}
-  .winctl span{opacity:.85}
-  .shot img{display:block;width:100%}
-  .badge{
-    position:absolute;right:18px;bottom:18px;padding:8px 13px;border-radius:999px;font-size:12.5px;font-weight:700;
-    color:#08110f;background:linear-gradient(135deg,#5eead4,#a99bff);
-    box-shadow:0 10px 26px -12px rgba(94,234,212,.9);animation:pop 5s ease-in-out infinite;
-  }
-  @keyframes pop{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  section { padding: 84px 0; }
+  .section-head { max-width: 720px; margin-bottom: 40px; }
+  .section-head h2 { font-size: clamp(28px, 3.4vw, 42px); letter-spacing: -0.03em; line-height: 1.1; margin: 12px 0 0; font-weight: 760; }
+  .section-head p { color: var(--muted); margin: 14px 0 0; font-size: 16.5px; }
 
-  /* sections */
-  section{padding:70px 0}
-  .head{max-width:46em;margin-bottom:36px}
-  h2{font-size:clamp(1.7rem,2.7vw,2.3rem);letter-spacing:-.028em;margin:12px 0 10px;font-weight:800}
-  .head p{color:var(--muted);margin:0}
+  .grid { display: grid; gap: 16px; }
+  .grid-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .grid-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .grid-4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
 
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  @media (max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}}
-  @media (max-width:620px){.grid{grid-template-columns:1fr}}
-  .card{
-    padding:23px;border-radius:var(--radius);border:1px solid var(--brd);
-    background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
-    transition:transform .22s ease,border-color .22s ease,background .22s ease;
+  .card {
+    position: relative;
+    background: linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px;
+    transition: border-color .2s ease, transform .2s ease, background .2s ease;
   }
-  .card:hover{transform:translateY(-4px);border-color:rgba(139,124,248,.45);background:linear-gradient(180deg,rgba(139,124,248,.1),rgba(255,255,255,.015))}
-  .card h3{margin:13px 0 6px;font-size:16.5px;font-weight:700;letter-spacing:-.015em}
-  .card p{margin:0;color:var(--muted);font-size:14.5px}
-  .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(139,124,248,.13);border:1px solid rgba(139,124,248,.3);color:#c2b8ff;transition:transform .22s ease}
-  .card:hover .ic{transform:scale(1.06) rotate(-3deg)}
-  .ic svg{width:19px;height:19px}
-
-  /* tools strip */
-  .tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
-  .tool{
-    display:flex;gap:11px;align-items:flex-start;padding:14px 15px;border-radius:14px;
-    border:1px solid var(--brd);background:rgba(255,255,255,.025);font-size:13.5px;color:var(--muted);
-    transition:border-color .2s ease,transform .2s ease,background .2s ease;
+  .card:hover { border-color: var(--line-strong); transform: translateY(-2px); background: linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,.025)); }
+  .card h3 { margin: 14px 0 6px; font-size: 17px; letter-spacing: -0.015em; font-weight: 700; }
+  .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .icon {
+    width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center;
+    background: linear-gradient(150deg, rgba(124,106,247,.32), rgba(56,189,248,.16));
+    border: 1px solid rgba(167,139,250,.32);
+    color: #d9d3ff;
   }
-  .tool:hover{border-color:rgba(94,234,212,.45);background:rgba(94,234,212,.07);transform:translateY(-2px)}
-  .tool b{display:block;color:var(--text);font-weight:600;font-size:13.8px}
-  .tool .ti{width:26px;height:26px;flex:0 0 26px;border-radius:8px;display:grid;place-items:center;background:rgba(94,234,212,.1);color:var(--accent2)}
-  .tool .ti svg{width:14px;height:14px}
-
-  /* tabs */
-  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-  .tab{
-    padding:9px 17px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--muted);
-    border:1px solid var(--brd);background:rgba(255,255,255,.02);cursor:pointer;font-family:inherit;
-    transition:color .18s ease,background .18s ease,border-color .18s ease;
+  .icon svg { width: 19px; height: 19px; }
+  .badge {
+    position: absolute; top: 18px; right: 18px;
+    font-size: 10.5px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--violet-2); background: rgba(124,106,247,.14);
+    border: 1px solid rgba(124,106,247,.3); border-radius: 999px; padding: 3px 9px;
   }
-  .tab:hover{color:var(--text);border-color:var(--brd-strong)}
-  .tab[aria-selected="true"]{color:#0a0b12;background:linear-gradient(135deg,#a99bff,#5eead4);border-color:transparent}
-  .stage{position:relative}
-  .stage img{transition:opacity .3s ease,transform .3s ease}
-  .stage.swap img{opacity:0;transform:scale(.995)}
 
   /* themes */
-  .themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-  .theme{
-    padding:16px 17px;border-radius:15px;border:1px solid var(--brd);background:rgba(255,255,255,.025);
-    display:flex;align-items:center;gap:12px;transition:transform .2s ease,border-color .2s ease;
+  .themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .theme {
+    border-radius: 14px; border: 1px solid var(--line); overflow: hidden;
+    background: var(--panel); transition: transform .2s ease, border-color .2s ease;
   }
-  .theme:hover{transform:translateY(-3px);border-color:var(--brd-strong)}
-  .sw{width:34px;height:34px;border-radius:11px;flex:0 0 34px;border:1px solid rgba(255,255,255,.14);display:grid;place-items:center}
-  .sw i{width:10px;height:10px;border-radius:50%;display:block}
-  .theme b{display:block;font-size:14px}
-  .theme span{font-size:12px;color:var(--muted)}
+  .theme:hover { transform: translateY(-2px); border-color: var(--line-strong); }
+  .theme .swatch { height: 76px; display: flex; align-items: flex-end; padding: 10px; gap: 6px; }
+  .theme .swatch i { width: 14px; height: 14px; border-radius: 5px; display: block; box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
+  .theme .meta { padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; }
+  .theme .meta b { font-size: 13px; font-weight: 650; letter-spacing: -0.01em; }
+  .theme .meta span { font-size: 10.5px; color: var(--faint); text-transform: uppercase; letter-spacing: .06em; }
+  .accent-row { display: flex; align-items: center; gap: 10px; margin-top: 18px; color: var(--faint); font-size: 13px; }
+  .accent-row i { width: 16px; height: 16px; border-radius: 50%; display: block; }
+
+  /* gallery */
+  .gallery { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+  .gallery figure { margin: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: rgba(255,255,255,.025); }
+  .gallery img { width: 100%; }
+  .gallery figcaption { display: flex; justify-content: space-between; gap: 10px; padding: 13px 16px; font-size: 13.5px; color: var(--muted); border-top: 1px solid var(--line); }
+  .gallery figcaption b { color: var(--text); font-weight: 620; }
 
   /* install */
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
-  @media (max-width:840px){.steps{grid-template-columns:1fr}}
-  .step{counter-increment:s;padding:23px;border-radius:var(--radius);border:1px solid var(--brd);background:var(--card)}
-  .step::before{content:"0" counter(s);font-size:11.5px;letter-spacing:.18em;color:var(--accent2);font-weight:800}
-  .step h3{margin:10px 0 6px;font-size:16px;font-weight:700}
-  .step p{margin:0;color:var(--muted);font-size:14.5px}
-  .note{margin-top:18px;padding:15px 17px;border-radius:14px;font-size:13.5px;color:var(--muted);border:1px solid rgba(139,124,248,.3);background:rgba(139,124,248,.08)}
-  code{font:500 .9em/1.4 "Cascadia Mono",Consolas,monospace;color:#b9f3ea}
-
-  .cta{
-    padding:52px 38px;border-radius:26px;text-align:center;border:1px solid var(--brd);
-    background:
-      radial-gradient(70% 130% at 50% 0%,rgba(139,124,248,.22),transparent 70%),
-      linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+  .install-grid { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr); gap: 18px; align-items: start; }
+  .steps { counter-reset: step; display: grid; gap: 12px; min-width: 0; }
+  .install-grid > * { min-width: 0; }
+  .step {
+    display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 14px; align-items: start;
+    min-width: 0;
+    padding: 18px 20px; border-radius: 14px; border: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.015));
   }
-  .cta h2{margin-top:0}
-  .cta p{color:var(--muted);max-width:36em;margin:0 auto 24px}
-  footer{border-top:1px solid rgba(255,255,255,.07);padding:28px 0 46px;font-size:13.5px;color:var(--muted)}
-  footer .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
-  footer a:hover{color:var(--text)}
+  .step::before {
+    counter-increment: step; content: counter(step);
+    width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+    font-size: 13px; font-weight: 750;
+    background: rgba(124,106,247,.16); border: 1px solid rgba(124,106,247,.35); color: #d9d3ff;
+  }
+  .step h3 { margin: 4px 0 4px; font-size: 15.5px; }
+  .step p { margin: 0; color: var(--muted); font-size: 14px; }
+  .note {
+    display: flex; gap: 12px; padding: 18px 20px; border-radius: 14px;
+    border: 1px dashed rgba(251, 191, 36, .35); background: rgba(251, 191, 36, .06);
+    color: #fde68a; font-size: 14px;
+  }
+  .note b { color: #fef3c7; }
+  pre { margin: 12px 0 0; padding: 14px 16px; border-radius: 12px; background: rgba(0,0,0,.42); border: 1px solid var(--line); overflow-x: auto; color: #cfd2dc; }
 
-  /* reveal */
-  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
-  .reveal.in{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){
-    .reveal{opacity:1;transform:none;transition:none}
-    body::before,.keys kbd,.badge{animation:none}
-    html{scroll-behavior:auto}
+  details { border-bottom: 1px solid var(--line); padding: 18px 2px; }
+  details summary { cursor: pointer; font-weight: 620; font-size: 15.5px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after { content: "+"; color: var(--violet-2); font-size: 20px; line-height: 1; }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--muted); font-size: 14.5px; margin: 12px 0 0; max-width: 78ch; }
+
+  .cta {
+    border-radius: 26px; border: 1px solid var(--line-strong);
+    background:
+      radial-gradient(600px 240px at 20% 0%, rgba(124,106,247,.28), transparent 70%),
+      radial-gradient(520px 260px at 90% 110%, rgba(56,189,248,.16), transparent 70%),
+      linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+    padding: 54px; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 28px; align-items: center;
+  }
+  .cta h2 { margin: 0; font-size: clamp(26px, 3vw, 36px); letter-spacing: -0.03em; line-height: 1.1; }
+  .cta p { color: var(--muted); margin: 12px 0 0; }
+
+  footer { border-top: 1px solid var(--line); padding: 36px 0 54px; color: var(--faint); font-size: 13.5px; }
+  .foot { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 18px; }
+  .foot-links a:hover, .foot .brand:hover { color: var(--text); }
+
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 980px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+    .shot-frame { transform: none; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(2) { border-right: none; }
+    .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    .grid-4, .grid-3 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .install-grid { grid-template-columns: 1fr; }
+    .cta { grid-template-columns: 1fr; padding: 36px; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 640px) {
+    .hero { padding-top: 48px; }
+    .grid-4, .grid-3, .grid-2, .gallery { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr; }
+    .stat { border-right: none; border-bottom: 1px solid var(--line); }
+    .stat:last-child { border-bottom: none; }
+    .nav-right .ghost-link { display: none; }
+    .hero-meta { gap: 8px 14px; }
+    .hero-meta .dot { display: none; }
+    section { padding: 62px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .shot-frame, .btn, .card, .theme { transition: none; }
   }
 </style>
-<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
 
-<header>
+<header id="top">
   <div class="wrap nav">
     <a class="brand" href="#top">
-      <img src="assets/app-icon.png" alt="Amue KeyFlow icon">
-      <span>AMUE KEYFLOW<small>KEYBOARD · VOICE · TOOLS</small></span>
+      <img src="assets/app-icon.png" alt="">
+      Amue KeyFlow
     </a>
     <nav class="nav-links">
+      <a href="#new">What's new</a>
+      <a href="#themes">Themes</a>
       <a href="#features">Features</a>
-      <a href="#tools">Tools</a>
       <a href="#screens">Screens</a>
       <a href="#install">Install</a>
-      <a class="nav-cta" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v1.6.3/AmueKeyFlow-1.6.3-Setup.exe">Download</a>
     </nav>
+    <div class="nav-right">
+      <a class="ghost-link" href="https://github.com/amuejunankar/AmueKeyFlow" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        GitHub
+      </a>
+      <a class="btn btn-primary" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v1.7.0/AmueKeyFlow-1.7.0-Setup.exe">Download</a>
+    </div>
   </div>
 </header>
 
-<main id="top">
-  <div class="wrap">
-    <section class="hero">
-      <div>
-        <span class="eyebrow">Windows 10 / 11 · Free</span>
-        <h1>Your keyboard, <em>finally yours</em>.</h1>
-        <p class="lede">
-          Remap any key to a shortcut, a Windows action, typed text or a macro. Test it live,
-          change your voice on calls, and get ten desktop tools in the same app.
-        </p>
-        <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v1.6.3/AmueKeyFlow-1.6.3-Setup.exe">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 12 5 5 5-5"/><path d="M5 21h14"/></svg>
-            Download 1.6.3
-          </a>
-          <a class="btn btn-ghost" href="https://github.com/amuejunankar/AmueKeyFlow/releases">Release notes</a>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Version 1.7.0 · Windows 10 &amp; 11</span>
+          <h1>Your keyboard,<br><span class="grad">exactly the way you want it.</span></h1>
+          <p class="lead">
+            Remap any key, chain shortcuts into macros, switch profiles per app, reshape your
+            microphone and reach ten desktop tools — from one fast, native Windows app that
+            never phones home.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v1.7.0/AmueKeyFlow-1.7.0-Setup.exe">
+              Download for Windows <small>· 46 MB</small>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/amuejunankar/AmueKeyFlow" rel="noopener">View the source</a>
+          </div>
+          <div class="hero-meta">
+            <span>No admin rights</span><span class="dot"></span>
+            <span>No account</span><span class="dot"></span>
+            <span>No telemetry</span><span class="dot"></span>
+            <span>Works offline</span>
+          </div>
         </div>
-        <div class="keys" aria-hidden="true">
-          <kbd>ALT</kbd><kbd>SHIFT</kbd><kbd>B</kbd><kbd>→</kbd><kbd>PAGE UP</kbd>
+        <div class="hero-visual">
+          <div class="shot-frame">
+            <img src="assets/dashboard.png" alt="Amue KeyFlow dashboard with the new grouped sidebar and quick jump" width="1360" height="860">
+          </div>
+          <div class="shot-caption">
+            <span><strong>New in 1.7.0</strong> — grouped navigation and Ctrl+K quick jump</span>
+            <span>Graphite theme</span>
+          </div>
         </div>
-        <div class="meta">
-          <span><i class="dot"></i>~46 MB installer</span>
-          <span><i class="dot"></i>No admin rights</span>
-          <span><i class="dot"></i>Offline, no telemetry</span>
-        </div>
-        <p class="whatsnew">
-          <strong>New in 1.6.3</strong> — ten desktop tools, a normal Windows title bar,
-          five themes and a new typeface.
-        </p>
       </div>
-      <div class="shot reveal">
-        <div class="titlebar"><span class="t"><i></i>Amue KeyFlow — Dashboard</span><span class="winctl"><span>—</span><span>▢</span><span>✕</span></span></div>
-        <img src="assets/dashboard.png" alt="Amue KeyFlow dashboard">
-        <span class="badge">Mappings on</span>
-      </div>
-    </section>
-  </div>
 
-  <div class="wrap">
-    <section id="features">
-      <div class="head reveal">
-        <span class="eyebrow">What it does</span>
-        <h2>Six things it does well</h2>
-        <p>Small, focused features — no subscriptions, no account, nothing running in the cloud.</p>
+      <div class="stats reveal">
+        <div class="stat"><b>11</b><span>hand-tuned themes</span></div>
+        <div class="stat"><b>10</b><span>built-in desktop tools</span></div>
+        <div class="stat"><b>6</b><span>accent colours</span></div>
+        <div class="stat"><b>0</b><span>telemetry or accounts</span></div>
       </div>
-      <div class="grid">
+    </div>
+  </section>
+
+  <section id="new">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">What's new in 1.7.0</span>
+        <h2>A faster workspace, and a lot more ways to make it yours.</h2>
+        <p>This release rebuilds how you move through the app, adds six new themes, and makes the whole thing lighter on memory.</p>
+      </div>
+      <div class="grid grid-4">
         <article class="card reveal">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></div>
-          <h3>Mapping editor</h3>
-          <p>Record a chord or pick keys, then send a key, shortcut, Windows action, text or a macro.</p>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h16M4 12h10M4 18h7"/></svg></div>
+          <h3>New navigation</h3>
+          <p>Pages are grouped by how you work, the sidebar collapses to an icon rail, and Alt+1…8 jumps anywhere.</p>
         </article>
         <article class="card reveal">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h18M3 12h18M3 17h11"/></svg></div>
-          <h3>Live key tester</h3>
-          <p>A 104-key diagram lights up as you type and shows the virtual-key and scan code.</p>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg></div>
+          <h3>Quick jump</h3>
+          <p>Ctrl+K searches pages, tools, mappings and actions at once. Type three letters, press Enter, you're there.</p>
         </article>
         <article class="card reveal">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></div>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3a9 9 0 1 0 9 9c0-1.1-.9-2-2-2h-1.8a2 2 0 0 1-2-2V6a3 3 0 0 0-3-3Z"/><circle cx="8" cy="10" r="1.2" fill="currentColor"/><circle cx="12" cy="15" r="1.2" fill="currentColor"/></svg></div>
+          <h3>Six new themes</h3>
+          <p>Carbon, Ocean, Forest, Plum, Mint and Blush join the original five, each with a live preview tile.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></div>
+          <h3>Faster, lighter</h3>
+          <p>Pages and tools build only when opened, timers pause while hidden. Startup dropped from 458 ms to 80 ms.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="themes">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Themes</span>
+        <h2>Eleven looks. One accent colour away from yours.</h2>
+        <p>Every theme is hand-tuned across surfaces, borders, text and status colours — not an inverted palette.</p>
+      </div>
+      <div class="themes reveal">
+        <div class="theme"><div class="swatch" style="background:#1c1c1e"><i style="background:#242426"></i><i style="background:#2c2c2e"></i><i style="background:#7c6af7"></i></div><div class="meta"><b>Graphite</b><span>dark</span></div></div>
+        <div class="theme"><div class="swatch" style="background:#f5f5f7"><i style="background:#fff"></i><i style="background:#e8e8ec"></i><i style="background:#7c6af7"></i></div><div class="meta"><b>Daylight</b><span>light</span></div></div>
+        <div class="theme"><div class="swatch" style="background:#0f1424"><i style="background:#151b2e"></i><i style="background:#1b2237"></i><i style="background:#7c6af7"></i></div><div class="meta"><b>Midnight</b><span>dark</span></div></div>
+        <div class="theme"><div class="swatch" style="background:#0b1b22"><i style="background:#10242d"></i><i style="background:#17323d"></i><i style="background:#38bdf8"></i></div><div class="meta"><b>Ocean</b><span>dark</span></div></div>
+        <div class="theme"><div class="swatch" style="background:#17181a"><i style="background:#1d1f22"></i><i style="background:#24272b"></i><i style="background:#a78bfa"></i></div><div class="meta"><b>Carbon</b><span>dark</span></div></div>
+        <div class="theme"><div class="swatch" style="background:#10160f"><i style="background:#161e15"></i><i style="background:#1f2a1d"></i><i style="background:#86c27a"></i></div><div class="meta"><b>Forest</b><span>dark</span></div></div>
+        <div class="theme"><div class="swatch" style="background:#17131c"><i style="background:#1e1826"></i><i style="background:#2a2238"></i><i style="background:#9b8cff"></i></div><div class="meta"><b>Plum</b><span>dark</span></div></div>
+        <div class="theme"><div class="swatch" style="background:#222831"><i style="background:#293039"></i><i style="background:#313945"></i><i style="background:#81a1c1"></i></div><div class="meta"><b>Nord</b><span>dark</span></div></div>
+        <div class="theme"><div class="swatch" style="background:#f6f1e9"><i style="background:#fffcf7"></i><i style="background:#efe7da"></i><i style="background:#b45309"></i></div><div class="meta"><b>Sand</b><span>light</span></div></div>
+        <div class="theme"><div class="swatch" style="background:#f2f6f3"><i style="background:#fff"></i><i style="background:#e5eee8"></i><i style="background:#12a150"></i></div><div class="meta"><b>Mint</b><span>light</span></div></div>
+        <div class="theme"><div class="swatch" style="background:#fbf3f4"><i style="background:#fff"></i><i style="background:#f5e6e9"></i><i style="background:#e5484d"></i></div><div class="meta"><b>Blush</b><span>light</span></div></div>
+        <div class="theme"><div class="swatch" style="background:linear-gradient(115deg,#1c1c1e 50%,#f5f5f7 50%)"><i style="background:#7c6af7"></i><i style="background:#fff"></i></div><div class="meta"><b>Follow Windows</b><span>auto</span></div></div>
+      </div>
+      <div class="accent-row reveal">
+        Accent colours
+        <i style="background:#7c6af7"></i><i style="background:#4d7cfe"></i><i style="background:#2dd4bf"></i>
+        <i style="background:#d946ef"></i><i style="background:#f59e0b"></i><i style="background:#f43f5e"></i>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Features</span>
+        <h2>Everything a keyboard tool should be. Nothing it shouldn't.</h2>
+        <p>No hardcoded mappings, no cloud, no driver installs. Every mapping is one you created, stored in a local SQLite database you own.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/></svg></div>
+          <h3>Real Windows engine</h3>
+          <p>A low-level hook with SendInput playback, injected-event tagging so output never loops, and modifier parking so ALT+SHIFT+B → PAGE UP stays clean.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v10"/><path d="M8 7a5 5 0 0 0-3 4.5 5 5 0 0 0 5 5h4a5 5 0 0 0 5-5A5 5 0 0 0 16 7"/><rect x="9" y="13" width="6" height="8" rx="3"/></svg></div>
+          <h3>Macros and triggers</h3>
+          <p>Press, release, hold or latch. Output a key, a shortcut, typed text, a Windows action or an ordered macro with waits.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18" cy="17" r="2.4"/></svg></div>
+          <h3>Profiles and per-app layers</h3>
+          <p>Switch whole mapping sets per app, or layer a handful of extra keys on top of your profile only while one program is in front.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3a4 4 0 0 1 4 4v1a4 4 0 0 1 1 7.9V17a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3v-1.1A4 4 0 0 1 8 8V7a4 4 0 0 1 4-4Z"/></svg></div>
           <h3>Voice FX</h3>
-          <p>Child, Woman, Man and Elderly presets with pitch tuning, monitoring and WAV recording.</p>
+          <p>Five microphone presets, pitch fine-tune, dry/wet mix and 48 kHz WAV recording. Works with VB-Cable in Discord, Zoom and games.</p>
         </article>
         <article class="card reveal">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg></div>
-          <h3>Profiles &amp; per-app rules</h3>
-          <p>Separate mapping sets that switch instantly — or automatically when an app comes forward.</p>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2 4 6v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h3>Safety first</h3>
+          <p>Emergency hotkey, pause, full stop, watchdog recovery, key-state cleanup and automatic database backups. Your keyboard is never held hostage.</p>
         </article>
         <article class="card reveal">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 8 4v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4Z"/><path d="m9 12 2 2 4-4"/></svg></div>
-          <h3>Safety net</h3>
-          <p><code>CTRL + ALT + SHIFT + F12</code> stops interception instantly, plus pause and a full engine stop.</p>
-        </article>
-        <article class="card reveal">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4.2"/></svg></div>
-          <h3>Native Windows engine</h3>
-          <p>A low-level keyboard hook and tagged <code>SendInput</code> playback, so macros never recurse.</p>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7.5h.01M7 17h.01"/></svg></div>
+          <h3>Ten desktop tools</h3>
+          <p>Floating timer, soundboard, find-my-mouse, live performance graphs, power plans, DNS, Wi-Fi QR, bandwidth limiting, empty-folder and duplicate cleanup.</p>
         </article>
       </div>
-    </section>
-  </div>
+    </div>
+  </section>
 
-  <div class="wrap">
-    <section id="tools">
-      <div class="head reveal">
-        <span class="eyebrow">New in 1.6.3</span>
-        <h2>Ten desktop tools, one window</h2>
-        <p>Everyday utilities, no extra download. All of them live behind the Tools page.</p>
+  <section id="screens">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Screens</span>
+        <h2>Quiet, dense, and built for a keyboard.</h2>
+        <p>Shown in Graphite. Try Ocean, Plum or Blush — they change everything, not just the background.</p>
       </div>
-      <div class="tools">
-        <div class="tool reveal"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></span><span><b>Floating timer</b>Always-on-top countdown.</span></div>
-        <div class="tool reveal"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg></span><span><b>Soundboard</b>Play your own WAV clips.</span></div>
-        <div class="tool reveal"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m4 3 16 8-7 2-2 7L4 3Z"/></svg></span><span><b>Find my mouse</b>Spotlight animation on screen.</span></div>
-        <div class="tool reveal"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 17l5-6 4 3 5-8 4 4"/><path d="M3 21h18"/></svg></span><span><b>Performance</b>Live CPU, RAM, network, GPU.</span></div>
-        <div class="tool reveal"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg></span><span><b>Power plans</b>Switch or add a plan.</span></div>
-        <div class="tool reveal"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><span><b>DNS switcher</b>Cloudflare, Google, Quad9.</span></div>
-        <div class="tool reveal"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 12a10 10 0 0 1 14 0M8 15a6 6 0 0 1 8 0M11 18a2 2 0 0 1 2 0"/></svg></span><span><b>Wi-Fi monitor</b>Signal, band, speed.</span></div>
-        <div class="tool reveal"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></span><span><b>Wi-Fi QR</b>Share the network instantly.</span></div>
-        <div class="tool reveal"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 14h16M4 10h16"/><path d="M8 6h8M8 18h8"/></svg></span><span><b>Bandwidth limiter</b>Throttle any app by rule.</span></div>
-        <div class="tool reveal"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 6h7l2 3h9v11H3z"/><path d="M3 6v14"/></svg></span><span><b>Empty folders</b>Find and remove them.</span></div>
-        <div class="tool reveal"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3v12"/><path d="M8 11l4 4 4-4"/><path d="M4 19h16"/></svg></span><span><b>Duplicate files</b>Match by size, then hash.</span></div>
-        <div class="tool reveal"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m5 12 4 4L19 6"/><path d="M12 21a9 9 0 1 1 0-18"/></svg></span><span><b>Caffeine</b>Keep the screen awake.</span></div>
+      <div class="gallery">
+        <figure class="reveal"><img src="assets/mapping-editor.png" alt="Mapping editor with chord recording and output options" loading="lazy"><figcaption><b>Mapping editor</b><span>Record, pick or script</span></figcaption></figure>
+        <figure class="reveal"><img src="assets/settings.png" alt="Settings with the theme picker" loading="lazy"><figcaption><b>Settings</b><span>Eleven theme previews</span></figcaption></figure>
+        <figure class="reveal"><img src="assets/key-tester.png" alt="Key tester with a live keyboard diagram" loading="lazy"><figcaption><b>Key tester</b><span>See every key Windows sends</span></figcaption></figure>
+        <figure class="reveal"><img src="assets/voice-fx.png" alt="Voice FX page with presets and levels" loading="lazy"><figcaption><b>Voice FX</b><span>Presets, levels, recording</span></figcaption></figure>
+        <figure class="reveal"><img src="assets/tools.png" alt="Tools page with ten utilities" loading="lazy"><figcaption><b>Tools</b><span>Ten utilities, one page</span></figcaption></figure>
+        <figure class="reveal"><img src="assets/dashboard.png" alt="Dashboard overview" loading="lazy"><figcaption><b>Dashboard</b><span>State at a glance</span></figcaption></figure>
       </div>
-    </section>
-  </div>
+    </div>
+  </section>
 
-  <div class="wrap">
-    <section id="screens">
-      <div class="head reveal">
-        <span class="eyebrow">Take a look</span>
-        <h2>A normal window, a calmer UI</h2>
-        <p>A real Windows title bar, five palettes, six accents and Plus Jakarta Sans throughout.</p>
+  <section id="install">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Install</span>
+        <h2>Two minutes, no administrator prompt.</h2>
+        <p>The installer is per-user and upgrades in place. Your profiles, mappings and settings in %APPDATA%\AmueKeyFlow are never touched.</p>
       </div>
-      <div class="tabs" role="tablist">
-        <button class="tab" role="tab" aria-selected="true" data-src="assets/dashboard.png" data-label="Dashboard">Dashboard</button>
-        <button class="tab" role="tab" aria-selected="false" data-src="assets/mapping-editor.png" data-label="Key Mapper">Key Mapper</button>
-        <button class="tab" role="tab" aria-selected="false" data-src="assets/key-tester.png" data-label="Key Tester">Key Tester</button>
-        <button class="tab" role="tab" aria-selected="false" data-src="assets/voice-fx.png" data-label="Voice FX">Voice FX</button>
-        <button class="tab" role="tab" aria-selected="false" data-src="assets/tools.png" data-label="Tools">Tools</button>
-        <button class="tab" role="tab" aria-selected="false" data-src="assets/settings.png" data-label="Settings">Settings</button>
-      </div>
-      <div class="shot stage reveal" id="stage">
-        <div class="titlebar"><span class="t" id="shot-label"><i></i>Amue KeyFlow — Dashboard</span><span class="winctl"><span>—</span><span>▢</span><span>✕</span></span></div>
-        <img id="shot-img" src="assets/dashboard.png" alt="Amue KeyFlow dashboard">
-      </div>
-
-      <div class="themes" style="margin-top:18px">
-        <div class="theme reveal"><span class="sw" style="background:#1c1c1e"><i style="background:#8b7cf8"></i></span><span><b>Graphite</b><span>Default dark</span></span></div>
-        <div class="theme reveal"><span class="sw" style="background:#0f1424"><i style="background:#5b8cff"></i></span><span><b>Midnight</b><span>Deep navy</span></span></div>
-        <div class="theme reveal"><span class="sw" style="background:#222831"><i style="background:#a3be8c"></i></span><span><b>Nord</b><span>Cool slate</span></span></div>
-        <div class="theme reveal"><span class="sw" style="background:#f6f1e9"><i style="background:#f59e0b"></i></span><span><b>Sand</b><span>Warm light</span></span></div>
-        <div class="theme reveal"><span class="sw" style="background:#f5f5f7"><i style="background:#7c6af7"></i></span><span><b>Daylight</b><span>Clean light</span></span></div>
-      </div>
-    </section>
-  </div>
-
-  <div class="wrap">
-    <section id="install">
-      <div class="head reveal">
-        <span class="eyebrow">Three steps</span>
-        <h2>Install in under a minute</h2>
-        <p>Upgrades in place and keeps your mappings, profiles and recordings.</p>
-      </div>
-      <div class="steps">
-        <div class="step reveal">
-          <h3>Download the setup</h3>
-          <p><code>AmueKeyFlow-1.6.3-Setup.exe</code> from the official GitHub release.</p>
+      <div class="install-grid">
+        <div class="steps reveal">
+          <div class="step">
+            <div><h3>Download the installer</h3><p>Grab <code>AmueKeyFlow-1.7.0-Setup.exe</code> (about 46 MB) from the release below.</p></div>
+          </div>
+          <div class="step">
+            <div><h3>Run it</h3><p>It installs to <code>%LOCALAPPDATA%\Programs\Amue KeyFlow</code> and offers Start Menu and optional desktop shortcuts.</p></div>
+          </div>
+          <div class="step">
+            <div><h3>Create your first mapping</h3><p>Key Mapper → Add New Mapping, press the chord you want to replace, choose what it should do. Test it on the Key Tester page.</p></div>
+          </div>
+          <div class="note">
+            <span aria-hidden="true">!</span>
+            <div><b>The build is not code-signed yet</b>, so Windows SmartScreen may say “unknown publisher”. Choose <b>More info → Run anyway</b>. Source and build scripts are in the repository if you'd rather compile it yourself.</div>
+          </div>
         </div>
-        <div class="step reveal">
-          <h3>Run it</h3>
-          <p>No administrator rights. SmartScreen may ask — choose <strong>More info → Run anyway</strong>.</p>
-        </div>
-        <div class="step reveal">
-          <h3>Start mapping</h3>
-          <p>Your data in <code>%APPDATA%\AmueKeyFlow</code> is never touched by an update.</p>
+        <div class="reveal">
+          <div class="card">
+            <h3 style="margin-top:0">From source</h3>
+            <p>Python 3.11+, Windows 10/11.</p>
+            <pre>git clone https://github.com/amuejunankar/AmueKeyFlow
+cd AmueKeyFlow
+python -m pip install -r requirements.txt
+python main.py</pre>
+            <p style="margin-top:16px">Build the installer with <code>build/build.ps1 -Installer</code> once PyInstaller and Inno Setup 6 are installed.</p>
+          </div>
         </div>
       </div>
-      <p class="note">Windows 10 or 11 (64-bit). Installer MD5: <code>42ea812b1833cd59caad4e7e934836bf</code></p>
-    </section>
-  </div>
+    </div>
+  </section>
 
-  <div class="wrap" style="padding-bottom:76px">
-    <div class="cta reveal">
-      <h2>Stop retyping. Start mapping.</h2>
-      <p>Free, offline and yours to configure — no account, no subscription, no telemetry.</p>
-      <div class="actions" style="justify-content:center">
-        <a class="btn btn-primary" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v1.6.3/AmueKeyFlow-1.6.3-Setup.exe">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 12 5 5 5-5"/><path d="M5 21h14"/></svg>
-          Download Amue KeyFlow 1.6.3
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Good to know</span>
+        <h2>Questions people actually ask.</h2>
+      </div>
+      <div class="reveal">
+        <details>
+          <summary>Does it need administrator rights?</summary>
+          <p>No. A normal desktop process can hook the keyboard and inject input. Only administrator windows (UIPI) and secure sequences like Ctrl+Alt+Del are out of reach — run as administrator if you need coverage there.</p>
+        </details>
+        <details>
+          <summary>Does it work in games?</summary>
+          <p>Where the game accepts normal injected input, yes. Titles with kernel anti-cheat can block or flag user-mode hooks; use a profile with mappings disabled, or exit, for those.</p>
+        </details>
+        <details>
+          <summary>How do other apps hear the Voice FX?</summary>
+          <p>Install VB-Cable (free), pick <b>CABLE Input</b> as the output in Voice FX, then <b>CABLE Output</b> as the microphone in Discord, Zoom or your game. Amue KeyFlow detects the cable but never installs drivers.</p>
+        </details>
+        <details>
+          <summary>Does anything leave my computer?</summary>
+          <p>No. No accounts, no telemetry, no update pings. Settings and mappings live in a local SQLite file, recordings in your AppData folder, and crash reports are written next to the log only so you can attach one to a bug report.</p>
+        </details>
+        <details>
+          <summary>Can I go back to my normal keyboard instantly?</summary>
+          <p>Yes. Ctrl+Alt+Shift+F12 is an emergency stop that releases every held key and unhooks the engine. The tray menu and Settings have pause and full-stop too.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta reveal">
+        <div>
+          <h2>Stop fighting your keyboard.</h2>
+          <p>Free, MIT-licensed, and yours to keep. Windows 10 &amp; 11, 64-bit.</p>
+        </div>
+        <a class="btn btn-primary" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v1.7.0/AmueKeyFlow-1.7.0-Setup.exe">
+          Download 1.7.0 <small>· 46 MB</small>
         </a>
       </div>
     </div>
-  </div>
+  </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <span>© 2026 Amue KeyFlow · Windows 10 / 11 64-bit</span>
-    <span>
-      <a href="https://github.com/amuejunankar/AmueKeyFlow">Source on GitHub</a>
-      &nbsp;·&nbsp;
-      <a href="https://github.com/amuejunankar/AmueKeyFlow/releases">All releases</a>
-    </span>
+  <div class="wrap foot">
+    <a class="brand" href="#top"><img src="assets/app-icon.png" alt="" style="width:24px;height:24px"> Amue KeyFlow</a>
+    <div class="foot-links">
+      <a href="https://github.com/amuejunankar/AmueKeyFlow" rel="noopener">GitHub</a>
+      <a href="https://github.com/amuejunankar/AmueKeyFlow/releases" rel="noopener">Releases</a>
+      <a href="https://github.com/amuejunankar/AmueKeyFlow/blob/main/LICENSE" rel="noopener">MIT licence</a>
+      <span>© <span id="year">2026</span> Amue</span>
+    </div>
   </div>
 </footer>
 
 <script>
-  // Scroll reveal — one observer, no libraries.
-  const reveal = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in');
-          io.unobserve(entry.target);
-        }
-      });
-    }, {rootMargin: '0px 0px -8% 0px', threshold: 0.08});
-    reveal.forEach((el) => io.observe(el));
-  } else {
-    reveal.forEach((el) => el.classList.add('in'));
-  }
+  const header = document.querySelector("header");
+  const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 8);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
 
-  // Screenshot tabs with a short cross-fade.
-  const stage = document.getElementById('stage');
-  const img = document.getElementById('shot-img');
-  const label = document.getElementById('shot-label');
-  document.querySelectorAll('.tab').forEach((tab) => {
-    tab.addEventListener('click', () => {
-      if (tab.getAttribute('aria-selected') === 'true') return;
-      document.querySelectorAll('.tab').forEach((other) => other.setAttribute('aria-selected', String(other === tab)));
-      stage.classList.add('swap');
-      const next = new Image();
-      next.onload = () => {
-        img.src = tab.dataset.src;
-        img.alt = 'Amue KeyFlow ' + tab.dataset.label;
-        label.innerHTML = '<i></i>Amue KeyFlow — ' + tab.dataset.label;
-        stage.classList.remove('swap');
-      };
-      next.src = tab.dataset.src;
-    });
-  });
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  const reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) { entry.target.classList.add("in"); io.unobserve(entry.target); }
+      }
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    reveals.forEach((el) => io.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add("in"));
+  }
 </script>
 </body>
 </html>

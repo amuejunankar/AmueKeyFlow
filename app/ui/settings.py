@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
-from PySide6.QtCore import QRectF, Qt, Signal
-from PySide6.QtGui import QFont, QLinearGradient, QPainter, QPen
+from PySide6.QtCore import QRectF, QSize, Qt, Signal
+from PySide6.QtGui import QColor, QFont, QLinearGradient, QPainter, QPen
 from PySide6.QtWidgets import (
-    QComboBox,
+    QGridLayout,
     QHBoxLayout,
     QLabel,
+    QSizePolicy,
     QVBoxLayout,
     QWidget,
 )
@@ -19,7 +20,7 @@ from app.ui.components.buttons import make_button
 from app.ui.components.cards import SectionCard
 from app.ui.components.dialogs import Toast
 from app.ui.components.toggle import ToggleSwitch
-from app.ui.theme import color, palette, theme_options
+from app.ui.theme import THEMES, color, palette, preview_colors
 
 
 class SettingRow(QWidget):
@@ -100,6 +101,125 @@ class AccentSwatch(QWidget):
         painter.end()
 
 
+class ThemeTile(QWidget):
+    """Clickable mini preview of one theme."""
+
+    clicked = Signal(str)
+    HEIGHT = 88
+
+    def __init__(self, key: str, label: str, parent: QWidget | None = None):
+        super().__init__(parent)
+        self.key = key
+        self.label = label
+        self.selected = False
+        self._hover = False
+        self.setFixedHeight(self.HEIGHT)
+        self.setMinimumWidth(132)
+        self.setCursor(Qt.PointingHandCursor)
+        self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
+        self.setToolTip(f"{label} theme")
+        self.setAccessibleName(f"{label} theme")
+
+    def set_selected(self, selected: bool) -> None:
+        if self.selected == selected:
+            return
+        self.selected = selected
+        self.update()
+
+    def enterEvent(self, event):  # noqa: N802
+        self._hover = True
+        self.update()
+        super().enterEvent(event)
+
+    def leaveEvent(self, event):  # noqa: N802
+        self._hover = False
+        self.update()
+        super().leaveEvent(event)
+
+    def mouseReleaseEvent(self, event):  # noqa: N802
+        if event.button() == Qt.LeftButton and self.rect().contains(event.position().toPoint()):
+            self.clicked.emit(self.key)
+        super().mouseReleaseEvent(event)
+
+    def sizeHint(self) -> QSize:  # noqa: N802
+        return QSize(150, self.HEIGHT)
+
+    def _draw_mini(self, painter: QPainter, area: QRectF, colors: dict, accent_color: QColor, clip: QRectF | None) -> None:
+        if clip is not None:
+            painter.save()
+            painter.setClipRect(clip)
+        painter.setBrush(QColor(colors["bg"]))
+        painter.setPen(Qt.NoPen)
+        painter.drawRoundedRect(area, 7, 7)
+        sidebar = QRectF(area.left(), area.top(), 22, area.height())
+        painter.setBrush(QColor(colors["sidebar"]))
+        painter.drawRoundedRect(sidebar, 7, 7)
+        painter.setBrush(QColor(colors["surface"]))
+        for index in range(3):
+            painter.drawRoundedRect(
+                QRectF(area.left() + 6, area.top() + 9 + index * 9, 10, 3.5), 1.6, 1.6
+            )
+        painter.setBrush(QColor(colors["surface"]))
+        painter.drawRoundedRect(
+            QRectF(sidebar.right() + 7, area.top() + 8, area.width() - 43, 10), 4, 4
+        )
+        painter.drawRoundedRect(
+            QRectF(sidebar.right() + 7, area.top() + 23, area.width() - 58, 8), 4, 4
+        )
+        painter.setBrush(accent_color)
+        painter.drawRoundedRect(
+            QRectF(sidebar.right() + 7, area.top() + 36, 24, 7), 3.5, 3.5
+        )
+        if clip is not None:
+            painter.restore()
+
+    def paintEvent(self, event):  # noqa: N802
+        p = palette()
+        accent_color = QColor(p["accent"]["primary"])
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.Antialiasing, True)
+        rect = QRectF(self.rect()).adjusted(1.5, 1.5, -1.5, -1.5)
+
+        hover_bg = color(p["white"], 20)
+        painter.setBrush(hover_bg if self._hover else Qt.NoBrush)
+        painter.setPen(Qt.NoPen)
+        if self._hover:
+            painter.drawRoundedRect(rect, 11, 11)
+
+        area = rect.adjusted(8, 8, -8, -26)
+        if self.key == "system":
+            self._draw_mini(painter, area, preview_colors("dark"), accent_color, None)
+            light = preview_colors("light")
+            self._draw_mini(
+                painter,
+                area,
+                light,
+                accent_color,
+                QRectF(area.center().x(), area.top(), area.width() / 2, area.height()),
+            )
+            painter.setPen(QPen(color(p["white"], 90), 1))
+            painter.drawLine(int(area.center().x()), int(area.top() + 2), int(area.center().x()), int(area.bottom() - 2))
+        else:
+            self._draw_mini(painter, area, preview_colors(self.key), accent_color, None)
+
+        font = QFont(self.font())
+        font.setPointSizeF(9.4)
+        font.setWeight(QFont.DemiBold if (self.selected or self._hover) else QFont.Medium)
+        painter.setFont(font)
+        painter.setPen(QColor(p["text"] if (self.selected or self._hover) else p["muted"]))
+        painter.drawText(
+            QRectF(rect.left() + 10, rect.bottom() - 24, rect.width() - 20, 20),
+            Qt.AlignVCenter | Qt.AlignLeft,
+            self.label,
+        )
+
+        if self.selected:
+            painter.setBrush(Qt.NoBrush)
+            painter.setPen(QPen(color(p["accent"]["primary"], 220), 2))
+            painter.drawRoundedRect(rect, 11, 11)
+        painter.end()
+
+
 class SettingsPage(ScrollPage):
     title = "Settings"
     subtitle = "Startup, appearance and backup"
@@ -134,25 +254,6 @@ class SettingsPage(ScrollPage):
 
         switch.toggled.connect(handler)
         return switch
-
-    def _combo(self, options: list[tuple[str, object]], key: str | None = None, on_change=None) -> QComboBox:
-        combo = QComboBox()
-        for label, value in options:
-            combo.addItem(label, value)
-        combo.setFixedWidth(210)
-        if key or on_change:
-            def handler(_index: int) -> None:
-                if self._building:
-                    return
-                value = combo.currentData()
-                if on_change is not None:
-                    on_change(value)
-                elif key:
-                    self.controller.settings.set(key, value)
-                    self.controller.refresh_state()
-
-            combo.currentIndexChanged.connect(handler)
-        return combo
 
     # -- general -----------------------------------------------------------
     def _build_general(self) -> None:
@@ -197,8 +298,25 @@ class SettingsPage(ScrollPage):
     # -- appearance --------------------------------------------------------
     def _build_appearance(self) -> None:
         card = self._section("Appearance", "Theme and accent colour")
-        self.theme_combo = self._combo(theme_options(), on_change=self._on_theme_change)
-        card.body.addWidget(SettingRow("Theme", "Five palettes, or follow Windows.", self.theme_combo))
+        grid_host = QWidget()
+        grid = QGridLayout(grid_host)
+        grid.setContentsMargins(0, 0, 0, 0)
+        grid.setSpacing(8)
+        self.theme_tiles: dict[str, ThemeTile] = {}
+        keys = list(THEMES) + ["system"]
+        for index, theme_key in enumerate(keys):
+            label = "Follow Windows" if theme_key == "system" else THEMES[theme_key]["label"]
+            tile = ThemeTile(theme_key, label)
+            tile.clicked.connect(self._on_theme_tile)
+            self.theme_tiles[theme_key] = tile
+            grid.addWidget(tile, index // 3, index % 3)
+        for column in range(3):
+            grid.setColumnStretch(column, 1)
+        card.body.addWidget(grid_host)
+        hint = QLabel(f"{len(THEMES)} hand-tuned palettes, plus follow-Windows. Changes apply instantly.")
+        hint.setProperty("muted", True)
+        hint.setWordWrap(True)
+        card.body.addWidget(hint)
 
         swatches_widget = QWidget()
         swatch_layout = QHBoxLayout(swatches_widget)
@@ -212,8 +330,10 @@ class SettingsPage(ScrollPage):
             swatch_layout.addWidget(swatch)
         card.body.addWidget(SettingRow("Accent colour", "Highlights and active states.", swatches_widget))
 
-    def _on_theme_change(self, value) -> None:
-        self.controller.settings.set("theme", value)
+    def _on_theme_tile(self, key: str) -> None:
+        if self._building:
+            return
+        self.controller.settings.set("theme", key)
         self.controller.apply_appearance()
 
     def _on_accent_change(self, key: str) -> None:
@@ -263,6 +383,16 @@ class SettingsPage(ScrollPage):
             SettingRow("Configuration", "Export or restore all profiles.", buttons)
         )
 
+        copy_button = make_button("Copy diagnostics", "ghost", "copy")
+        copy_button.clicked.connect(self.controller.copy_diagnostics)
+        card.body.addWidget(
+            SettingRow(
+                "Diagnostics",
+                "Version, engine state and the last log lines. Crash reports stay in the logs folder.",
+                copy_button,
+            )
+        )
+
         about = QLabel(f"{APP_NAME} {APP_VERSION} · Offline by design.")
         about.setProperty("muted", True)
         card.body.addWidget(about)
@@ -275,7 +405,9 @@ class SettingsPage(ScrollPage):
         self.start_min_toggle.setChecked(s.get_bool("launch_minimized", False), animate=False)
         self.minimize_toggle.setChecked(s.get_bool("minimize_to_tray"), animate=False)
         self.activity_toggle.setChecked(s.get_bool("activity_logging", True), animate=False)
-        self.theme_combo.setCurrentIndex(max(0, self.theme_combo.findData(s.get("theme"))))
+        theme_key = str(s.get("theme"))
+        for key, tile in self.theme_tiles.items():
+            tile.set_selected(key == theme_key)
         accent_key = str(s.get("accent"))
         for key, swatch in self.swatches.items():
             swatch.set_selected(key == accent_key)

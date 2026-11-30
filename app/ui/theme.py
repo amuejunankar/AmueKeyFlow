@@ -141,6 +141,134 @@ THEMES: dict[str, dict] = {
             "popup": "#FFFCF7",
         },
     },
+    "carbon": {
+        "label": "Carbon",
+        "kind": "dark",
+        "colors": {
+            "bg": "#17181A",
+            "panel": "#1D1F22",
+            "panel_alt": "#24272B",
+            "card": "#1C1E21",
+            "card_hover": "#25282C",
+            "sidebar": "#1A1C1F",
+            "surface": "#24272B",
+            "surface_hover": "#2E3237",
+            "text": "#F3F4F5",
+            "muted": "#9AA0A6",
+            "faint": "#6B7177",
+            "popup": "#212327",
+        },
+    },
+    "ocean": {
+        "label": "Ocean",
+        "kind": "dark",
+        "colors": {
+            "bg": "#0B1B22",
+            "panel": "#10242D",
+            "panel_alt": "#14303B",
+            "card": "#112630",
+            "card_hover": "#173541",
+            "sidebar": "#0E2029",
+            "surface": "#17323D",
+            "surface_hover": "#1F404D",
+            "text": "#E6F4F8",
+            "muted": "#8FB3BF",
+            "faint": "#5E7F8C",
+            "popup": "#132932",
+            "success": "#34D399",
+            "warning": "#FBBF24",
+            "danger": "#FB7185",
+            "info": "#38BDF8",
+        },
+    },
+    "forest": {
+        "label": "Forest",
+        "kind": "dark",
+        "colors": {
+            "bg": "#10160F",
+            "panel": "#161E15",
+            "panel_alt": "#1C261B",
+            "card": "#151D14",
+            "card_hover": "#1E291C",
+            "sidebar": "#131A12",
+            "surface": "#1F2A1D",
+            "surface_hover": "#293828",
+            "text": "#ECF3E8",
+            "muted": "#9DB199",
+            "faint": "#6E8069",
+            "popup": "#182116",
+            "success": "#86C27A",
+            "warning": "#D9B36B",
+            "danger": "#E06C75",
+            "info": "#7FB0C9",
+        },
+    },
+    "plum": {
+        "label": "Plum",
+        "kind": "dark",
+        "colors": {
+            "bg": "#17131C",
+            "panel": "#1E1826",
+            "panel_alt": "#251E31",
+            "card": "#1D1725",
+            "card_hover": "#262030",
+            "sidebar": "#1A1521",
+            "surface": "#2A2238",
+            "surface_hover": "#342A45",
+            "text": "#F1EBFA",
+            "muted": "#B3A3C7",
+            "faint": "#7C6E8F",
+            "popup": "#221B2C",
+            "success": "#5BD6A2",
+            "warning": "#F2C14E",
+            "danger": "#FF6B81",
+            "info": "#9B8CFF",
+        },
+    },
+    "mint": {
+        "label": "Mint",
+        "kind": "light",
+        "colors": {
+            "bg": "#F2F6F3",
+            "panel": "#FFFFFF",
+            "panel_alt": "#E9F1EC",
+            "card": "#FFFFFF",
+            "card_hover": "#F6FBF8",
+            "sidebar": "#E5EEE8",
+            "surface": "#FFFFFF",
+            "surface_hover": "#EEF6F1",
+            "text": "#17241D",
+            "muted": "#64786B",
+            "faint": "#A6B8AB",
+            "popup": "#FFFFFF",
+            "success": "#12A150",
+            "warning": "#B45309",
+            "danger": "#DC2626",
+            "info": "#0E7490",
+        },
+    },
+    "blush": {
+        "label": "Blush",
+        "kind": "light",
+        "colors": {
+            "bg": "#FBF3F4",
+            "panel": "#FFFFFF",
+            "panel_alt": "#F7E9EC",
+            "card": "#FFFFFF",
+            "card_hover": "#FCF5F6",
+            "sidebar": "#F5E6E9",
+            "surface": "#FFFFFF",
+            "surface_hover": "#FAEFF1",
+            "text": "#2A1D20",
+            "muted": "#7E6A6E",
+            "faint": "#C0A9AE",
+            "popup": "#FFFFFF",
+            "success": "#15803D",
+            "warning": "#B45309",
+            "danger": "#E5484D",
+            "info": "#2563EB",
+        },
+    },
 }
 
 _state: dict = {**_DARK, "accent": ACCENTS["violet"], "theme_name": "dark"}
@@ -179,17 +307,23 @@ def theme_options() -> list[tuple[str, str]]:
     return options
 
 
+def preview_colors(theme_name: str, system_is_dark: bool = True) -> dict:
+    """Merged colours for a theme without touching the live palette.
+
+    Used by the theme picker so a tile can show a mini preview of a look the
+    user has not applied.
+    """
+    if theme_name == "system":
+        return dict(_DARK if system_is_dark else _LIGHT)
+    spec = THEMES.get(theme_name, THEMES["dark"])
+    base = dict(_DARK if spec["kind"] == "dark" else _LIGHT)
+    base.update(spec["colors"])
+    return base
+
+
 def apply_appearance(theme_name: str, accent_name: str, system_is_dark: bool = True) -> None:
     global _state
-    if theme_name == "system":
-        use_dark = system_is_dark
-        overrides = {}
-    else:
-        spec = THEMES.get(theme_name, THEMES["dark"])
-        use_dark = spec["kind"] == "dark"
-        overrides = spec["colors"]
-    base = dict(_DARK if use_dark else _LIGHT)
-    base.update(overrides)
+    base = preview_colors(theme_name, system_is_dark)
     base["accent"] = ACCENTS.get(accent_name, ACCENTS["violet"])
     base["theme_name"] = theme_name
     _state.clear()
@@ -346,6 +480,23 @@ QPushButton:disabled {{
     color: {p["faint"]};
     background: transparent;
     border: 1px solid {border};
+}}
+QPushButton#QuickJump {{
+    background: {rgba(p["white"], p["input_alpha"])};
+    border: 1px solid {border};
+    color: {muted};
+    text-align: left;
+    padding: 9px 12px;
+    font-size: 12px;
+    font-weight: 500;
+}}
+QPushButton#QuickJump:hover {{
+    color: {text};
+    border: 1px solid {border_strong};
+    background: {p["surface_hover"]};
+}}
+QPushButton#QuickJump:pressed {{
+    background: {rgba(accent_color, 40)};
 }}
 QPushButton[variant="primary"] {{
     background: {accent_color};
@@ -620,6 +771,14 @@ QListWidget#ToolRail::item:selected {{
     color: {text};
     background: {rgba(accent_color, 52)};
     font-weight: 600;
+}}
+QListWidget#PaletteList::item {{
+    padding: 0px;
+    margin: 1px 0px;
+    border-radius: 7px;
+}}
+QListWidget#PaletteList::item:selected {{
+    background: {rgba(accent_color, 52)};
 }}
 
 QFrame#Separator {{

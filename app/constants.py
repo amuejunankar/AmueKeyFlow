@@ -8,7 +8,7 @@ from pathlib import Path
 
 APP_NAME = "Amue KeyFlow"
 APP_SLUG = "AmueKeyFlow"
-APP_VERSION = "1.6.3"
+APP_VERSION = "1.7.0"
 APP_PUBLISHER = "Amue"
 APP_DESCRIPTION = "Windows keyboard mapper and shortcut automation"
 
@@ -67,7 +67,7 @@ DEFAULT_SETTINGS: dict[str, object] = {
     "confirm_exit": False,
     "caffeine_enabled": False,
     # Appearance
-    "theme": "dark",  # "dark" | "light" | "system"
+    "theme": "dark",  # any THEMES key | "system"
     "accent": "violet",  # "violet" | "blue" | "cyan" | "magenta"
     # Keyboard engine
     "engine_enabled": True,
@@ -104,6 +104,12 @@ DEFAULT_SETTINGS: dict[str, object] = {
 
 #: Short, honest release notes shown once per version inside the app.
 RELEASE_HIGHLIGHTS: dict[str, list[str]] = {
+    "1.7.0": [
+        "A new workspace: collapsible navigation, a quick-jump palette on Ctrl+K, and Alt+1…8 page shortcuts.",
+        "Eleven hand-tuned themes with live previews, from Carbon and Ocean to Mint and Blush.",
+        "Faster startup and lower memory: pages and tools are built only when you open them.",
+        "Crash reports are written beside the log, and Settings → Copy diagnostics collects a support bundle.",
+    ],
     "1.6.3": [
         "Ten desktop tools: floating timer, soundboard, find my mouse, performance graphs and more.",
         "A normal Windows title bar, so close, minimise and maximise just work.",

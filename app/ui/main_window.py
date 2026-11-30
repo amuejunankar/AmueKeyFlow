@@ -51,6 +51,8 @@ class MainWindow(QWidget):
 
         self.sidebar = Sidebar()
         self.sidebar.navigated.connect(self.navigate)
+        self.sidebar.search_requested.connect(self.controller.open_search)
+        self.sidebar.collapse_toggled.connect(self._on_sidebar_collapsed)
         root.addWidget(self.sidebar)
 
         content = QWidget()
@@ -90,8 +92,17 @@ class MainWindow(QWidget):
         QShortcut(QKeySequence("Ctrl+N"), self, activated=self.controller.create_mapping)
         QShortcut(QKeySequence("Ctrl+Shift+P"), self, activated=self.controller.toggle_pause)
         QShortcut(QKeySequence("?"), self, activated=self.show_shortcuts)
+        for index, page_key in enumerate(self._page_factories, start=1):
+            QShortcut(
+                QKeySequence(f"Alt+{index}"),
+                self,
+                activated=lambda key=page_key: self.navigate(key),
+            )
 
         self._restore_geometry()
+        self.sidebar.set_collapsed(
+            bool(self._settings.value("window/sidebar_collapsed", False)),
+        )
 
     def show_shortcuts(self) -> None:
         """Open the cheat sheet, except while the user is typing in a field."""
@@ -126,6 +137,27 @@ class MainWindow(QWidget):
             page.on_shown()
         except Exception:  # pragma: no cover
             log.exception("Page refresh failed for %s", key)
+
+    def open_tool(self, key: str) -> None:
+        """Open the Tools page with one utility already selected."""
+        self.navigate("tools")
+        page = self.pages.get("tools")
+        select = getattr(page, "select_tool", None)
+        if callable(select):
+            select(key)
+
+    def _on_sidebar_collapsed(self, collapsed: bool) -> None:
+        try:
+            self._settings.setValue("window/sidebar_collapsed", bool(collapsed))
+        except Exception:  # pragma: no cover - cosmetics must not fail
+            pass
+
+    def refresh_theme(self) -> None:
+        """Repaint widgets that cache palette colours instead of reading them."""
+        self.sidebar.refresh_theme()
+        self.topbar.update()
+        self.update()
+        self._apply_native_frame()
 
     def refresh_current_page(self) -> None:
         page = self.pages.get(self.current_page_key)

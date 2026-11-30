@@ -98,7 +98,7 @@ def main() -> int:
     controller.refresh_state(full=True)
     app.processEvents()
 
-    for key in ("dashboard", "mapper", "tester", "voice", "profiles", "activity", "settings"):
+    for key in ("dashboard", "mapper", "tester", "voice", "profiles", "activity", "tools", "settings"):
         window.navigate(key)
         if key == "tester":
             tester = window.pages["tester"]

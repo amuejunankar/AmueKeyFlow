@@ -79,9 +79,10 @@ class TopBar(QWidget):
         layout.addLayout(titles)
         layout.addStretch(1)
 
-        self.search_button = make_button("Search", "ghost", "search")
-        self.search_button.setText("Search  ·  Ctrl K")
-        self.search_button.setToolTip("Search mappings (Ctrl+K)")
+        self.search_button = make_button("Jump to anything", "ghost", "search")
+        self.search_button.setText("Jump to anything   Ctrl K")
+        self.search_button.setToolTip("Pages, tools, mappings and actions (Ctrl+K)")
+        self.search_button.setAccessibleName("Quick jump")
         self.search_button.clicked.connect(self.search_requested.emit)
         layout.addWidget(self.search_button)
 
@@ -103,7 +104,12 @@ class TopBar(QWidget):
     def resizeEvent(self, event):  # noqa: N802
         super().resizeEvent(event)
         width = self.width()
-        text = "Search" if width < 760 else "Search  ·  Ctrl K"
+        if width < 700:
+            text = "Jump"
+        elif width < 860:
+            text = "Jump   Ctrl K"
+        else:
+            text = "Jump to anything   Ctrl K"
         if self.search_button.text() != text:
             self.search_button.setText(text)
         self.mappings_label.setVisible(width >= 620)

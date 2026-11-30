@@ -126,6 +126,15 @@ class ToolsPage(QWidget):
         except Exception:  # pragma: no cover - a page must not break the hub
             log.exception("Showing the %s tool failed", key)
 
+    def select_tool(self, key: str) -> bool:
+        """Select a utility by key (used by the quick-jump palette)."""
+        for row in range(self.list.count()):
+            item = self.list.item(row)
+            if item.data(Qt.UserRole) == key:
+                self.list.setCurrentRow(row)
+                return True
+        return False
+
     # -- honoured by MainWindow -------------------------------------------
     def refresh(self) -> None:
         page = self.pages.get(self.current_key)

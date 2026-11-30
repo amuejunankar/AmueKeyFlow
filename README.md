@@ -56,8 +56,12 @@ import/export are all built in.
 - **Native Windows window** — a real title bar with working minimise, maximise and close,
   remembered window size, and a caption bar that follows the active theme.
 - **Polished UI** — custom QSS theme, painted cards and chips, animated switches, bundled
-  Plus Jakarta Sans type, five themes (Graphite, Midnight, Nord, Sand, Daylight) plus
-  follow-Windows, and six accent colours.
+  Plus Jakarta Sans type, **eleven themes** with live previews (Graphite, Daylight,
+  Midnight, Ocean, Carbon, Forest, Plum, Nord, Sand, Mint, Blush) plus follow-Windows, and
+  six accent colours.
+- **Navigation built for speed** — a grouped sidebar that collapses to an icon rail, a
+  **Ctrl+K quick jump** across pages, tools, mappings and actions, and `Alt+1…8` page
+  shortcuts, so nothing is more than two keystrokes away.
 - **Caffeine** — one switch keeps the display and the computer awake while it is on, so
   long recordings, calls and downloads never get interrupted by the screensaver or sleep.
   It lives on the dashboard and in the tray menu, and the choice survives a restart.
@@ -86,7 +90,7 @@ import/export are all built in.
 ### From the executable
 
 Run `dist\AmueKeyFlow\AmueKeyFlow.exe` (after building, see below), or build the
-installer and run `installer\output\AmueKeyFlow-1.6.3-Setup.exe`.
+installer and run `installer\output\AmueKeyFlow-1.7.0-Setup.exe`.
 
 ### From source
 
@@ -342,7 +346,8 @@ is on and normal power management returns the moment it is switched off.
 | Hook watchdog | If the hook thread dies, it is reinstalled automatically (up to three attempts) and the UI is notified. |
 | Cleanup | Engine stop, emergency stop and app exit release every simulated key and physical modifier state. |
 | Backups | The database is backed up before migrations, before a destructive import, and on exit (last 20 kept). |
-| Errors | Rotating log in `%APPDATA%\AmueKeyFlow\logs\keyflow.log`; injection failures surface as activity errors and notifications. |
+| Errors | Rotating log in `%APPDATA%\AmueKeyFlow\logs\keyflow.log`; injection failures surface as activity errors and notifications. An unhandled exception or a hard fault writes a crash report beside the log instead of vanishing with the window. |
+| Support | **Settings → Diagnostics → Copy diagnostics** copies the version, engine state and the last 40 log lines to the clipboard. Nothing is sent anywhere. |
 
 Windows secure sequences (`Ctrl+Alt+Del`, secure desktop) cannot be intercepted by
 user-mode hooks and are never attempted. UAC/elevated windows are discussed under
@@ -358,9 +363,9 @@ The page only shows the options most people change:
 window always exits), log mapping activity. **Caffeine** (keep the screen awake) is on the dashboard and in the
 tray menu rather than in Settings.
 
-**Appearance** — five themes (Graphite, Midnight, Nord, Sand, Daylight) or follow
-Windows, six accent colours (violet, blue, cyan, magenta, amber, rose), applied immediately
-and persisted.
+**Appearance** — eleven themes with clickable live previews (Graphite, Daylight, Midnight,
+Ocean, Carbon, Forest, Plum, Nord, Sand, Mint, Blush) or follow-Windows, six accent colours
+(violet, blue, cyan, magenta, amber, rose), applied immediately and persisted.
 
 **Keyboard** — keyboard engine on/off, emergency stop hotkey.
 
@@ -447,6 +452,8 @@ migrations without losing data.
 | `%APPDATA%\AmueKeyFlow\keyflow.db` | SQLite database (profiles, mappings, settings, activity) |
 | `%APPDATA%\AmueKeyFlow\backups\` | Automatic database backups |
 | `%APPDATA%\AmueKeyFlow\logs\keyflow.log` | Rotating log (5 × 1.5 MB) |
+| `%APPDATA%\AmueKeyFlow\logs\crash-*.log` | Traceback from an unhandled exception, written when the app dies (last 10 kept) |
+| `%APPDATA%\AmueKeyFlow\logs\faults.log` | `faulthandler` output for hard faults (segfault, abort) |
 | `%APPDATA%\AmueKeyFlow\exports\` | Default export location |
 | `%APPDATA%\AmueKeyFlow\recordings\` | Voice FX WAV recordings |
 
@@ -490,7 +497,7 @@ amue-keyflow/
 │   ├── database/               database.py models.py migrations.py
 │   ├── services/               profiles, settings, startup, tray, activity, import/export
 │   └── resources/              Inter fonts, generated icon, icon licence
-├── tests/                      105 automated tests
+├── tests/                      113 automated tests
 ├── tools/                      make_icon.py, smoke_ui.py, engine_check.py
 ├── build/                      PyInstaller spec, version info, build.ps1
 └── installer/                  Inno Setup script + instructions
@@ -520,7 +527,7 @@ powershell -ExecutionPolicy Bypass -File build\build.ps1
 & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\amue_keyflow.iss
 ```
 
-Result: `installer\output\AmueKeyFlow-1.6.3-Setup.exe` (~46 MB; the audio engine adds
+Result: `installer\output\AmueKeyFlow-1.7.0-Setup.exe` (~46 MB; the audio engine adds
 about 12 MB). The script is compatible
 with Inno Setup 6.0.5 and newer and was compiled and install-tested here. The installer
 offers Start Menu and optional desktop shortcuts, an optional per-user startup entry,
@@ -536,7 +543,7 @@ Build outputs are not committed. After the two commands above you have:
 
 ```
 dist\AmueKeyFlow\AmueKeyFlow.exe                     portable build
-installer\output\AmueKeyFlow-1.6.3-Setup.exe        installer
+installer\output\AmueKeyFlow-1.7.0-Setup.exe        installer
 ```
 
 ### Code signing
@@ -566,7 +573,7 @@ for every variable, timestamping and the verification commands.
 
 ## Tests and verification status
 
-Automated (`python -m pytest -q`): **105 passed** — mapping resolution/suppression,
+Automated (`python -m pytest -q`): **113 passed** — mapping resolution/suppression,
 repeat policies, release/toggle/hold triggers, specific modifiers, emergency hotkey,
 conflict detection, profile lifecycle and persistence, settings persistence, migration
 version, import validation (malformed/oversized/duplicate/invalid outputs), export/import
@@ -649,7 +656,7 @@ protection. Physical key tests therefore need a human at the keyboard, as listed
 | Startup entry missing | Settings → General → Start with Windows; the registry value is `HKCU\…\Run\AmueKeyFlow`. |
 | High CPU | The engine is event-driven; idle CPU is near zero. A stuck auto-repeat mapping can be paused via the tray. |
 
-Logs: `%APPDATA%\AmueKeyFlow\logs\keyflow.log`.
+Logs: `%APPDATA%\AmueKeyFlow\logs\keyflow.log`. If the app closed by itself, attach the newest `logs\crash-*.log` (or Settings → Copy diagnostics) to a bug report.
 
 ---
 
