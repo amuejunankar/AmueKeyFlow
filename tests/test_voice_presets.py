@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import time
 import wave
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -382,6 +383,38 @@ def test_engine_levels_are_silent_when_idle():
     levels = engine.levels()
     assert levels["input_peak"] == 0.0
     assert levels["output_peak"] == 0.0
+
+
+def test_automatic_pick_never_lands_on_stereo_mix(monkeypatch):
+    """With no saved device and no Windows default, choose a microphone."""
+    monkeypatch.setattr(devices, "default_device_index", lambda kind: None)
+    monkeypatch.setattr(devices, "default_device_name", lambda kind: "")
+    pool = [
+        _device(0, "Stereo Mix (Realtek HD Audio Stereo input)", "Windows WDM-KS", 2, 0),
+        _device(1, "Microphone (Realtek HD Audio Mic input)", "Windows WDM-KS", 2, 0),
+    ]
+    candidates = devices.device_candidates(pool, "", prefer_input=True)
+    assert [d.index for d in candidates] == [1]
+
+
+def test_silent_jack_is_rejected_so_the_real_microphone_is_tried(monkeypatch):
+    """An open WDM-KS jack that only sends zeros must not count as audio."""
+    from app.audio import voice_engine
+
+    engine = voice_engine.VoiceEngine(None)
+    engine._stream = SimpleNamespace(active=True)
+    engine._frames_seen = 24000  # plenty of frames…
+    engine._audible = False  # …but every sample is exactly zero
+    monkeypatch.setattr(voice_engine, "START_SETTLE_SECONDS", 0.12)
+    jack = _device(12, "Microphone (Realtek HD Audio Mic input)", "Windows WDM-KS", 2, 0)
+    with pytest.raises(RuntimeError, match="only silence"):
+        engine._wait_for_audio(jack, 2)
+    # The failure explains what to do instead of a bare PortAudio message.
+    message = devices.friendly_error(RuntimeError("… delivered only silence with 2 channel(s)"))
+    assert "Sound" in message and "Refresh" in message
+
+    engine._audible = True  # a real signal returns immediately
+    engine._wait_for_audio(jack, 2)
 
 
 def test_recording_paths_are_unique(tmp_path):

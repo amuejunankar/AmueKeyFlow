@@ -15,17 +15,26 @@ class _IconHalo(QWidget):
     def __init__(self, icon_name: str, parent: QWidget | None = None):
         super().__init__(parent)
         self._icon = icon_name
-        self.setFixedSize(64, 64)
+        self.setFixedSize(56, 56)
 
     def paintEvent(self, event):  # noqa: N802
         p = palette()
         painter = QPainter(self)
         painter.setRenderHint(QPainter.Antialiasing, True)
-        rect = QRectF(0, 0, 64, 64)
+        rect = QRectF(0, 0, 56, 56)
         painter.setBrush(color(p["accent"]["primary"], 26))
-        painter.setPen(color(p["accent"]["primary"], 70))
-        painter.drawRoundedRect(rect.adjusted(0.5, 0.5, -0.5, -0.5), 20, 20)
-        painter.drawPixmap(22, 22, icon_pixmap(self._icon, p["accent"]["primary"] if not p["is_dark"] else p["accent"]["secondary"], 20, 1.6))
+        painter.setPen(Qt.NoPen)
+        painter.drawRoundedRect(rect, 17, 17)
+        painter.drawPixmap(
+            18,
+            18,
+            icon_pixmap(
+                self._icon,
+                p["accent"]["primary"] if not p["is_dark"] else p["accent"]["secondary"],
+                20,
+                1.6,
+            ),
+        )
         painter.end()
 
 

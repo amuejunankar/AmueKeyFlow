@@ -1,12 +1,16 @@
-"""Top navigation bar with page title, search, global toggle and window controls."""
+"""Page header: title, search, the global mappings switch and pause.
+
+Window controls live in the sidebar's top-left corner, where macOS puts them,
+so this bar stays a single calm row of page information and global actions.
+"""
 
 from __future__ import annotations
 
 from PySide6.QtCore import QRectF, Qt, Signal
-from PySide6.QtGui import QColor, QIcon, QPainter, QPen
-from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
+from PySide6.QtGui import QPainter, QPen
+from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
-from app.ui.components.buttons import IconButton, WindowButton, make_button
+from app.ui.components.buttons import make_button
 from app.ui.components.toggle import ToggleSwitch
 from app.ui.icons import icon_pixmap
 from app.ui.theme import color, palette
@@ -16,10 +20,10 @@ class _PauseButton(QPushButton):
     def __init__(self, parent: QWidget | None = None):
         super().__init__(parent)
         self._paused = False
-        self.setFixedSize(34, 32)
+        self._hover = False
+        self.setFixedSize(32, 32)
         self.setCursor(Qt.PointingHandCursor)
-        self.setStyleSheet("QPushButton { background: transparent; border: 1px solid rgba(255,255,255,0.10);"
-                           " border-radius: 9px; padding: 0px; }")
+        self.setStyleSheet("QPushButton { background: transparent; border: none; padding: 0px; }")
         self.setToolTip("Pause mappings")
 
     def set_paused(self, paused: bool) -> None:
@@ -27,17 +31,27 @@ class _PauseButton(QPushButton):
         self.setToolTip("Resume mappings" if paused else "Pause mappings")
         self.update()
 
+    def enterEvent(self, event):  # noqa: N802
+        self._hover = True
+        self.update()
+        super().enterEvent(event)
+
+    def leaveEvent(self, event):  # noqa: N802
+        self._hover = False
+        self.update()
+        super().leaveEvent(event)
+
     def paintEvent(self, event):  # noqa: N802
         p = palette()
         painter = QPainter(self)
         painter.setRenderHint(QPainter.Antialiasing, True)
-        if self.underMouse():
-            painter.setBrush(color(p["white"], 26))
+        if self._hover:
+            painter.setBrush(color(p["white"], 22))
             painter.setPen(Qt.NoPen)
-            painter.drawRoundedRect(QRectF(0.5, 0.5, self.width() - 1, self.height() - 1), 9, 9)
+            painter.drawRoundedRect(QRectF(0.5, 0.5, self.width() - 1, self.height() - 1), 7, 7)
         tint = p["warning"] if self._paused else p["muted"]
         glyph = "play" if self._paused else "pause"
-        painter.drawPixmap(9, 8, icon_pixmap(glyph, tint, 16, 1.8))
+        painter.drawPixmap(8, 8, icon_pixmap(glyph, tint, 16, 1.8))
         painter.end()
 
 
@@ -45,17 +59,14 @@ class TopBar(QWidget):
     search_requested = Signal()
     mappings_toggled = Signal(bool)
     pause_clicked = Signal()
-    minimize_clicked = Signal()
-    maximize_clicked = Signal()
-    close_clicked = Signal()
 
     def __init__(self, parent: QWidget | None = None):
         super().__init__(parent)
-        self.setFixedHeight(88)
-        self._drag_active = False
+        self.setFixedHeight(86)
+        self.setToolTip("Press ? for keyboard shortcuts")
         layout = QHBoxLayout(self)
-        layout.setContentsMargins(28, 18, 16, 12)
-        layout.setSpacing(14)
+        layout.setContentsMargins(32, 22, 24, 14)
+        layout.setSpacing(12)
 
         titles = QVBoxLayout()
         titles.setSpacing(2)
@@ -69,36 +80,24 @@ class TopBar(QWidget):
         layout.addStretch(1)
 
         self.search_button = make_button("Search", "ghost", "search")
+        self.search_button.setText("Search  ·  Ctrl K")
         self.search_button.setToolTip("Search mappings (Ctrl+K)")
         self.search_button.clicked.connect(self.search_requested.emit)
         layout.addWidget(self.search_button)
+
+        self.mappings_label = QLabel("Mappings")
+        self.mappings_label.setProperty("muted", True)
+        layout.addWidget(self.mappings_label)
 
         self.toggle = ToggleSwitch(True)
         self.toggle.setToolTip("Enable or disable all mappings globally")
         self.toggle.toggled.connect(self.mappings_toggled.emit)
         layout.addWidget(self.toggle)
 
+        layout.addSpacing(2)
         self.pause_button = _PauseButton()
         self.pause_button.clicked.connect(self.pause_clicked.emit)
         layout.addWidget(self.pause_button)
-
-        divider = QFrame()
-        divider.setObjectName("VSeparator")
-        divider.setAttribute(Qt.WA_StyledBackground, True)
-        divider.setFixedSize(1, 26)
-        layout.addWidget(divider)
-
-        controls = QHBoxLayout()
-        controls.setSpacing(2)
-        self.min_button = WindowButton("minimize")
-        self.max_button = WindowButton("maximize")
-        self.close_button = WindowButton("close", close=True)
-        self.min_button.clicked.connect(self.minimize_clicked.emit)
-        self.max_button.clicked.connect(self.maximize_clicked.emit)
-        self.close_button.clicked.connect(self.close_clicked.emit)
-        for button in (self.min_button, self.max_button, self.close_button):
-            controls.addWidget(button)
-        layout.addLayout(controls)
 
     # -- state -------------------------------------------------------------
     def set_page(self, title: str, subtitle: str) -> None:
@@ -109,35 +108,10 @@ class TopBar(QWidget):
         self.toggle.blockSignals(True)
         self.toggle.setChecked(enabled, animate=False)
         self.toggle.blockSignals(False)
+        self.mappings_label.setText("Mappings" if enabled else "Mappings off")
 
     def set_paused(self, paused: bool) -> None:
         self.pause_button.set_paused(paused)
-
-    def set_maximized(self, maximized: bool) -> None:
-        self.max_button.set_icon_name("restore" if maximized else "maximize")
-        self.max_button.update()
-
-    # -- dragging ----------------------------------------------------------
-    def mousePressEvent(self, event):  # noqa: N802
-        if event.button() == Qt.LeftButton:
-            handle = self.window().windowHandle()
-            if handle is not None:
-                handle.startSystemMove()
-                event.accept()
-                return
-        super().mousePressEvent(event)
-
-    def mouseDoubleClickEvent(self, event):  # noqa: N802
-        if event.button() == Qt.LeftButton:
-            handle = self.window().windowHandle()
-            if handle is not None:
-                if handle.windowState() & Qt.WindowMaximized:
-                    handle.showNormal()
-                else:
-                    handle.showMaximized()
-            event.accept()
-            return
-        super().mouseDoubleClickEvent(event)
 
     def paintEvent(self, event):  # noqa: N802
         p = palette()
@@ -145,6 +119,4 @@ class TopBar(QWidget):
         painter.setRenderHint(QPainter.Antialiasing, True)
         painter.setPen(QPen(color(p["white"], p["border_alpha"]), 1))
         painter.drawLine(0, self.height() - 1, self.width(), self.height() - 1)
-        gradient = QColor(p["accent"]["primary"])
-        gradient.setAlpha(0)
         painter.end()

@@ -390,7 +390,11 @@ def device_candidates(
         matches = [d for d in pool if d.name.strip().lower() == default_name]
         if matches:
             return matches[:limit]
-    return pool[:limit]
+    # Nothing saved and no Windows default: pick a real microphone, never a
+    # loopback such as Stereo Mix, which records the computer's own output and
+    # sounds like hiss instead of a voice.
+    usable = [d for d in pool if not is_noise_name(d.name)] or pool
+    return usable[:limit]
 
 
 def find_device(devices: list[AudioDevice], name: str, prefer_input: bool) -> AudioDevice | None:
@@ -455,6 +459,13 @@ def friendly_error(exc: BaseException) -> str:
         )
     if "invalid number of channels" in lowered or "invalid sample rate" in lowered:
         return "That device does not accept the requested format. Pick another device: " + text
+    if "only silence" in lowered:
+        return (
+            "The microphone delivered silence. It is probably unplugged, disabled or "
+            "muted in Windows: open Settings → System → Sound → Input, make sure a "
+            "microphone is connected and set as the default input, then press Refresh "
+            "and choose it in Voice FX."
+        )
     if "no default" in lowered or "device index" in lowered:
         return "No microphone was found. Connect one and press Refresh."
     return text or "The audio stream could not be started."

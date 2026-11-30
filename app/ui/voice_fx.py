@@ -127,7 +127,7 @@ class _Meter(QWidget):
 
             track = QRectF(36, y + 3, max(10.0, self.width() - 36 - 74), 9)
             painter.setPen(Qt.NoPen)
-            painter.setBrush(color(p["white"], 22 if p["is_dark"] else 26))
+            painter.setBrush(QColor(p["panel_alt"]))
             painter.drawRoundedRect(track, 4.5, 4.5)
 
             ratio = self._ratio(db)
@@ -211,7 +211,7 @@ class _PresetTile(QWidget):
         self.selected = False
         self._hover = False
         self.setCursor(Qt.PointingHandCursor)
-        self.setMinimumHeight(78)
+        self.setMinimumHeight(72)
         self.setMinimumWidth(108)
         self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
         self.setToolTip(preset.hint)
@@ -245,21 +245,20 @@ class _PresetTile(QWidget):
         rect = QRectF(self.rect()).adjusted(0.5, 0.5, -0.5, -0.5)
 
         if self.selected:
-            gradient = QLinearGradient(rect.topLeft(), rect.bottomRight())
-            gradient.setColorAt(0.0, color(accent["primary"], 120))
-            gradient.setColorAt(1.0, color(accent["secondary"], 26))
-            painter.setBrush(gradient)
-            painter.setPen(QPen(color(accent["secondary"], 180), 1.2))
+            painter.setBrush(color(accent["primary"], 34))
+            painter.setPen(QPen(color(accent["primary"], 140), 1.2))
         else:
-            painter.setBrush(color(p["white"], 20 if self._hover else 12))
+            painter.setBrush(QColor(p["card_hover"] if self._hover else p["panel_alt"]))
             painter.setPen(QPen(color(p["white"], p["border_alpha"]), 1))
-        painter.drawRoundedRect(rect, 14, 14)
+        painter.drawRoundedRect(rect, 10, 10)
 
         title_font = QFont(self.font())
-        title_font.setPointSizeF(10.4)
+        title_font.setPointSizeF(10.2)
         title_font.setWeight(QFont.DemiBold)
         painter.setFont(title_font)
-        painter.setPen(color("#FFFFFF") if self.selected and p["is_dark"] else color(p["text"]))
+        painter.setPen(
+            color(accent["primary"] if not p["is_dark"] else accent["secondary"]) if self.selected else color(p["text"])
+        )
         painter.drawText(
             QRectF(rect.left() + 14, rect.top() + 12, rect.width() - 28, 20),
             Qt.AlignVCenter | Qt.AlignLeft,
@@ -357,18 +356,15 @@ class _Slider(QWidget):
         painter.setRenderHint(QPainter.Antialiasing, True)
         track = self._track_rect()
         painter.setPen(Qt.NoPen)
-        painter.setBrush(color(p["white"], 24 if p["is_dark"] else 28))
+        painter.setBrush(QColor(p["panel_alt"]))
         painter.drawRoundedRect(track, 3, 3)
 
         ratio = (self._value - self._min) / max(1, self._max - self._min)
         knob_x = track.left() + track.width() * ratio
         accent_alpha = 255 if (self._hover or self._dragging) else 220
-        gradient = QLinearGradient(track.topLeft(), track.topRight())
-        gradient.setColorAt(0.0, color(accent["primary"], accent_alpha))
-        gradient.setColorAt(1.0, color(accent["secondary"], accent_alpha))
         filled = QRectF(track.left(), track.top(), max(0.0, knob_x - track.left()), track.height())
         if filled.width() > 1:
-            painter.setBrush(gradient)
+            painter.setBrush(color(accent["primary"], accent_alpha))
             painter.drawRoundedRect(filled, 3, 3)
 
         painter.setBrush(QColor(255, 255, 255, 245))

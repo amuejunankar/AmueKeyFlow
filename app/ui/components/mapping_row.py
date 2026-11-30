@@ -27,11 +27,11 @@ class MappingRow(QWidget):
         self.mapping = mapping
         self._hover = False
         self._conflict = mapping.id in controller.conflict_ids()
-        self.setFixedHeight(68)
+        self.setFixedHeight(60)
         self.setCursor(Qt.PointingHandCursor)
 
         layout = QHBoxLayout(self)
-        layout.setContentsMargins(14, 8, 10, 8)
+        layout.setContentsMargins(12, 6, 8, 6)
         layout.setSpacing(12)
 
         left = QVBoxLayout()
@@ -121,12 +121,12 @@ class MappingRow(QWidget):
         p = palette()
         painter = QPainter(self)
         painter.setRenderHint(QPainter.Antialiasing, True)
-        rect = QRectF(self.rect()).adjusted(0.5, 2, -0.5, -2)
-        painter.setBrush(color(p["white"], 26 if self._hover else (12 if p["is_dark"] else 6)))
-        painter.setPen(QPen(color(p["white"], p["border_alpha"] if self._hover else 14), 1))
-        painter.drawRoundedRect(rect, 12, 12)
+        rect = QRectF(self.rect()).adjusted(0.5, 1.5, -0.5, -1.5)
+        painter.setBrush(QColor(p["card_hover"] if self._hover else p["card"]))
+        painter.setPen(QPen(color(p["white"], p["border_alpha"] if self._hover else 16), 1))
+        painter.drawRoundedRect(rect, 10, 10)
         if not self.mapping.is_enabled:
             painter.setPen(Qt.NoPen)
-            painter.setBrush(color(p["white"], 4))
-            painter.drawRoundedRect(rect, 12, 12)
+            painter.setBrush(color(p["white"], 8 if p["is_dark"] else 6))
+            painter.drawRoundedRect(rect, 10, 10)
         painter.end()

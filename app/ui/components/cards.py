@@ -1,9 +1,9 @@
-"""Glass panels, statistic cards and banners."""
+"""Flat panels, statistic cards and banners."""
 
 from __future__ import annotations
 
 from PySide6.QtCore import QRectF, Qt
-from PySide6.QtGui import QColor, QFont, QLinearGradient, QPainter, QPainterPath, QPen
+from PySide6.QtGui import QColor, QFont, QPainter, QPen
 from PySide6.QtWidgets import (
     QFrame,
     QGraphicsDropShadowEffect,
@@ -15,13 +15,17 @@ from PySide6.QtWidgets import (
 )
 
 from app.ui.icons import icon_pixmap
-from app.ui.theme import color, palette, rgba
+from app.ui.theme import color, palette
 
 
 class GlassCard(QFrame):
-    """Translucent rounded panel with a hairline border."""
+    """Solid rounded panel with a hairline border.
 
-    def __init__(self, parent: QWidget | None = None, radius: int = 18, hoverable: bool = False, padding: int = 0):
+    Named ``GlassCard`` for the many call sites, but the surface is now flat:
+    flat panels keep text crisp and make the window read as one calm whole.
+    """
+
+    def __init__(self, parent: QWidget | None = None, radius: int = 14, hoverable: bool = False, padding: int = 0):
         super().__init__(parent)
         self._radius = radius
         self._hoverable = hoverable
@@ -49,41 +53,16 @@ class GlassCard(QFrame):
         painter = QPainter(self)
         painter.setRenderHint(QPainter.Antialiasing, True)
         rect = QRectF(self.rect()).adjusted(0.5, 0.5, -0.5, -0.5)
-        card_alpha = p["card_hover_alpha"] if self._hover and self._hoverable else p["card_alpha"]
-        if p["is_dark"]:
-            gradient = QLinearGradient(rect.topLeft(), rect.bottomRight())
-            gradient.setColorAt(0.0, color(p["white"], card_alpha + 8))
-            gradient.setColorAt(1.0, color(p["white"], max(4, card_alpha - 6)))
-            painter.setBrush(gradient)
-        else:
-            painter.setBrush(QColor(p["panel"]))
-        pen = QPen(color(p["white"], p["border_alpha"]))
-        pen.setWidthF(1.0)
-        painter.setPen(pen)
+        painter.setBrush(QColor(p["card_hover"] if self._hover and self._hoverable else p["card"]))
+        painter.setPen(QPen(color(p["white"], p["border_alpha"]), 1))
         painter.drawRoundedRect(rect, self._radius, self._radius)
-
-        # Top highlight for the glass effect.
-        if p["is_dark"]:
-            highlight = QPainterPath()
-            highlight.addRoundedRect(rect, self._radius, self._radius)
-            painter.setClipPath(highlight)
-            painter.setPen(QPen(color("#FFFFFF", 16), 1))
-            painter.drawLine(rect.left() + self._radius, rect.top() + 1, rect.right() - self._radius, rect.top() + 1)
-
-        if self._hoverable:
-            gradient = QLinearGradient(rect.topLeft(), rect.topRight())
-            gradient.setColorAt(0.0, Qt.transparent)
-            gradient.setColorAt(0.5, color(p["accent"]["primary"], 90 if self._hover else 0))
-            gradient.setColorAt(1.0, Qt.transparent)
-            painter.setPen(QPen(gradient, 1))
-            painter.drawLine(rect.left() + 12, rect.top(), rect.right() - 12, rect.top())
         painter.end()
 
 
 class IconBadge(QWidget):
-    """Small gradient tile holding a line icon."""
+    """Small tinted tile holding a line icon."""
 
-    def __init__(self, icon_name: str, size: int = 38, parent: QWidget | None = None, tone: str | None = None):
+    def __init__(self, icon_name: str, size: int = 30, parent: QWidget | None = None, tone: str | None = None):
         super().__init__(parent)
         self._icon = icon_name
         self._size = size
@@ -95,39 +74,35 @@ class IconBadge(QWidget):
         painter = QPainter(self)
         painter.setRenderHint(QPainter.Antialiasing, True)
         rect = QRectF(0, 0, self._size, self._size)
-        gradient = QLinearGradient(rect.topLeft(), rect.bottomRight())
         primary = self._tone or p["accent"]["primary"]
-        secondary = self._tone or p["accent"]["secondary"]
-        gradient.setColorAt(0.0, color(primary, 70))
-        gradient.setColorAt(1.0, color(secondary, 26))
-        painter.setBrush(gradient)
-        painter.setPen(QPen(color(p["white"], 32), 1))
-        painter.drawRoundedRect(rect.adjusted(0.5, 0.5, -0.5, -0.5), self._size * 0.3, self._size * 0.3)
+        painter.setBrush(color(primary, 30 if p["is_dark"] else 24))
+        painter.setPen(Qt.NoPen)
+        painter.drawRoundedRect(rect, self._size * 0.3, self._size * 0.3)
+        icon_size = int(self._size * 0.5)
         painter.drawPixmap(
-            int((self._size - self._size * 0.5) / 2),
-            int((self._size - self._size * 0.5) / 2),
-            icon_pixmap(self._icon, primary if not p["is_dark"] else "#FFFFFF", int(self._size * 0.5), 1.7),
+            int((self._size - icon_size) / 2),
+            int((self._size - icon_size) / 2),
+            icon_pixmap(self._icon, primary if not p["is_dark"] else "FFFFFF", icon_size, 1.7),
         )
         painter.end()
 
 
 class StatCard(GlassCard):
     def __init__(self, title: str, icon_name: str, parent: QWidget | None = None):
-        super().__init__(parent, radius=18, hoverable=True)
-        self.setMinimumHeight(128)
+        super().__init__(parent, radius=14, hoverable=True)
+        self.setMinimumHeight(110)
         self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(18, 16, 18, 16)
-        layout.setSpacing(10)
+        layout.setContentsMargins(16, 14, 16, 14)
+        layout.setSpacing(8)
 
         top = QHBoxLayout()
-        top.setSpacing(10)
-        self._title = QLabel(title.upper())
-        self._title.setObjectName("SectionTitle")
-        self._title.setWordWrap(True)
+        top.setSpacing(8)
+        self._title = QLabel(title)
+        self._title.setProperty("muted", True)
         top.addWidget(self._title)
         top.addStretch(1)
-        top.addWidget(IconBadge(icon_name, 34))
+        top.addWidget(IconBadge(icon_name, 28))
         layout.addLayout(top)
 
         self.value_label = QLabel("0")
@@ -149,14 +124,14 @@ class StatCard(GlassCard):
 class SectionCard(GlassCard):
     """Card with a title row and a content layout."""
 
-    def __init__(self, title: str = "", subtitle: str = "", parent: QWidget | None = None, padding: int = 20):
-        super().__init__(parent, radius=18)
+    def __init__(self, title: str = "", subtitle: str = "", parent: QWidget | None = None, padding: int = 18):
+        super().__init__(parent, radius=14)
         self._layout = QVBoxLayout(self)
         self._layout.setContentsMargins(padding, padding, padding, padding)
-        self._layout.setSpacing(14)
+        self._layout.setSpacing(12)
 
         self.header = QHBoxLayout()
-        self.header.setSpacing(10)
+        self.header.setSpacing(8)
         self.title_label = QLabel(title)
         self.title_label.setObjectName("CardTitle")
         self.header.addWidget(self.title_label)
@@ -184,9 +159,9 @@ class Banner(QFrame):
     """Inline informational banner with an icon and message."""
 
     TONES = {
-        "info": ("InfoBanner", "info", "#60A5FA"),
-        "warn": ("WarnBanner", "alert", "#F5B544"),
-        "error": ("ErrorBanner", "alert", "#F87171"),
+        "info": ("InfoBanner", "info", "#0A84FF"),
+        "warn": ("WarnBanner", "alert", "#FF9F0A"),
+        "error": ("ErrorBanner", "alert", "#FF453A"),
     }
 
     def __init__(self, text: str = "", tone: str = "info", parent: QWidget | None = None):
@@ -196,10 +171,10 @@ class Banner(QFrame):
         self.setAttribute(Qt.WA_StyledBackground, True)
         self._tone = tone
         layout = QHBoxLayout(self)
-        layout.setContentsMargins(14, 11, 14, 11)
-        layout.setSpacing(10)
+        layout.setContentsMargins(12, 10, 12, 10)
+        layout.setSpacing(9)
         self._icon = QLabel()
-        self._icon.setPixmap(icon_pixmap(icon_name, tint, 16, 1.8))
+        self._icon.setPixmap(icon_pixmap(icon_name, tint, 15, 1.8))
         layout.addWidget(self._icon, 0, Qt.AlignTop)
         self.text_label = QLabel(text)
         self.text_label.setWordWrap(True)
@@ -220,7 +195,7 @@ class Banner(QFrame):
         obj, icon_name, tint = self.TONES.get(tone, self.TONES["info"])
         self._tone = tone
         self.setObjectName(obj)
-        self._icon.setPixmap(icon_pixmap(icon_name, tint, 16, 1.8))
+        self._icon.setPixmap(icon_pixmap(icon_name, tint, 15, 1.8))
         self.style().unpolish(self)
         self.style().polish(self)
         self.update()

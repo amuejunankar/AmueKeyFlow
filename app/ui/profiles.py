@@ -264,15 +264,15 @@ class ProfileCard(GlassCard):
         rules_count: int = 0,
         parent: QWidget | None = None,
     ):
-        super().__init__(parent, radius=16, hoverable=True)
+        super().__init__(parent, radius=14, hoverable=True)
         self.controller = controller
         self.profile = profile
-        self.setFixedHeight(84)
+        self.setFixedHeight(76)
         layout = QHBoxLayout(self)
-        layout.setContentsMargins(18, 14, 16, 14)
+        layout.setContentsMargins(16, 12, 14, 12)
         layout.setSpacing(14)
 
-        layout.addWidget(IconBadge("profiles", 40))
+        layout.addWidget(IconBadge("profiles", 36))
 
         titles = QVBoxLayout()
         titles.setSpacing(3)

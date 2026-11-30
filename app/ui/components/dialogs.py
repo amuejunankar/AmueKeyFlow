@@ -70,21 +70,21 @@ class FramelessSheet(QDialog):
         self.setWindowTitle(title)
 
         outer = QVBoxLayout(self)
-        outer.setContentsMargins(26, 26, 26, 26)
+        outer.setContentsMargins(24, 24, 24, 24)
         self.sheet = QFrame()
         self.sheet.setObjectName("DialogSheet")
         self.sheet.setAttribute(Qt.WA_StyledBackground, True)
         outer.addWidget(self.sheet)
 
         shadow = QGraphicsDropShadowEffect(self.sheet)
-        shadow.setBlurRadius(60)
-        shadow.setOffset(0, 18)
-        shadow.setColor(QColor(0, 0, 0, 190))
+        shadow.setBlurRadius(48)
+        shadow.setOffset(0, 14)
+        shadow.setColor(QColor(0, 0, 0, 150 if palette()["is_dark"] else 45))
         self.sheet.setGraphicsEffect(shadow)
 
         inner = QVBoxLayout(self.sheet)
-        inner.setContentsMargins(26, 22, 26, 22)
-        inner.setSpacing(18)
+        inner.setContentsMargins(24, 20, 24, 20)
+        inner.setSpacing(16)
 
         header = _DragArea()
         header_layout = QHBoxLayout(header)
@@ -93,7 +93,7 @@ class FramelessSheet(QDialog):
         title_box = QVBoxLayout()
         title_box.setSpacing(2)
         self.title_label = QLabel(title)
-        self.title_label.setObjectName("PageTitle")
+        self.title_label.setObjectName("CardTitle")
         title_box.addWidget(self.title_label)
         self.subtitle_label = QLabel(subtitle)
         self.subtitle_label.setProperty("muted", True)
@@ -115,9 +115,9 @@ class FramelessSheet(QDialog):
         self.footer.setSpacing(10)
         inner.addLayout(self.footer)
 
-        self.setFixedWidth(width + 52)
+        self.setFixedWidth(width + 48)
         if height:
-            self.setFixedHeight(height + 52)
+            self.setFixedHeight(height + 48)
 
     def add_footer_button(self, text: str, variant: str = "default", icon_name: str | None = None) -> QPushButton:
         button = make_button(text, variant, icon_name)
@@ -248,14 +248,64 @@ class SearchDialog(FramelessSheet):
         self.accept()
 
 
+class ShortcutsDialog(FramelessSheet):
+    """One quiet page listing every keyboard shortcut the app listens for."""
+
+    SHORTCUTS: tuple[tuple[dict, str], ...] = (
+        ({"mods": ["ctrl"], "key": "k"}, "Search every mapping"),
+        ({"mods": ["ctrl"], "key": "n"}, "Create a new mapping"),
+        ({"mods": ["ctrl", "shift"], "key": "p"}, "Pause or resume mappings"),
+        ({"mods": ["ctrl", "alt", "shift"], "key": "f12"}, "Emergency stop"),
+        ({"key": "?"}, "Show this cheat sheet"),
+    )
+
+    def __init__(self, parent: QWidget | None = None):
+        super().__init__(parent, "Keyboard shortcuts", "Everything you can do without the mouse", width=470)
+        self.body.setSpacing(12)
+        caption = QLabel("These work anywhere in the window. Inside a text field, typing is never intercepted.")
+        caption.setProperty("muted", True)
+        caption.setWordWrap(True)
+        self.body.addWidget(caption)
+        for chord, description in self.SHORTCUTS:
+            row = QWidget()
+            row_layout = QHBoxLayout(row)
+            row_layout.setContentsMargins(0, 0, 0, 0)
+            row_layout.setSpacing(14)
+            shortcut_box = QWidget()
+            shortcut_box.setFixedWidth(170)
+            box_layout = QHBoxLayout(shortcut_box)
+            box_layout.setContentsMargins(0, 0, 0, 0)
+            box_layout.addWidget(ChordChips(chord, compact=True))
+            box_layout.addStretch(1)
+            row_layout.addWidget(shortcut_box)
+            label = QLabel(description)
+            label.setWordWrap(True)
+            row_layout.addWidget(label, 1)
+            self.body.addWidget(row)
+        self.footer.addStretch(1)
+        close = self.add_footer_button("Close", "primary")
+        close.clicked.connect(self.accept)
+        close.setDefault(True)
+
+
 class Toast(QFrame):
     """Transient status message shown at the bottom of the main window."""
 
     _active: "Toast | None" = None
 
-    def __init__(self, parent: QWidget, text: str, tone: str = "success", icon_name: str | None = None):
+    def __init__(
+        self,
+        parent: QWidget,
+        text: str,
+        tone: str = "success",
+        icon_name: str | None = None,
+        action_text: str | None = None,
+        on_action=None,
+    ):
         super().__init__(parent)
         p = palette()
+        self._on_action = on_action
+        self._action_button: QPushButton | None = None
         self.setObjectName("Toast")
         self.setAttribute(Qt.WA_StyledBackground, True)
         self.setFixedHeight(46)
@@ -270,8 +320,13 @@ class Toast(QFrame):
         label = QLabel(text)
         label.setWordWrap(False)
         layout.addWidget(label)
+        if action_text:
+            self._action_button = make_button(action_text, "link")
+            self._action_button.clicked.connect(self._run_action)
+            layout.addWidget(self._action_button)
         self.adjustSize()
-        self.setFixedWidth(min(max(280, label.sizeHint().width() + 76), 520))
+        extra = (self._action_button.sizeHint().width() + 12) if self._action_button else 0
+        self.setFixedWidth(min(max(280, label.sizeHint().width() + 76 + extra), 560))
 
         self._effect = QGraphicsOpacityEffect(self)
         self._effect.setOpacity(0.0)
@@ -281,13 +336,21 @@ class Toast(QFrame):
         self._fade.setEasingCurve(QEasingCurve.OutCubic)
 
     @classmethod
-    def show_message(cls, parent: QWidget, text: str, tone: str = "success", ms: int = 2800) -> "Toast":
+    def show_message(
+        cls,
+        parent: QWidget,
+        text: str,
+        tone: str = "success",
+        ms: int = 2800,
+        action_text: str | None = None,
+        on_action=None,
+    ) -> "Toast":
         if cls._active is not None:
             try:
                 cls._active.deleteLater()
             except RuntimeError:
                 pass
-        toast = cls(parent, text, tone)
+        toast = cls(parent, text, tone, action_text=action_text, on_action=on_action)
         cls._active = toast
         toast.reposition()
         toast.show()
@@ -295,8 +358,19 @@ class Toast(QFrame):
         toast._fade.setStartValue(0.0)
         toast._fade.setEndValue(1.0)
         toast._fade.start()
-        QTimer.singleShot(ms, toast._dismiss)
+        # An action needs time to be noticed and clicked.
+        QTimer.singleShot(max(ms, 7000) if action_text else ms, toast._dismiss)
         return toast
+
+    def _run_action(self) -> None:
+        callback = self._on_action
+        self._on_action = None
+        if Toast._active is self:
+            Toast._active = None
+        self.hide()
+        self.deleteLater()
+        if callback is not None:
+            callback()
 
     def reposition(self) -> None:
         parent = self.parentWidget()

@@ -1,9 +1,13 @@
-"""Left navigation rail with brand mark, page links and engine status."""
+"""Left navigation rail: brand, page links and live engine status.
+
+The window now uses the normal Windows frame, so this rail starts below the
+title bar and holds nothing but navigation.
+"""
 
 from __future__ import annotations
 
 from PySide6.QtCore import QRectF, QSize, Qt, Signal
-from PySide6.QtGui import QFont, QLinearGradient, QPainter, QPen
+from PySide6.QtGui import QColor, QFont, QPainter, QPen
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QSizePolicy, QVBoxLayout, QWidget
 
 from app.constants import APP_VERSION
@@ -11,41 +15,34 @@ from app.ui.components.chips import Pill
 from app.ui.icons import icon_pixmap
 from app.ui.theme import color, palette
 
-NAV_ITEMS = [
-    ("dashboard", "Dashboard", "dashboard"),
-    ("mapper", "Key Mapper", "keyboard"),
-    ("tester", "Key Tester", "tester"),
-    ("voice", "Voice FX", "wave"),
-    ("profiles", "Profiles", "profiles"),
-    ("activity", "Activity", "activity"),
-    ("settings", "Settings", "settings"),
-]
+NAV_GROUPS = (
+    ("Workspace", (("dashboard", "Dashboard", "dashboard"), ("mapper", "Key Mapper", "keyboard"), ("tester", "Key Tester", "tester"), ("voice", "Voice FX", "wave"))),
+    ("Library", (("profiles", "Profiles", "profiles"), ("activity", "Activity", "activity"), ("tools", "Tools", "tools"))),
+)
+
+SETTINGS_ITEM = ("settings", "Settings", "settings")
 
 
 class LogoMark(QWidget):
-    def __init__(self, parent: QWidget | None = None):
+    def __init__(self, size: int = 30, parent: QWidget | None = None):
         super().__init__(parent)
-        self.setFixedSize(40, 40)
+        self._size = size
+        self.setFixedSize(size, size)
 
     def paintEvent(self, event):  # noqa: N802
         p = palette()
         painter = QPainter(self)
         painter.setRenderHint(QPainter.Antialiasing, True)
-        rect = QRectF(0, 0, 40, 40)
-        gradient = QLinearGradient(rect.topLeft(), rect.bottomRight())
-        gradient.setColorAt(0.0, color(p["accent"]["primary"]))
-        gradient.setColorAt(1.0, color("#3BC8E0"))
-        painter.setBrush(gradient)
+        rect = QRectF(0, 0, self._size, self._size)
+        painter.setBrush(color(p["accent"]["primary"]))
         painter.setPen(Qt.NoPen)
-        painter.drawRoundedRect(rect, 12, 12)
-        painter.setBrush(color("#FFFFFF", 235))
-        painter.drawRoundedRect(QRectF(8.5, 8.5, 23, 23), 7, 7)
+        painter.drawRoundedRect(rect, self._size * 0.3, self._size * 0.3)
         font = QFont(self.font())
-        font.setPointSizeF(14)
-        font.setWeight(QFont.Black)
+        font.setPointSizeF(self._size * 0.46)
+        font.setWeight(QFont.Bold)
         painter.setFont(font)
-        painter.setPen(color("#0B0D1B"))
-        painter.drawText(QRectF(8.5, 8.5, 23, 23), Qt.AlignCenter, "A")
+        painter.setPen(color("#FFFFFF"))
+        painter.drawText(rect, Qt.AlignCenter, "A")
         painter.end()
 
 
@@ -59,12 +56,14 @@ class NavButton(QWidget):
         self.icon_name = icon_name
         self.active = False
         self._hover = False
-        self.setFixedHeight(44)
+        self.setFixedHeight(36)
         self.setCursor(Qt.PointingHandCursor)
         self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
         self.setToolTip(label)
 
     def set_active(self, active: bool) -> None:
+        if self.active == active:
+            return
         self.active = active
         self.update()
 
@@ -84,40 +83,38 @@ class NavButton(QWidget):
         super().mouseReleaseEvent(event)
 
     def sizeHint(self) -> QSize:  # noqa: N802
-        return QSize(200, 44)
+        return QSize(196, 36)
 
     def paintEvent(self, event):  # noqa: N802
         p = palette()
         painter = QPainter(self)
         painter.setRenderHint(QPainter.Antialiasing, True)
-        rect = QRectF(self.rect()).adjusted(8, 3, -8, -3)
+        rect = QRectF(self.rect()).adjusted(2, 2, -2, -2)
 
         if self.active:
-            gradient = QLinearGradient(rect.topLeft(), rect.topRight())
-            gradient.setColorAt(0.0, color(p["accent"]["primary"], 110))
-            gradient.setColorAt(1.0, color(p["accent"]["secondary"], 22))
-            painter.setBrush(gradient)
-            painter.setPen(QPen(color(p["accent"]["primary"], 120), 1))
-            painter.drawRoundedRect(rect, 11, 11)
-            painter.setBrush(color(p["accent"]["secondary"]))
+            painter.setBrush(color(p["accent"]["primary"], 36 if p["is_dark"] else 28))
             painter.setPen(Qt.NoPen)
-            painter.drawRoundedRect(QRectF(rect.left() - 8, rect.top() + 11, 3, rect.height() - 22), 1.5, 1.5)
+            painter.drawRoundedRect(rect, 9, 9)
+            painter.setBrush(color(p["accent"]["primary"], 235))
+            painter.drawRoundedRect(QRectF(rect.left() - 1, rect.center().y() - 8, 3, 16), 1.5, 1.5)
         elif self._hover:
-            painter.setBrush(color(p["white"], 22))
+            painter.setBrush(color(p["white"], 20))
             painter.setPen(Qt.NoPen)
-            painter.drawRoundedRect(rect, 11, 11)
+            painter.drawRoundedRect(rect, 9, 9)
 
-        tint = "#FFFFFF" if self.active else (p["text"] if self._hover else p["muted"])
-        pixmap = icon_pixmap(self.icon_name, tint, 18, 1.65)
-        painter.drawPixmap(int(rect.left() + 13), int(rect.center().y() - 9), pixmap)
+        if self.active:
+            tint = p["accent"]["secondary"] if p["is_dark"] else p["accent"]["primary"]
+        else:
+            tint = p["text"] if self._hover else p["muted"]
+        painter.drawPixmap(int(rect.left() + 11), int(rect.center().y() - 8), icon_pixmap(self.icon_name, tint, 16, 1.7))
 
         font = QFont(self.font())
-        font.setPointSizeF(10)
+        font.setPointSizeF(10.6)
         font.setWeight(QFont.DemiBold if self.active else QFont.Medium)
         painter.setFont(font)
-        painter.setPen(color("#FFFFFF") if self.active and p["is_dark"] else color(p["text"]))
+        painter.setPen(color(p["text"] if (self.active or self._hover) else p["muted"]))
         painter.drawText(
-            QRectF(rect.left() + 44, rect.top(), rect.width() - 52, rect.height()),
+            QRectF(rect.left() + 38, rect.top(), rect.width() - 46, rect.height()),
             Qt.AlignVCenter | Qt.AlignLeft,
             self.label,
         )
@@ -130,42 +127,55 @@ class Sidebar(QFrame):
     def __init__(self, parent: QWidget | None = None):
         super().__init__(parent)
         self.setObjectName("Sidebar")
-        self.setFixedWidth(248)
+        self.setFixedWidth(236)
         self.setAttribute(Qt.WA_StyledBackground, False)
         self.nav_buttons: dict[str, NavButton] = {}
 
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(16, 22, 16, 18)
-        layout.setSpacing(6)
+        layout.setContentsMargins(16, 20, 14, 16)
+        layout.setSpacing(3)
 
         brand = QHBoxLayout()
-        brand.setSpacing(11)
+        brand.setSpacing(10)
         brand.setContentsMargins(6, 0, 0, 0)
-        brand.addWidget(LogoMark())
-        brand_box = QVBoxLayout()
-        brand_box.setSpacing(1)
-        name = QLabel("AMUE KEYFLOW")
+        brand.addWidget(LogoMark(30))
+        name_box = QVBoxLayout()
+        name_box.setContentsMargins(0, 0, 0, 0)
+        name_box.setSpacing(0)
+        name = QLabel("Amue KeyFlow")
         name.setObjectName("BrandName")
-        sub = QLabel("KEYBOARD AUTOMATION")
-        sub.setObjectName("BrandSub")
-        brand_box.addWidget(name)
-        brand_box.addWidget(sub)
-        brand.addLayout(brand_box)
+        tagline = QLabel("KEYBOARD & VOICE")
+        tagline.setProperty("muted", True)
+        tagline_font = tagline.font()
+        tagline_font.setPointSizeF(8.4)
+        tagline_font.setWeight(QFont.DemiBold)
+        tagline.setFont(tagline_font)
+        name_box.addWidget(name)
+        name_box.addWidget(tagline)
+        brand.addLayout(name_box)
         brand.addStretch(1)
         layout.addLayout(brand)
-        layout.addSpacing(20)
+        layout.addSpacing(22)
 
-        for key, text, icon_name in NAV_ITEMS:
-            button = NavButton(key, text, icon_name)
-            button.clicked.connect(self.navigated.emit)
-            self.nav_buttons[key] = button
-            layout.addWidget(button)
+        for group_label, items in NAV_GROUPS:
+            caption = QLabel(group_label.upper())
+            caption.setProperty("muted", True)
+            caption_font = caption.font()
+            caption_font.setPointSizeF(8.8)
+            caption_font.setWeight(QFont.Bold)
+            caption.setFont(caption_font)
+            caption.setContentsMargins(8, 0, 0, 0)
+            layout.addWidget(caption)
+            layout.addSpacing(6)
+            for key, text, icon_name in items:
+                self._add_nav(layout, key, text, icon_name)
+            layout.addSpacing(16)
 
         layout.addStretch(1)
 
         self.override_host = QWidget()
         override_layout = QHBoxLayout(self.override_host)
-        override_layout.setContentsMargins(10, 0, 10, 6)
+        override_layout.setContentsMargins(4, 0, 4, 6)
         override_layout.setSpacing(6)
         self.override_pill = Pill("", "info", compact=True, dot=False)
         self.override_pill.setToolTip("An app override is layered on top of the active profile")
@@ -176,16 +186,23 @@ class Sidebar(QFrame):
 
         self.status_card = _StatusCard()
         layout.addWidget(self.status_card)
+        layout.addSpacing(8)
 
-        bottom = QHBoxLayout()
-        bottom.setContentsMargins(10, 8, 8, 0)
-        version = QLabel(f"v{APP_VERSION}")
+        self._add_nav(layout, *SETTINGS_ITEM)
+
+        version = QLabel(f"Version {APP_VERSION}")
         version.setProperty("muted", True)
         font = version.font()
-        font.setPointSizeF(8.6)
+        font.setPointSizeF(9.2)
         version.setFont(font)
-        bottom.addWidget(version)
-        layout.addLayout(bottom)
+        version.setContentsMargins(10, 8, 0, 0)
+        layout.addWidget(version)
+
+    def _add_nav(self, layout: QVBoxLayout, key: str, text: str, icon_name: str) -> None:
+        button = NavButton(key, text, icon_name)
+        button.clicked.connect(self.navigated.emit)
+        self.nav_buttons[key] = button
+        layout.addWidget(button)
 
     def set_active(self, key: str) -> None:
         for nav_key, button in self.nav_buttons.items():
@@ -209,11 +226,9 @@ class Sidebar(QFrame):
         painter = QPainter(self)
         painter.setRenderHint(QPainter.Antialiasing, True)
         rect = QRectF(self.rect())
-        painter.setBrush(color(p["white"], p["sidebar_alpha"]))
-        painter.setPen(Qt.NoPen)
-        painter.drawRoundedRect(rect.adjusted(0, 0, 0, 0), 0, 0)
+        painter.fillRect(rect, QColor(p["sidebar"]))
         painter.setPen(QPen(color(p["white"], p["border_alpha"]), 1))
-        painter.drawLine(int(rect.right()) - 1, int(rect.top() + 12), int(rect.right()) - 1, int(rect.bottom() - 12))
+        painter.drawLine(int(rect.right()), int(rect.top()), int(rect.right()), int(rect.bottom()))
         painter.end()
 
 
@@ -222,29 +237,24 @@ class _StatusCard(QFrame):
         super().__init__(parent)
         self.setObjectName("StatusCard")
         self.setAttribute(Qt.WA_StyledBackground, False)
-        self.setFixedHeight(66)
+        self.setFixedHeight(58)
         self._running = False
         self._enabled = True
         self._paused = False
         self._emergency = False
 
         layout = QHBoxLayout(self)
-        layout.setContentsMargins(14, 10, 12, 10)
-        layout.setSpacing(10)
+        layout.setContentsMargins(12, 8, 10, 8)
+        layout.setSpacing(9)
         self._dot = _StatusDot()
-        layout.addWidget(self._dot)
+        layout.addWidget(self._dot, 0, Qt.AlignTop)
         box = QVBoxLayout()
-        box.setSpacing(1)
+        box.setSpacing(0)
+        box.setContentsMargins(0, 1, 0, 0)
         self._title = QLabel("Engine stopped")
-        font = self._title.font()
-        font.setPointSizeF(9.6)
-        font.setWeight(QFont.DemiBold)
-        self._title.setFont(font)
-        self._subtitle = QLabel("Keyboard hook idle")
-        self._subtitle.setProperty("muted", True)
-        font2 = self._subtitle.font()
-        font2.setPointSizeF(8.2)
-        self._subtitle.setFont(font2)
+        self._title.setObjectName("StatusTitle")
+        self._subtitle = QLabel("Keys pass through")
+        self._subtitle.setObjectName("StatusSub")
         box.addWidget(self._title)
         box.addWidget(self._subtitle)
         layout.addLayout(box)
@@ -262,8 +272,8 @@ class _StatusCard(QFrame):
             self._title.setText("Paused")
             self._subtitle.setText("Keys pass through")
         elif enabled:
-            self._title.setText("Engine running")
-            self._subtitle.setText("Mappings active")
+            self._title.setText("Mappings on")
+            self._subtitle.setText("Everything is live")
         else:
             self._title.setText("Mappings off")
             self._subtitle.setText("Keys pass through")
@@ -284,18 +294,19 @@ class _StatusCard(QFrame):
         p = palette()
         painter = QPainter(self)
         painter.setRenderHint(QPainter.Antialiasing, True)
-        rect = QRectF(self.rect()).adjusted(0.5, 0.5, -0.5, -0.5)
-        painter.setBrush(color(p["white"], 18 if p["is_dark"] else 26))
+        rect = QRectF(self.rect()).adjusted(2, 1, -2, -1)
+        painter.setBrush(color(p["white"], 16 if p["is_dark"] else 26))
         painter.setPen(QPen(color(p["white"], p["border_alpha"]), 1))
-        painter.drawRoundedRect(rect, 13, 13)
+        painter.drawRoundedRect(rect, 10, 10)
         painter.end()
 
 
 class _StatusDot(QWidget):
     def __init__(self, parent: QWidget | None = None):
         super().__init__(parent)
-        self.setFixedSize(10, 10)
+        self.setFixedSize(9, 9)
         self._color = palette()["success"]
+        self.setContentsMargins(0, 4, 0, 0)
 
     def set_state(self, tint: str) -> None:
         self._color = tint
@@ -304,9 +315,9 @@ class _StatusDot(QWidget):
     def paintEvent(self, event):  # noqa: N802
         painter = QPainter(self)
         painter.setRenderHint(QPainter.Antialiasing, True)
-        painter.setBrush(color(self._color, 60))
+        painter.setBrush(color(self._color, 70))
         painter.setPen(Qt.NoPen)
-        painter.drawEllipse(QRectF(0, 0, 10, 10))
-        painter.setBrush(color(self._color, 240))
-        painter.drawEllipse(QRectF(2.5, 2.5, 5, 5))
+        painter.drawEllipse(QRectF(0, 0, 9, 9))
+        painter.setBrush(color(self._color, 245))
+        painter.drawEllipse(QRectF(2.5, 2.5, 4, 4))
         painter.end()

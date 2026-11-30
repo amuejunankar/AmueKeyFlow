@@ -8,7 +8,7 @@ from pathlib import Path
 
 APP_NAME = "Amue KeyFlow"
 APP_SLUG = "AmueKeyFlow"
-APP_VERSION = "1.6.2"
+APP_VERSION = "1.6.3"
 APP_PUBLISHER = "Amue"
 APP_DESCRIPTION = "Windows keyboard mapper and shortcut automation"
 
@@ -61,7 +61,7 @@ DEFAULT_SETTINGS: dict[str, object] = {
     # General
     "start_with_windows": False,
     "startup_behavior": "window",  # "tray" | "window"
-    "minimize_to_tray": True,
+    "minimize_to_tray": False,
     "launch_minimized": False,
     "auto_switch_profiles": True,
     "confirm_exit": False,
@@ -99,6 +99,21 @@ DEFAULT_SETTINGS: dict[str, object] = {
     "debug_mode": False,
     # Internal
     "active_profile_id": "",
+    "seen_version": "",
+}
+
+#: Short, honest release notes shown once per version inside the app.
+RELEASE_HIGHLIGHTS: dict[str, list[str]] = {
+    "1.6.3": [
+        "Ten desktop tools: floating timer, soundboard, find my mouse, performance graphs and more.",
+        "A normal Windows title bar, so close, minimise and maximise just work.",
+        "New Plus Jakarta Sans type and five polished themes.",
+    ],
+    "1.6.2": [
+        "Bluetooth microphones are picked up reliably again in Voice FX.",
+        "A saved Bluetooth input survives restarts instead of going silent.",
+        "The dashboard now shows how many mappings fired today.",
+    ],
 }
 
 #: Accent palette families.  ``primary``/``secondary`` are used for gradients.
@@ -107,6 +122,8 @@ ACCENTS: dict[str, dict[str, str]] = {
     "blue": {"primary": "#4D7CFE", "secondary": "#60A5FA", "glow": "#5B8CFF"},
     "cyan": {"primary": "#2DD4BF", "secondary": "#38BDF8", "glow": "#22D3EE"},
     "magenta": {"primary": "#D946EF", "secondary": "#F472B6", "glow": "#E879F9"},
+    "amber": {"primary": "#F59E0B", "secondary": "#FBBF24", "glow": "#FBBF24"},
+    "rose": {"primary": "#F43F5E", "secondary": "#FB7185", "glow": "#FB7185"},
 }
 
 TRIGGER_BEHAVIORS: dict[str, str] = {

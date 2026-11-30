@@ -25,6 +25,8 @@ import/export are all built in.
 
 ![Voice FX](docs/voice-fx.png)
 
+![Tools](docs/tools.png)
+
 ---
 
 ## Highlights
@@ -47,8 +49,15 @@ import/export are all built in.
 - **Safety first** — emergency disable hotkey (`CTRL + ALT + SHIFT + F12`), pause, full
   engine stop, hook watchdog with automatic recovery, key-state cleanup, and automatic
   database backups.
-- **Premium dark glass UI** — custom QSS theme, painted cards, chips, animated switches,
-  bundled Inter font, plus a light and system theme with four accent colours.
+- **Ten desktop tools** — a floating always-on-top timer, a WAV soundboard, find-my-mouse
+  spotlight, live CPU/RAM/network/GPU graphs, power-plan switcher, DNS switcher, Wi-Fi
+  signal monitor and QR generator, per-app bandwidth limiter, empty-folder cleaner and
+  duplicate-file finder. All of them live on one Tools page and need no extra download.
+- **Native Windows window** — a real title bar with working minimise, maximise and close,
+  remembered window size, and a caption bar that follows the active theme.
+- **Polished UI** — custom QSS theme, painted cards and chips, animated switches, bundled
+  Plus Jakarta Sans type, five themes (Graphite, Midnight, Nord, Sand, Daylight) plus
+  follow-Windows, and six accent colours.
 - **Caffeine** — one switch keeps the display and the computer awake while it is on, so
   long recordings, calls and downloads never get interrupted by the screensaver or sleep.
   It lives on the dashboard and in the tray menu, and the choice survives a restart.
@@ -77,7 +86,7 @@ import/export are all built in.
 ### From the executable
 
 Run `dist\AmueKeyFlow\AmueKeyFlow.exe` (after building, see below), or build the
-installer and run `installer\output\AmueKeyFlow-1.6.2-Setup.exe`.
+installer and run `installer\output\AmueKeyFlow-1.6.3-Setup.exe`.
 
 ### From source
 
@@ -203,6 +212,30 @@ record WAV files.
 
 ---
 
+## Desktop tools
+
+The **Tools** page groups ten utilities behind one sidebar entry. Nothing is installed
+and nothing runs until you open it.
+
+| Tool | What it does |
+|---|---|
+| Floating timer | Always-on-top countdown you can drag anywhere; click to pause. |
+| Soundboard | Your own `.wav` clips on reusable pads, played through `winsound`. |
+| Find my mouse | Spotlight animation that circles the pointer so you can find it. |
+| Performance | Live CPU, memory, network and GPU graphs, sampled once a second. |
+| Power plans | Lists Windows power plans and switches between them. |
+| DNS switcher | One click for the system DNS, Cloudflare, Google or Quad9. |
+| Wi-Fi | Signal strength, band, channel, link speed and a QR code for the password. |
+| Bandwidth limiter | Throttles one executable with a Windows QoS policy. |
+| Empty folders | Scans a folder tree and deletes the empty directories it finds. |
+| Duplicate files | Matches files by size, then by hash, and can remove the extra copies. |
+
+DNS, Wi-Fi password and QoS changes need an administrator shell; the page says so
+instead of failing silently. GPU counters are read from Windows performance counters
+(English Windows) and report "Unavailable" when the driver exposes none.
+
+---
+
 ## Profiles
 
 - Create, rename, duplicate, delete, activate, export and import profiles.
@@ -321,12 +354,13 @@ limitations.
 
 The page only shows the options most people change:
 
-**General** — start with Windows, start minimized to tray, keep running in the tray,
-log mapping activity. **Caffeine** (keep the screen awake) is on the dashboard and in the
+**General** — start with Windows, start minimized to tray, minimize to tray (closing the
+window always exits), log mapping activity. **Caffeine** (keep the screen awake) is on the dashboard and in the
 tray menu rather than in Settings.
 
-**Appearance** — dark / light / follow system, accent colour (violet, blue, cyan, magenta),
-applied immediately and persisted.
+**Appearance** — five themes (Graphite, Midnight, Nord, Sand, Daylight) or follow
+Windows, six accent colours (violet, blue, cyan, magenta, amber, rose), applied immediately
+and persisted.
 
 **Keyboard** — keyboard engine on/off, emergency stop hotkey.
 
@@ -456,7 +490,7 @@ amue-keyflow/
 │   ├── database/               database.py models.py migrations.py
 │   ├── services/               profiles, settings, startup, tray, activity, import/export
 │   └── resources/              Inter fonts, generated icon, icon licence
-├── tests/                      87 automated tests
+├── tests/                      105 automated tests
 ├── tools/                      make_icon.py, smoke_ui.py, engine_check.py
 ├── build/                      PyInstaller spec, version info, build.ps1
 └── installer/                  Inno Setup script + instructions
@@ -486,7 +520,7 @@ powershell -ExecutionPolicy Bypass -File build\build.ps1
 & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\amue_keyflow.iss
 ```
 
-Result: `installer\output\AmueKeyFlow-1.6.2-Setup.exe` (~46 MB; the audio engine adds
+Result: `installer\output\AmueKeyFlow-1.6.3-Setup.exe` (~46 MB; the audio engine adds
 about 12 MB). The script is compatible
 with Inno Setup 6.0.5 and newer and was compiled and install-tested here. The installer
 offers Start Menu and optional desktop shortcuts, an optional per-user startup entry,
@@ -502,7 +536,7 @@ Build outputs are not committed. After the two commands above you have:
 
 ```
 dist\AmueKeyFlow\AmueKeyFlow.exe                     portable build
-installer\output\AmueKeyFlow-1.6.2-Setup.exe        installer
+installer\output\AmueKeyFlow-1.6.3-Setup.exe        installer
 ```
 
 ### Code signing
@@ -532,7 +566,7 @@ for every variable, timestamping and the verification commands.
 
 ## Tests and verification status
 
-Automated (`python -m pytest -q`): **87 passed** — mapping resolution/suppression,
+Automated (`python -m pytest -q`): **105 passed** — mapping resolution/suppression,
 repeat policies, release/toggle/hold triggers, specific modifiers, emergency hotkey,
 conflict detection, profile lifecycle and persistence, settings persistence, migration
 version, import validation (malformed/oversized/duplicate/invalid outputs), export/import
@@ -540,8 +574,9 @@ round-trips, activity logging, chord formatting, voice preset parameters and cla
 virtual-cable detection, streaming processor level/continuity, WAV header patching while
 recording, per-app override layering and scoping (an override beats the profile chord in its
 app and nowhere else), the version 2 → 3 database migration, override import/export, and the
-guarantee that audio devices are never re-enumerated under a live stream (which used to abort
-it and silence recordings).
+    guarantee that audio devices are never re-enumerated under a live stream (which used to abort
+    it and silence recordings), plus the Tools suite (QR Reed-Solomon and format bits, Wi-Fi
+    escaping, empty/duplicate file scanning and deletion, size formatting, soundboard library).
 
 UI smoke test (`python tools/smoke_ui.py`): builds the controller, every page, the editor,
 dark/light themes and exports for all screens; rendered screenshots were inspected and

@@ -144,6 +144,7 @@ class VoiceEngine:
         self._recorder: WavRecorder | None = None
         self._recording_path: Path | None = None
         self._frames_seen = 0
+        self._audible = False
 
     # -- settings ----------------------------------------------------------
     def _value(self, key: str, default=None):
@@ -359,6 +360,9 @@ class VoiceEngine:
             return self._fail(f"The voice effects could not be prepared: {exc}")
 
         last_error: BaseException | None = None
+        # A microphone that opens but only sends zeros explains the problem
+        # better than the last fallback stub that refused to open at all.
+        silence_error: BaseException | None = None
         # The same endpoint appears once per host API; try them until one opens.
         for input_device in inputs[:4]:
             for output_device in outputs[:2] or [None]:
@@ -377,6 +381,8 @@ class VoiceEngine:
                                 )
                             except Exception as exc:
                                 last_error = exc
+                                if "only silence" in str(exc).lower():
+                                    silence_error = silence_error or exc
                                 log.warning(
                                     "Opening %s (%s) at %s Hz, %s channel(s) failed: %s",
                                     input_device.name,
@@ -402,6 +408,8 @@ class VoiceEngine:
                                 spec,
                             )
                             return True, "Listening"
+        if silence_error is not None:
+            return self._fail(dev.friendly_error(silence_error))
         return self._fail(
             dev.friendly_error(last_error) if last_error else "The microphone could not be opened."
         )
@@ -457,6 +465,7 @@ class VoiceEngine:
             for sink in opened:
                 sink.stream.start()
             self._frames_seen = 0
+            self._audible = False
             self._stream.start()
             self._wait_for_audio(input_device, int(input_channels))
         except Exception:
@@ -486,6 +495,11 @@ class VoiceEngine:
         A rejected channel count does not raise; the stream looks active for a
         moment and then stops.  Checking both liveness and delivered frames is
         what separates a working microphone from that case.
+
+        Digital silence counts as a failure too: an empty Realtek jack exposed
+        through WDM-KS opens happily and delivers exact zeros for ever, so
+        accepting “frames arrived” would let a dead input beat the headset the
+        person actually speaks into and record nothing but a silent file.
         """
         deadline = time.monotonic() + START_SETTLE_SECONDS
         while time.monotonic() < deadline:
@@ -493,9 +507,13 @@ class VoiceEngine:
                 raise RuntimeError(
                     f"{input_device.name} stopped immediately with {channels} channel(s)"
                 )
-            if self._frames_seen > 0:
+            if self._frames_seen > 0 and self._audible:
                 return
             time.sleep(0.02)
+        if self._frames_seen > 0:
+            raise RuntimeError(
+                f"{input_device.name} delivered only silence with {channels} channel(s)"
+            )
         raise RuntimeError(
             f"{input_device.name} delivered no audio with {channels} channel(s)"
         )
@@ -572,6 +590,8 @@ class VoiceEngine:
             return
         self._frames_seen += count
         self._input_peak = float(np.max(np.abs(mono)))
+        if self._input_peak > 0.0:
+            self._audible = True
 
         processor = self._processor
         if processor is None:

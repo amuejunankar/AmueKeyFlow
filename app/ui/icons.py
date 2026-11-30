@@ -196,6 +196,14 @@ def _path(name: str, rect: QRectF) -> tuple[QPainterPath, list[QRectF]]:
         p.lineTo(x + w * 0.74, y + h * 0.6)
         p.moveTo(x + w * 0.26, y + h * 0.74)
         p.lineTo(x + w * 0.56, y + h * 0.74)
+    elif name == "tools":
+        for index, frac in enumerate((0.24, 0.5, 0.76)):
+            p.moveTo(x, y + h * frac)
+            p.lineTo(x + w, y + h * frac)
+            knob = (0.34, 0.68, 0.46)[index]
+            extra.append(
+                QRectF(x + w * knob - w * 0.06, y + h * frac - w * 0.06, w * 0.12, w * 0.12)
+            )
     elif name == "logo":
         p.moveTo(x + w * 0.24, y + h * 0.78)
         p.lineTo(x + w * 0.5, y + h * 0.2)

@@ -31,8 +31,8 @@ class KeyMapperPage(BasePage):
     def __init__(self, controller, parent: QWidget | None = None):
         super().__init__(controller, parent)
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(28, 8, 28, 24)
-        layout.setSpacing(14)
+        layout.setContentsMargins(32, 6, 32, 28)
+        layout.setSpacing(12)
 
         self._scope_override_id: str | None = None
         self._scope_guard = False
@@ -112,7 +112,7 @@ class KeyMapperPage(BasePage):
         self.container.setAttribute(Qt.WA_StyledBackground, False)
         self.rows = QVBoxLayout(self.container)
         self.rows.setContentsMargins(0, 0, 6, 0)
-        self.rows.setSpacing(6)
+        self.rows.setSpacing(4)
         self.scroll.setWidget(self.container)
         layout.addWidget(self.scroll, 1)
 

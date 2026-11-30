@@ -17,7 +17,7 @@ class ToggleSwitch(QWidget):
         self._checked = bool(checked)
         self._offset = 1.0 if checked else 0.0
         self._enabled = True
-        self.setFixedSize(42, 24)
+        self.setFixedSize(40, 22)
         self.setCursor(Qt.PointingHandCursor)
         self._anim = QPropertyAnimation(self, b"offset", self)
         self._anim.setDuration(150)
@@ -56,7 +56,7 @@ class ToggleSwitch(QWidget):
         self.setChecked(not self._checked)
 
     def sizeHint(self) -> QSize:  # noqa: N802
-        return QSize(42, 24)
+        return QSize(40, 22)
 
     # -- events ------------------------------------------------------------
     def mouseReleaseEvent(self, event):  # noqa: N802
@@ -72,19 +72,16 @@ class ToggleSwitch(QWidget):
         p = palette()
         painter = QPainter(self)
         painter.setRenderHint(QPainter.Antialiasing, True)
-        rect = QRectF(0, 1, self.width(), self.height() - 2)
+        rect = QRectF(0, 0, self.width(), self.height())
         accent = p["accent"]
         enabled_alpha = 1.0 if self.isEnabled() else 0.45
 
         if self._checked:
-            gradient = QLinearGradient(rect.topLeft(), rect.topRight())
-            gradient.setColorAt(0.0, color(accent["primary"], 255 * enabled_alpha))
-            gradient.setColorAt(1.0, color(accent["secondary"], 255 * enabled_alpha))
-            painter.setBrush(gradient)
+            painter.setBrush(color(accent["primary"], 255 * enabled_alpha))
             painter.setPen(Qt.NoPen)
         else:
-            painter.setBrush(color(p["white"], (26 if p["is_dark"] else 30) * enabled_alpha))
-            painter.setPen(QPen(color(p["white"], p["border_alpha"] * enabled_alpha), 1))
+            painter.setBrush(color(p["white"], (30 if p["is_dark"] else 34) * enabled_alpha))
+            painter.setPen(Qt.NoPen)
         painter.drawRoundedRect(rect, rect.height() / 2, rect.height() / 2)
 
         knob_x = 2 + self._offset * (rect.width() - 22)

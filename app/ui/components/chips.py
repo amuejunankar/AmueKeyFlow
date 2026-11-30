@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from PySide6.QtCore import QRectF, QSize, Qt
-from PySide6.QtGui import QColor, QFont, QFontMetrics, QLinearGradient, QPainter, QPen
+from PySide6.QtGui import QColor, QFont, QFontMetrics, QPainter, QPen
 from PySide6.QtWidgets import QSizePolicy, QWidget
 
 from app.engine.keycodes import MODIFIER_LABELS, key_label
@@ -41,18 +41,17 @@ class ChordChips(QWidget):
 
     def _font(self) -> QFont:
         font = QFont(self.font())
-        font.setPointSizeF(8.6 if self._compact else 9.4)
+        font.setPointSizeF(8.4 if self._compact else 9.2)
         font.setWeight(QFont.DemiBold)
-        font.setLetterSpacing(QFont.PercentageSpacing, 103)
         return font
 
     def _metrics(self) -> tuple[list[QFontMetrics], float, float]:
         font = self._font()
         metrics = [QFontMetrics(font) for _ in self._parts()]
-        padding_h = 8 if self._compact else 10
-        cap_height = 20 if self._compact else 25
+        padding_h = 7 if self._compact else 9
+        cap_height = 19 if self._compact else 23
         widths = [m.horizontalAdvance(part) + padding_h * 2 for m, part in zip(metrics, self._parts())]
-        plus_width = 12 if self._compact else 15
+        plus_width = 11 if self._compact else 14
         total = sum(widths) + plus_width * max(0, len(widths) - 1)
         return metrics, total, cap_height
 
@@ -62,7 +61,7 @@ class ChordChips(QWidget):
             font = QFont(self.font())
             font.setPointSizeF(9)
             metrics = QFontMetrics(font)
-            return QSize(metrics.horizontalAdvance(self._placeholder) + 8, 22)
+            return QSize(metrics.horizontalAdvance(self._placeholder) + 8, 21)
         return QSize(int(width), int(height))
 
     def minimumSizeHint(self) -> QSize:  # noqa: N802
@@ -85,21 +84,18 @@ class ChordChips(QWidget):
         font = self._font()
         painter.setFont(font)
         metrics = QFontMetrics(font)
-        padding_h = 8 if self._compact else 10
-        height = 20 if self._compact else 25
-        plus_width = 12 if self._compact else 15
+        padding_h = 7 if self._compact else 9
+        height = 19 if self._compact else 23
+        plus_width = 11 if self._compact else 14
         x = 0.0
         y = (self.height() - height) / 2
 
         for index, part in enumerate(parts):
             width = metrics.horizontalAdvance(part) + padding_h * 2
             rect = QRectF(x, y, width, height)
-            gradient = QLinearGradient(rect.topLeft(), rect.bottomRight())
-            gradient.setColorAt(0.0, color(p["white"], 34 if p["is_dark"] else 26))
-            gradient.setColorAt(1.0, color(p["white"], 14 if p["is_dark"] else 12))
-            painter.setBrush(gradient)
-            painter.setPen(QPen(color(p["white"], p["border_strong_alpha"]), 1))
-            painter.drawRoundedRect(rect.adjusted(0.5, 0.5, -0.5, -0.5), 7, 7)
+            painter.setBrush(QColor(p["surface"]))
+            painter.setPen(QPen(color(p["white"], p["border_alpha"]), 1))
+            painter.drawRoundedRect(rect.adjusted(0.5, 0.5, -0.5, -0.5), 6, 6)
             painter.setPen(color(p["text"]))
             painter.drawText(rect, Qt.AlignCenter, part)
             x += width
@@ -151,21 +147,20 @@ class Pill(QWidget):
         key = self.TONES.get(self._tone, "faint")
         if key is None:
             main = QColor(p["accent"]["primary"])
-            return main, color(p["accent"]["primary"], 30)
+            return main, color(p["accent"]["primary"], 28)
         main = QColor(p.get(key, p["muted"]))
-        return main, color(main.name(), 28)
+        return main, color(main.name(), 26 if p["is_dark"] else 22)
 
     def _font(self) -> QFont:
         font = QFont(self.font())
-        font.setPointSizeF(8.4 if self._compact else 9.0)
+        font.setPointSizeF(8.8 if self._compact else 9.4)
         font.setWeight(QFont.DemiBold)
-        font.setLetterSpacing(QFont.PercentageSpacing, 104)
         return font
 
     def sizeHint(self) -> QSize:  # noqa: N802
         metrics = QFontMetrics(self._font())
-        width = metrics.horizontalAdvance(self._text) + (34 if self._dot else 20)
-        return QSize(width, 20 if self._compact else 23)
+        width = metrics.horizontalAdvance(self._text) + (30 if self._dot else 18)
+        return QSize(width, 19 if self._compact else 21)
 
     def minimumSizeHint(self) -> QSize:  # noqa: N802
         return self.sizeHint()
@@ -178,19 +173,19 @@ class Pill(QWidget):
         painter.setRenderHint(QPainter.Antialiasing, True)
         rect = QRectF(self.rect()).adjusted(0.5, 0.5, -0.5, -0.5)
         painter.setBrush(background)
-        painter.setPen(QPen(color(main.name(), 80), 1))
+        painter.setPen(Qt.NoPen)
         radius = rect.height() / 2
         painter.drawRoundedRect(rect, radius, radius)
         painter.setFont(self._font())
-        text_x = 10.0
+        text_x = 8.0
         if self._dot:
             painter.setBrush(main)
             painter.setPen(Qt.NoPen)
-            painter.drawEllipse(QRectF(9, rect.center().y() - 2.5, 5, 5))
-            text_x = 20.0
+            painter.drawEllipse(QRectF(8, rect.center().y() - 2.5, 5, 5))
+            text_x = 18.0
         painter.setPen(main)
         painter.drawText(
-            QRectF(text_x, 0, rect.width() - text_x - 8, rect.height()),
+            QRectF(text_x, 0, rect.width() - text_x - 7, rect.height()),
             Qt.AlignVCenter | Qt.AlignLeft,
             self._text,
         )

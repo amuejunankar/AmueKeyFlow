@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import datetime
 
 from PySide6.QtCore import QRectF, Qt
-from PySide6.QtGui import QFont, QPainter, QPen
+from PySide6.QtGui import QColor, QFont, QPainter, QPen
 from PySide6.QtWidgets import (
     QHBoxLayout,
     QLabel,
@@ -27,7 +27,7 @@ from app.ui.theme import color, palette
 class ActivityRow(QWidget):
     def __init__(self, entry: ActivityEntry, parent: QWidget | None = None):
         super().__init__(parent)
-        self.setFixedHeight(62)
+        self.setFixedHeight(58)
         self._hover = False
         layout = QHBoxLayout(self)
         layout.setContentsMargins(14, 8, 14, 8)
@@ -86,10 +86,10 @@ class ActivityRow(QWidget):
         p = palette()
         painter = QPainter(self)
         painter.setRenderHint(QPainter.Antialiasing, True)
-        rect = QRectF(self.rect()).adjusted(0.5, 2, -0.5, -2)
-        painter.setBrush(color(p["white"], 24 if self._hover else (12 if p["is_dark"] else 6)))
-        painter.setPen(QPen(color(p["white"], 20 if self._hover else 12), 1))
-        painter.drawRoundedRect(rect, 12, 12)
+        rect = QRectF(self.rect()).adjusted(0.5, 1.5, -0.5, -1.5)
+        painter.setBrush(QColor(p["card_hover"] if self._hover else p["card"]))
+        painter.setPen(QPen(color(p["white"], p["border_alpha"] if self._hover else 16), 1))
+        painter.drawRoundedRect(rect, 10, 10)
         painter.end()
 
 
@@ -100,8 +100,8 @@ class ActivityPage(BasePage):
     def __init__(self, controller, parent: QWidget | None = None):
         super().__init__(controller, parent)
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(28, 8, 28, 24)
-        layout.setSpacing(14)
+        layout.setContentsMargins(32, 6, 32, 28)
+        layout.setSpacing(12)
 
         toolbar = QHBoxLayout()
         toolbar.setSpacing(12)
@@ -126,7 +126,7 @@ class ActivityPage(BasePage):
         self.container.setAttribute(Qt.WA_StyledBackground, False)
         self.rows = QVBoxLayout(self.container)
         self.rows.setContentsMargins(0, 0, 6, 0)
-        self.rows.setSpacing(6)
+        self.rows.setSpacing(4)
         self.scroll.setWidget(self.container)
         layout.addWidget(self.scroll, 1)
 

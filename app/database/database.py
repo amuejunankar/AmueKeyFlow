@@ -474,6 +474,14 @@ class Database:
             rows = self.conn.execute(query, params).fetchall()
         return [ActivityEntry.from_row(r) for r in rows]
 
+    def count_activity_since(self, start_iso: str) -> int:
+        """Number of logged activity rows at or after ``start_iso`` (UTC ISO string)."""
+        with self._lock:
+            row = self.conn.execute(
+                "SELECT COUNT(*) AS total FROM activity WHERE timestamp >= ?", (start_iso,)
+            ).fetchone()
+        return int(row["total"]) if row else 0
+
     def clear_activity(self) -> None:
         with self._lock:
             self.conn.execute("DELETE FROM activity")

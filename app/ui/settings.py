@@ -19,7 +19,7 @@ from app.ui.components.buttons import make_button
 from app.ui.components.cards import SectionCard
 from app.ui.components.dialogs import Toast
 from app.ui.components.toggle import ToggleSwitch
-from app.ui.theme import color, palette
+from app.ui.theme import color, palette, theme_options
 
 
 class SettingRow(QWidget):
@@ -171,7 +171,11 @@ class SettingsPage(ScrollPage):
         )
         self.minimize_toggle = self._toggle("minimize_to_tray")
         card.body.addWidget(
-            SettingRow("Keep running in the tray", "Closing the window keeps mappings active.", self.minimize_toggle)
+            SettingRow(
+                "Minimize to tray",
+                "Minimising keeps the window in the tray instead of the taskbar. Closing always exits.",
+                self.minimize_toggle,
+            )
         )
         self.activity_toggle = self._toggle("activity_logging")
         card.body.addWidget(
@@ -193,11 +197,8 @@ class SettingsPage(ScrollPage):
     # -- appearance --------------------------------------------------------
     def _build_appearance(self) -> None:
         card = self._section("Appearance", "Theme and accent colour")
-        self.theme_combo = self._combo(
-            [("Dark", "dark"), ("Light", "light"), ("Follow system", "system")],
-            on_change=self._on_theme_change,
-        )
-        card.body.addWidget(SettingRow("Theme", "Dark, light, or match Windows.", self.theme_combo))
+        self.theme_combo = self._combo(theme_options(), on_change=self._on_theme_change)
+        card.body.addWidget(SettingRow("Theme", "Five palettes, or follow Windows.", self.theme_combo))
 
         swatches_widget = QWidget()
         swatch_layout = QHBoxLayout(swatches_widget)

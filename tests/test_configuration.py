@@ -57,7 +57,7 @@ def test_settings_defaults_and_persistence(tmp_path):
     database = Database(path=tmp_path / "s.db", backup_dir=tmp_path / "b")
     database.connect()
     settings = SettingsManager(database)
-    assert settings.get_bool("minimize_to_tray") is True
+    assert settings.get_bool("minimize_to_tray") is False
     assert settings.get_bool("start_with_windows") is False
     settings.set("theme", "light")
     settings.set("mapping_delay_ms", 120)

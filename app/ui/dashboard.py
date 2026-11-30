@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
-from PySide6.QtCore import Qt
+from datetime import datetime, timezone
+
+from PySide6.QtCore import QTimer, Qt
 from PySide6.QtWidgets import QGridLayout, QHBoxLayout, QLabel, QSizePolicy, QVBoxLayout, QWidget
 
+from app.constants import APP_VERSION, RELEASE_HIGHLIGHTS
 from app.ui.base_page import ScrollPage
 from app.ui.components.buttons import make_button
 from app.ui.components.cards import SectionCard, StatCard
@@ -14,6 +17,23 @@ from app.ui.components.mapping_row import MappingRow
 from app.ui.components.toggle import ToggleSwitch
 
 
+def _local_midnight_iso() -> str:
+    """Midnight today in local time, expressed in UTC like the activity rows."""
+    start = datetime.now().astimezone().replace(hour=0, minute=0, second=0, microsecond=0)
+    return start.astimezone(timezone.utc).isoformat(timespec="seconds")
+
+
+def _human_age(seconds: float) -> str:
+    seconds = max(0, int(seconds))
+    if seconds < 60:
+        return f"{seconds}s ago"
+    if seconds < 3600:
+        return f"{seconds // 60}m ago"
+    if seconds < 86400:
+        return f"{seconds // 3600}h ago"
+    return f"{seconds // 86400}d ago"
+
+
 class DashboardPage(ScrollPage):
     title = "Dashboard"
     subtitle = "Overview of your keyboard workspace"
@@ -21,14 +41,21 @@ class DashboardPage(ScrollPage):
     def __init__(self, controller, parent: QWidget | None = None):
         super().__init__(controller, parent)
         self._syncing = False
+        self._last_fired: tuple[datetime, str] | None = None
         self.layout_main.setSpacing(16)
+
+        self.whats_new_card = self._build_whats_new()
+        self.layout_main.addWidget(self.whats_new_card)
 
         stats = QGridLayout()
         stats.setSpacing(16)
         self.total_card = StatCard("Mappings", "keyboard")
         self.profile_card = StatCard("Active profile", "profiles")
         self.status_card = StatCard("Status", "power")
-        for index, card in enumerate((self.total_card, self.profile_card, self.status_card)):
+        self.fired_card = StatCard("Fired today", "activity")
+        for index, card in enumerate(
+            (self.total_card, self.profile_card, self.status_card, self.fired_card)
+        ):
             stats.addWidget(card, 0, index)
             stats.setColumnStretch(index, 1)
         self.layout_main.addLayout(stats)
@@ -61,6 +88,10 @@ class DashboardPage(ScrollPage):
         self.engine_text.setProperty("muted", True)
         self.engine_text.setWordWrap(True)
         engine_card.body.addWidget(self.engine_text)
+        self.last_fired_label = QLabel("")
+        self.last_fired_label.setProperty("muted", True)
+        self.last_fired_label.setWordWrap(True)
+        engine_card.body.addWidget(self.last_fired_label)
         hotkey = QLabel("CTRL+ALT+SHIFT+F12 stops interception instantly.")
         hotkey.setProperty("muted", True)
         hotkey.setWordWrap(True)
@@ -92,6 +123,71 @@ class DashboardPage(ScrollPage):
 
         self.layout_main.addLayout(columns, 1)
 
+        # Keeps "Last fired 3m ago" honest while the window sits open.
+        self._fired_timer = QTimer(self)
+        self._fired_timer.setInterval(15000)
+        self._fired_timer.timeout.connect(self._tick_last_fired)
+        self._fired_timer.start()
+
+    # -- what's new --------------------------------------------------------
+    def _build_whats_new(self) -> SectionCard:
+        card = SectionCard(f"What's new in {APP_VERSION}", "Shown once")
+        for bullet in RELEASE_HIGHLIGHTS.get(APP_VERSION, []):
+            line = QLabel(f"·  {bullet}")
+            line.setProperty("muted", True)
+            line.setWordWrap(True)
+            card.body.addWidget(line)
+        dismiss = make_button("Got it", "ghost")
+        dismiss.clicked.connect(self._dismiss_whats_new)
+        card.add_trailing(dismiss)
+        card.setVisible(False)
+        return card
+
+    def _sync_whats_new(self) -> None:
+        highlights = RELEASE_HIGHLIGHTS.get(APP_VERSION, [])
+        seen = str(self.controller.settings.get("seen_version", "") or "")
+        self.whats_new_card.setVisible(bool(highlights) and seen != APP_VERSION)
+
+    def _dismiss_whats_new(self) -> None:
+        self.controller.settings.set("seen_version", APP_VERSION)
+        self.whats_new_card.setVisible(False)
+
+    # -- live firing -------------------------------------------------------
+    def note_mapping_fired(self, payload: dict) -> None:
+        """Called from the engine event bridge for every successful fire."""
+        fired = " → ".join(
+            part for part in (str(payload.get("input", "")), str(payload.get("output", ""))) if part
+        )
+        self._last_fired = (
+            datetime.now(timezone.utc),
+            fired or str(payload.get("name", "") or "mapping"),
+        )
+        self._update_last_fired()
+
+    def _tick_last_fired(self) -> None:
+        if self._last_fired is not None and self.isVisible():
+            self._update_last_fired()
+
+    def _update_last_fired(self) -> None:
+        if self._last_fired is None:
+            self.last_fired_label.setText("Nothing has fired yet since you opened the app.")
+            return
+        when, text = self._last_fired
+        age = (datetime.now(timezone.utc) - when).total_seconds()
+        self.last_fired_label.setText(f"Last fired {_human_age(age)} · {text}")
+
+    def _refresh_fired(self) -> None:
+        if not self.controller.settings.get_bool("activity_logging", True):
+            self.fired_card.set_value("—", "Activity logging is off")
+        else:
+            try:
+                count = self.controller.db.count_activity_since(_local_midnight_iso())
+            except Exception:
+                count = 0
+            self.fired_card.set_value(str(count), "Mappings fired since midnight")
+        self._update_last_fired()
+
+    # -- refresh -----------------------------------------------------------
     def refresh(self) -> None:
         total, active = self.controller.db.count_mappings()
         self.total_card.set_value(str(total), f"{active} enabled")
@@ -125,6 +221,8 @@ class DashboardPage(ScrollPage):
             self.engine_pill.set_tone("muted")
             self.engine_text.setText(status["error"][:120] or "The keyboard hook is not running. Enable the engine in Settings.")
 
+        self._sync_whats_new()
+        self._refresh_fired()
         self._sync_caffeine()
         self._refresh_recent()
 
@@ -154,6 +252,9 @@ class DashboardPage(ScrollPage):
             item = self.recent_body.takeAt(0)
             widget = item.widget()
             if widget is not None and widget is not self.recent_empty:
+                # Hide before the deferred delete, otherwise the old row keeps
+                # painting over the freshly built list for one event-loop turn.
+                widget.hide()
                 widget.deleteLater()
         recent = self.controller.db.recent_mappings(5)
         self.recent_empty.setVisible(not recent)

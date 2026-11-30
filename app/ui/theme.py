@@ -1,8 +1,12 @@
-"""Design tokens, fonts and the global Qt stylesheet for Amue KeyFlow."""
+"""Design tokens, fonts and the global Qt stylesheet for Amue KeyFlow.
+
+The visual language is deliberately quiet, in the spirit of recent macOS apps:
+flat surfaces, hairline separators, rounded corners, one accent colour and a
+single type scale.  Nothing glows, nothing is translucent enough to smear text,
+and every control uses the same 8px radius.
+"""
 
 from __future__ import annotations
-
-from pathlib import Path
 
 from PySide6.QtGui import QColor, QFont, QFontDatabase
 
@@ -10,68 +14,147 @@ from app.constants import ACCENTS, RESOURCE_DIR
 
 _DARK = {
     "is_dark": True,
-    "bg": "#070813",
-    "bg2": "#0A0C1C",
-    "bg3": "#0E1124",
-    "panel": "#0D1020",
-    "panel_alt": "#12162B",
+    "bg": "#1C1C1E",
+    "bg2": "#1C1C1E",
+    "bg3": "#1C1C1E",
+    "panel": "#242426",
+    "panel_alt": "#2C2C2E",
+    "card": "#252527",
+    "card_hover": "#2E2E31",
+    "sidebar": "#202023",
+    "surface": "#2C2C2E",
+    "surface_hover": "#3A3A3E",
     "white": "#FFFFFF",
-    "sidebar_alpha": 12,
-    "card_alpha": 16,
-    "card_hover_alpha": 28,
-    "border_alpha": 28,
-    "border_strong_alpha": 56,
-    "input_alpha": 20,
-    "text": "#EDEFF9",
-    "muted": "#8B93B0",
-    "faint": "#5C6484",
-    "accent_text": "#08090F",
-    "success": "#3DDC97",
-    "warning": "#F5B544",
-    "danger": "#F87171",
-    "info": "#60A5FA",
-    "shadow_alpha": 150,
+    "sidebar_alpha": 0,
+    "card_alpha": 18,
+    "card_hover_alpha": 30,
+    "border_alpha": 26,
+    "border_strong_alpha": 52,
+    "input_alpha": 26,
+    "text": "#F2F2F7",
+    "muted": "#9C9CA3",
+    "faint": "#6E6E76",
+    "accent_text": "#FFFFFF",
+    "success": "#32D74B",
+    "warning": "#FFD60A",
+    "danger": "#FF453A",
+    "info": "#0A84FF",
+    "shadow_alpha": 120,
     "scroll_alpha": 46,
-    "popup": "#121528",
-    "popup_border_alpha": 60,
+    "popup": "#2C2C2E",
+    "popup_border_alpha": 44,
 }
 
 _LIGHT = {
     "is_dark": False,
-    "bg": "#EEF0FA",
-    "bg2": "#E7EAF7",
-    "bg3": "#F7F8FE",
+    "bg": "#F5F5F7",
+    "bg2": "#F5F5F7",
+    "bg3": "#F5F5F7",
     "panel": "#FFFFFF",
-    "panel_alt": "#F3F5FD",
-    "white": "#0D1024",
-    "sidebar_alpha": 26,
+    "panel_alt": "#F2F2F5",
+    "card": "#FFFFFF",
+    "card_hover": "#FAFAFC",
+    "sidebar": "#E8E8EC",
+    "surface": "#FFFFFF",
+    "surface_hover": "#F0F0F4",
+    "white": "#1D1D1F",
+    "sidebar_alpha": 0,
     "card_alpha": 255,
     "card_hover_alpha": 255,
-    "border_alpha": 34,
-    "border_strong_alpha": 64,
+    "border_alpha": 22,
+    "border_strong_alpha": 50,
     "input_alpha": 22,
-    "text": "#171B2E",
-    "muted": "#5B6480",
-    "faint": "#8B92A9",
+    "text": "#1D1D1F",
+    "muted": "#6E6E73",
+    "faint": "#A6A6AD",
     "accent_text": "#FFFFFF",
-    "success": "#0E9F6E",
-    "warning": "#B27400",
-    "danger": "#DC4C4C",
-    "info": "#2563EB",
-    "shadow_alpha": 46,
+    "success": "#1DA84B",
+    "warning": "#B25000",
+    "danger": "#E5484D",
+    "info": "#007AFF",
+    "shadow_alpha": 40,
     "scroll_alpha": 52,
     "popup": "#FFFFFF",
-    "popup_border_alpha": 60,
+    "popup_border_alpha": 48,
 }
 
-_state: dict = {**_DARK, "accent": ACCENTS["violet"]}
+#: Named themes.  ``kind`` picks the base palette and ``colors`` overrides it, so
+#: a new look is a handful of colour values rather than a second palette.
+THEMES: dict[str, dict] = {
+    "dark": {"label": "Graphite", "kind": "dark", "colors": {}},
+    "light": {"label": "Daylight", "kind": "light", "colors": {}},
+    "midnight": {
+        "label": "Midnight",
+        "kind": "dark",
+        "colors": {
+            "bg": "#0F1424",
+            "panel": "#151B2E",
+            "panel_alt": "#1B2237",
+            "card": "#161C2E",
+            "card_hover": "#1E2539",
+            "sidebar": "#12182A",
+            "surface": "#1F273D",
+            "surface_hover": "#29324C",
+            "text": "#E9EEFF",
+            "muted": "#95A0C0",
+            "faint": "#68718C",
+            "popup": "#181F33",
+        },
+    },
+    "nord": {
+        "label": "Nord",
+        "kind": "dark",
+        "colors": {
+            "bg": "#222831",
+            "panel": "#293039",
+            "panel_alt": "#313945",
+            "card": "#293039",
+            "card_hover": "#323A46",
+            "sidebar": "#262D36",
+            "surface": "#313945",
+            "surface_hover": "#3B4453",
+            "text": "#EDF0F5",
+            "muted": "#A6B0C0",
+            "faint": "#77818F",
+            "popup": "#2D3540",
+            "success": "#A3BE8C",
+            "warning": "#EBCB8B",
+            "danger": "#BF616A",
+            "info": "#81A1C1",
+        },
+    },
+    "sand": {
+        "label": "Sand",
+        "kind": "light",
+        "colors": {
+            "bg": "#F6F1E9",
+            "panel": "#FFFCF7",
+            "panel_alt": "#F1EAE0",
+            "card": "#FFFCF7",
+            "card_hover": "#FBF5EC",
+            "sidebar": "#EFE7DA",
+            "surface": "#FFFCF7",
+            "surface_hover": "#F4ECE0",
+            "text": "#2B2520",
+            "muted": "#7A6E60",
+            "faint": "#B2A695",
+            "popup": "#FFFCF7",
+        },
+    },
+}
+
+_state: dict = {**_DARK, "accent": ACCENTS["violet"], "theme_name": "dark"}
+
+#: Set by :func:`load_fonts`; used where a face is chosen outside the stylesheet.
+BODY_FAMILY = "Plus Jakarta Sans"
+DISPLAY_FAMILY = "Plus Jakarta Sans"
 
 
 def rgba(hex_color: str, alpha: float | int) -> str:
     """CSS ``rgba(...)`` string from a hex colour and 0-255 alpha."""
-    color = QColor(hex_color)
+    c = QColor(hex_color)
     a = alpha if isinstance(alpha, float) and alpha <= 1 else float(alpha) / 255.0
-    return f"rgba({color.red()}, {color.green()}, {color.blue()}, {a:.3f})"
+    return f"rgba({c.red()}, {c.green()}, {c.blue()}, {a:.3f})"
 
 
 def color(hex_color: str, alpha: float | int = 255) -> QColor:
@@ -89,39 +172,70 @@ def accent() -> dict:
     return _state["accent"]
 
 
+def theme_options() -> list[tuple[str, str]]:
+    """``(label, key)`` pairs for the theme picker, in display order."""
+    options = [(spec["label"], key) for key, spec in THEMES.items()]
+    options.append(("Follow Windows", "system"))
+    return options
+
+
 def apply_appearance(theme_name: str, accent_name: str, system_is_dark: bool = True) -> None:
     global _state
-    use_dark = theme_name != "light" and (theme_name == "dark" or system_is_dark)
+    if theme_name == "system":
+        use_dark = system_is_dark
+        overrides = {}
+    else:
+        spec = THEMES.get(theme_name, THEMES["dark"])
+        use_dark = spec["kind"] == "dark"
+        overrides = spec["colors"]
     base = dict(_DARK if use_dark else _LIGHT)
+    base.update(overrides)
     base["accent"] = ACCENTS.get(accent_name, ACCENTS["violet"])
     base["theme_name"] = theme_name
     _state.clear()
     _state.update(base)
 
 
-FONT_STACK = '"Inter", "Segoe UI Variable Display", "Segoe UI", "Noto Sans", sans-serif'
+FONT_STACK = (
+    '"Plus Jakarta Sans", "Inter", "Segoe UI Variable Text", "Segoe UI", "Noto Sans", sans-serif'
+)
 
 
 def load_fonts() -> str:
-    """Register bundled fonts (if any) and return the UI font family."""
+    """Register bundled fonts and return the UI font family."""
+    global BODY_FAMILY, DISPLAY_FAMILY
     font_dir = RESOURCE_DIR / "fonts"
     loaded: list[str] = []
     if font_dir.exists():
-        for path in font_dir.glob("*.ttf"):
+        for path in sorted(font_dir.glob("*.ttf")):
             font_id = QFontDatabase.addApplicationFont(str(path))
             if font_id >= 0:
-                families = QFontDatabase.applicationFontFamilies(font_id)
-                loaded.extend(families)
-    for candidate in ("Inter", *loaded, "Segoe UI Variable Display", "Segoe UI"):
-        if candidate in QFontDatabase.families():
-            return candidate
-    return QFont().family()
+                loaded.extend(QFontDatabase.applicationFontFamilies(font_id))
+    available = QFontDatabase.families()
+    chosen = QFont().family()
+    for candidate in ("Plus Jakarta Sans", *loaded, "Inter", "Segoe UI Variable Text", "Segoe UI"):
+        if candidate in available:
+            chosen = candidate
+            break
+    BODY_FAMILY = chosen
+    DISPLAY_FAMILY = chosen
+    return chosen
 
 
 def base_font(family: str, size: int = 10, weight: QFont.Weight = QFont.Normal) -> QFont:
     font = QFont(family)
     font.setPointSize(size)
     font.setWeight(weight)
+    font.setHintingPreference(QFont.PreferFullHinting)
+    return font
+
+
+def display_font(size: float, weight: QFont.Weight = QFont.DemiBold) -> QFont:
+    """Slightly tighter, heavier face for titles and big numbers."""
+    font = QFont(DISPLAY_FAMILY)
+    font.setPointSizeF(size)
+    font.setWeight(weight)
+    font.setLetterSpacing(QFont.AbsoluteSpacing, -0.2)
     return font
 
 
@@ -133,8 +247,7 @@ def stylesheet() -> str:
     muted = p["muted"]
     border = rgba(p["white"], p["border_alpha"])
     border_strong = rgba(p["white"], p["border_strong_alpha"])
-    card = rgba(p["white"], p["card_alpha"]) if p["is_dark"] else p["panel"]
-    input_bg = rgba(p["white"], p["input_alpha"])
+    surface = p["surface"]
     popup = p["popup"]
     return f"""
 * {{
@@ -149,27 +262,26 @@ QMainWindow, QDialog, #WindowRoot {{
     background: {p["bg"]};
 }}
 #WindowRoot {{
-    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
-        stop:0 {p["bg"]}, stop:0.55 {p["bg2"]}, stop:1 {p["bg3"]});
+    background: {p["bg"]};
 }}
 QToolTip {{
     background: {popup};
     color: {text};
-    border: 1px solid {border_strong};
-    border-radius: 8px;
-    padding: 6px 8px;
+    border: 1px solid {border};
+    border-radius: 7px;
+    padding: 5px 8px;
+    font-size: 12px;
 }}
 QLabel {{
     background: transparent;
 }}
 QLabel#PageTitle {{
-    font-size: 22px;
+    font-size: 23px;
     font-weight: 700;
-    letter-spacing: 0.2px;
 }}
 QLabel#PageSubtitle, QLabel[muted="true"] {{
     color: {muted};
-    font-size: 12px;
+    font-size: 13px;
 }}
 QLabel#CardTitle {{
     font-size: 14px;
@@ -178,80 +290,83 @@ QLabel#CardTitle {{
 QLabel#SectionTitle {{
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: 1.6px;
     color: {muted};
 }}
 QLabel#StatValue {{
-    font-size: 30px;
+    font-size: 27px;
     font-weight: 700;
 }}
 QLabel#BrandName {{
-    font-size: 15px;
-    font-weight: 800;
-    letter-spacing: 2.4px;
+    font-size: 14.5px;
+    font-weight: 700;
 }}
 QLabel#BrandSub {{
-    font-size: 9px;
-    letter-spacing: 2.6px;
+    font-size: 10px;
     color: {muted};
 }}
 QLabel#EmptyTitle {{
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 600;
 }}
 QLabel#FieldLabel {{
-    font-size: 11px;
+    font-size: 11.5px;
     font-weight: 600;
-    letter-spacing: 0.6px;
     color: {muted};
 }}
 QLabel#Hint {{
     color: {muted};
-    font-size: 11px;
+    font-size: 11.5px;
+}}
+QLabel#StatusTitle {{
+    color: {text};
+    font-size: 10.5px;
+    font-weight: 600;
+}}
+QLabel#StatusSub {{
+    color: {muted};
+    font-size: 9.5px;
 }}
 
 QPushButton {{
-    background: {input_bg};
+    background: {surface};
     color: {text};
     border: 1px solid {border};
-    border-radius: 10px;
-    padding: 9px 16px;
+    border-radius: 8px;
+    padding: 8px 14px;
     font-size: 12.5px;
-    font-weight: 600;
+    font-weight: 500;
 }}
 QPushButton:hover {{
-    background: {rgba(p["white"], p["border_alpha"])};
-    border: 1px solid {border_strong};
+    background: {p["surface_hover"]};
 }}
 QPushButton:pressed {{
-    background: {rgba(p["white"], 40)};
+    background: {rgba(p["white"], 34)};
 }}
 QPushButton:disabled {{
     color: {p["faint"]};
-    background: {rgba(p["white"], 8)};
-    border: 1px solid {rgba(p["white"], 16)};
+    background: transparent;
+    border: 1px solid {border};
 }}
 QPushButton[variant="primary"] {{
-    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
-        stop:0 {accent_color}, stop:1 {accent2});
+    background: {accent_color};
     color: {p["accent_text"]};
     border: none;
-    padding: 10px 18px;
+    padding: 9px 16px;
+    font-weight: 600;
 }}
 QPushButton[variant="primary"]:hover {{
-    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
-        stop:0 {accent2}, stop:1 {accent_color});
+    background: {accent2};
 }}
 QPushButton[variant="primary"]:pressed {{
     background: {accent_color};
 }}
 QPushButton[variant="danger"] {{
     color: {p["danger"]};
-    background: {rgba(p["danger"], 28)};
-    border: 1px solid {rgba(p["danger"], 80)};
+    background: transparent;
+    border: 1px solid {rgba(p["danger"], 110)};
 }}
 QPushButton[variant="danger"]:hover {{
-    background: {rgba(p["danger"], 48)};
+    background: {rgba(p["danger"], 30)};
 }}
 QPushButton[variant="ghost"] {{
     background: transparent;
@@ -260,30 +375,30 @@ QPushButton[variant="ghost"] {{
 }}
 QPushButton[variant="ghost"]:hover {{
     color: {text};
-    border: 1px solid {border_strong};
+    background: {p["surface_hover"]};
 }}
 QPushButton[variant="segment"] {{
     background: transparent;
     border: 1px solid transparent;
-    border-radius: 9px;
-    padding: 7px 14px;
+    border-radius: 7px;
+    padding: 6px 12px;
     color: {muted};
     font-size: 12px;
 }}
 QPushButton[variant="segment"]:hover {{
     color: {text};
-    background: {rgba(p["white"], 18)};
+    background: {p["surface_hover"]};
 }}
 QPushButton[variant="segment"]:checked {{
     color: {text};
-    background: {rgba(accent_color, 55)};
-    border: 1px solid {rgba(accent_color, 130)};
+    background: {surface};
+    border: 1px solid {border};
 }}
 QPushButton[variant="link"] {{
     background: transparent;
     border: none;
     color: {accent_color};
-    padding: 4px 6px;
+    padding: 3px 4px;
 }}
 QPushButton[variant="link"]:hover {{
     color: {accent2};
@@ -291,46 +406,46 @@ QPushButton[variant="link"]:hover {{
 QPushButton[variant="window"] {{
     background: transparent;
     border: none;
-    border-radius: 7px;
+    border-radius: 6px;
     padding: 0px;
 }}
 QPushButton[variant="window"]:hover {{
-    background: {rgba(p["white"], 32)};
+    background: {p["surface_hover"]};
 }}
 QPushButton[variant="close"]:hover {{
-    background: {rgba(p["danger"], 200)};
+    background: {rgba(p["danger"], 210)};
 }}
 
 QLineEdit, QPlainTextEdit, QTextEdit {{
-    background: {input_bg};
+    background: {surface};
     border: 1px solid {border};
-    border-radius: 10px;
-    padding: 9px 12px;
+    border-radius: 8px;
+    padding: 8px 11px;
     selection-background-color: {accent_color};
     selection-color: {p["accent_text"]};
 }}
 QLineEdit:focus, QPlainTextEdit:focus, QTextEdit:focus {{
-    border: 1px solid {accent_color};
+    border: 1px solid {rgba(accent_color, 200)};
 }}
 QLineEdit:disabled, QPlainTextEdit:disabled {{
     color: {p["faint"]};
 }}
 QComboBox {{
-    background: {input_bg};
+    background: {surface};
     border: 1px solid {border};
-    border-radius: 10px;
-    padding: 8px 12px;
+    border-radius: 8px;
+    padding: 7px 11px;
     min-height: 18px;
 }}
 QComboBox:hover {{
     border: 1px solid {border_strong};
 }}
 QComboBox:focus {{
-    border: 1px solid {accent_color};
+    border: 1px solid {rgba(accent_color, 200)};
 }}
 QComboBox::drop-down {{
     border: none;
-    width: 26px;
+    width: 24px;
 }}
 QComboBox::down-arrow {{
     image: none;
@@ -339,28 +454,28 @@ QComboBox::down-arrow {{
 QComboBox QAbstractItemView {{
     background: {popup};
     color: {text};
-    border: 1px solid {rgba(p["white"], p["popup_border_alpha"])};
-    border-radius: 10px;
-    padding: 6px;
-    selection-background-color: {rgba(accent_color, 70)};
+    border: 1px solid {border};
+    border-radius: 8px;
+    padding: 5px;
+    selection-background-color: {rgba(accent_color, 60)};
     selection-color: {text};
     outline: none;
 }}
 QComboBox QAbstractItemView::item {{
-    padding: 7px 10px;
-    border-radius: 6px;
+    padding: 6px 9px;
+    border-radius: 5px;
     min-height: 20px;
 }}
 
 QSpinBox {{
-    background: {input_bg};
+    background: {surface};
     border: 1px solid {border};
-    border-radius: 10px;
-    padding: 8px 10px;
+    border-radius: 8px;
+    padding: 7px 9px;
     min-height: 18px;
 }}
 QSpinBox:focus {{
-    border: 1px solid {accent_color};
+    border: 1px solid {rgba(accent_color, 200)};
 }}
 QSpinBox::up-button, QSpinBox::down-button {{
     width: 16px;
@@ -373,22 +488,21 @@ QSpinBox::up-arrow, QSpinBox::down-arrow {{
 }}
 
 QCheckBox {{
-    spacing: 9px;
+    spacing: 8px;
     color: {text};
 }}
 QCheckBox::indicator {{
-    width: 18px;
-    height: 18px;
-    border-radius: 6px;
+    width: 16px;
+    height: 16px;
+    border-radius: 5px;
     border: 1px solid {border_strong};
-    background: {input_bg};
+    background: {surface};
 }}
 QCheckBox::indicator:hover {{
     border: 1px solid {accent_color};
 }}
 QCheckBox::indicator:checked {{
-    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
-        stop:0 {accent_color}, stop:1 {accent2});
+    background: {accent_color};
     border: 1px solid {accent_color};
 }}
 
@@ -401,17 +515,17 @@ QScrollArea > QWidget > QWidget {{
 }}
 QScrollBar:vertical {{
     background: transparent;
-    width: 10px;
+    width: 11px;
     margin: 2px 0px 2px 0px;
 }}
 QScrollBar::handle:vertical {{
     background: {rgba(p["white"], p["scroll_alpha"])};
-    min-height: 32px;
+    min-height: 30px;
     border-radius: 4px;
     margin: 2px;
 }}
 QScrollBar::handle:vertical:hover {{
-    background: {rgba(p["white"], p["scroll_alpha"] + 30)};
+    background: {rgba(p["white"], p["scroll_alpha"] + 28)};
 }}
 QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical,
 QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical {{
@@ -420,11 +534,11 @@ QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical {{
 }}
 QScrollBar:horizontal {{
     background: transparent;
-    height: 10px;
+    height: 11px;
 }}
 QScrollBar::handle:horizontal {{
     background: {rgba(p["white"], p["scroll_alpha"])};
-    min-width: 32px;
+    min-width: 30px;
     border-radius: 4px;
     margin: 2px;
 }}
@@ -437,21 +551,21 @@ QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal {{
 QMenu {{
     background: {popup};
     color: {text};
-    border: 1px solid {rgba(p["white"], p["popup_border_alpha"])};
-    border-radius: 10px;
-    padding: 6px;
+    border: 1px solid {border};
+    border-radius: 8px;
+    padding: 5px;
 }}
 QMenu::item {{
-    padding: 8px 26px 8px 14px;
-    border-radius: 7px;
+    padding: 7px 24px 7px 12px;
+    border-radius: 5px;
 }}
 QMenu::item:selected {{
-    background: {rgba(accent_color, 70)};
+    background: {rgba(accent_color, 60)};
 }}
 QMenu::separator {{
     height: 1px;
     background: {border};
-    margin: 6px 8px;
+    margin: 5px 8px;
 }}
 
 QTabWidget::pane {{
@@ -461,12 +575,12 @@ QTabWidget::pane {{
 QTabBar::tab {{
     background: transparent;
     color: {muted};
-    padding: 8px 14px;
-    border-radius: 8px;
+    padding: 7px 12px;
+    border-radius: 7px;
 }}
 QTabBar::tab:selected {{
     color: {text};
-    background: {rgba(p["white"], 26)};
+    background: {surface};
 }}
 
 QListWidget {{
@@ -475,15 +589,37 @@ QListWidget {{
     outline: none;
 }}
 QListWidget::item {{
-    padding: 8px 10px;
-    border-radius: 8px;
+    padding: 6px 9px;
+    border-radius: 7px;
 }}
 QListWidget::item:selected {{
-    background: {rgba(accent_color, 60)};
+    background: {rgba(accent_color, 50)};
     color: {text};
 }}
 QListWidget::item:hover {{
-    background: {rgba(p["white"], 18)};
+    background: {p["surface_hover"]};
+}}
+QListWidget#ToolRail {{
+    background: {rgba(p["white"], 18 if p["is_dark"] else 28)};
+    border: 1px solid {border};
+    border-radius: 12px;
+    padding: 7px;
+}}
+QListWidget#ToolRail::item {{
+    color: {muted};
+    font-size: 13px;
+    padding: 8px 10px;
+    margin: 1px 0px;
+    border-radius: 8px;
+}}
+QListWidget#ToolRail::item:hover {{
+    color: {text};
+    background: {rgba(p["white"], 22)};
+}}
+QListWidget#ToolRail::item:selected {{
+    color: {text};
+    background: {rgba(accent_color, 52)};
+    font-weight: 600;
 }}
 
 QFrame#Separator {{
@@ -498,46 +634,45 @@ QFrame#VSeparator {{
 }}
 #Toast {{
     background: {popup};
-    border: 1px solid {rgba(p["white"], 46)};
-    border-radius: 12px;
+    border: 1px solid {border};
+    border-radius: 10px;
 }}
 #ErrorBanner {{
-    background: {rgba(p["danger"], 26)};
-    border: 1px solid {rgba(p["danger"], 70)};
-    border-radius: 12px;
+    background: {rgba(p["danger"], 22)};
+    border: 1px solid {rgba(p["danger"], 60)};
+    border-radius: 9px;
 }}
 #WarnBanner {{
-    background: {rgba(p["warning"], 24)};
-    border: 1px solid {rgba(p["warning"], 70)};
-    border-radius: 12px;
+    background: {rgba(p["warning"], 20)};
+    border: 1px solid {rgba(p["warning"], 60)};
+    border-radius: 9px;
 }}
 #InfoBanner {{
-    background: {rgba(accent_color, 24)};
-    border: 1px solid {rgba(accent_color, 70)};
-    border-radius: 12px;
+    background: {rgba(accent_color, 20)};
+    border: 1px solid {rgba(accent_color, 55)};
+    border-radius: 9px;
 }}
 #RecordingPanel {{
-    background: {rgba(accent_color, 26)};
-    border: 1px solid {rgba(accent_color, 120)};
-    border-radius: 14px;
+    background: {rgba(p["danger"], 18)};
+    border: 1px solid {rgba(p["danger"], 60)};
+    border-radius: 10px;
 }}
 #DialogSheet {{
-    background: {p["bg2"]};
-    border: 1px solid {rgba(p["white"], 40)};
-    border-radius: 18px;
+    background: {p["panel"]};
+    border: 1px solid {border};
+    border-radius: 12px;
 }}
 QProgressBar {{
-    background: {rgba(p["white"], 20)};
+    background: {p["panel_alt"]};
     border: none;
-    border-radius: 4px;
-    height: 6px;
+    border-radius: 3px;
+    height: 5px;
     text-align: center;
     color: transparent;
 }}
 QProgressBar::chunk {{
-    border-radius: 4px;
-    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
-        stop:0 {accent_color}, stop:1 {accent2});
+    border-radius: 3px;
+    background: {accent_color};
 }}
 """
 
@@ -557,22 +692,22 @@ QListView {{
     background: {p["popup"]};
     color: {p["text"]};
     border: 1px solid {rgba(p["white"], p["popup_border_alpha"])};
-    border-radius: 10px;
-    padding: 6px;
+    border-radius: 8px;
+    padding: 5px;
     outline: none;
-    selection-background-color: {rgba(accent_color, 90)};
+    selection-background-color: {rgba(accent_color, 70)};
     selection-color: {p["text"]};
 }}
 QListView::item {{
-    padding: 7px 10px;
-    border-radius: 6px;
+    padding: 6px 9px;
+    border-radius: 5px;
     min-height: 20px;
 }}
 QListView::item:hover {{
-    background: {rgba(p["white"], 22)};
+    background: {p["surface_hover"]};
 }}
 QListView::item:selected {{
-    background: {rgba(accent_color, 90)};
+    background: {rgba(accent_color, 70)};
     color: {p["text"]};
 }}
 QScrollBar:vertical {{

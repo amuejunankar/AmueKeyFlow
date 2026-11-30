@@ -1,4 +1,4 @@
-"""Application shell: frameless window, sidebar, top bar and page stack."""
+"""Application shell: native window frame, sidebar, top bar and page stack."""
 
 from __future__ import annotations
 
@@ -6,38 +6,55 @@ import ctypes
 import logging
 import sys
 
-from PySide6.QtCore import QEvent, QPointF, Qt
-from PySide6.QtGui import QColor, QKeySequence, QLinearGradient, QPainter, QRadialGradient, QShortcut
-from PySide6.QtWidgets import QHBoxLayout, QStackedWidget, QVBoxLayout, QWidget
+from PySide6.QtCore import QEvent, QSettings, QTimer, Qt
+from PySide6.QtGui import QColor, QKeySequence, QPainter, QShortcut
+from PySide6.QtWidgets import QApplication, QHBoxLayout, QStackedWidget, QVBoxLayout, QWidget
 
+from app.constants import APP_NAME
 from app.ui.activity import ActivityPage
 from app.ui.dashboard import DashboardPage
+from app.ui.components.dialogs import ShortcutsDialog
 from app.ui.icons import app_icon
 from app.ui.key_mapper import KeyMapperPage
 from app.ui.key_tester import KeyTesterPage
 from app.ui.profiles import ProfilesPage
 from app.ui.settings import SettingsPage
 from app.ui.sidebar import Sidebar
-from app.ui.theme import color, palette
+from app.ui.theme import palette
+from app.ui.tools import ToolsPage
 from app.ui.topbar import TopBar
 from app.ui.voice_fx import VoiceFxPage
 
 log = logging.getLogger(__name__)
 
-PAGE_ORDER = ["dashboard", "mapper", "tester", "voice", "profiles", "activity", "settings"]
+PAGE_ORDER = [
+    "dashboard",
+    "mapper",
+    "tester",
+    "voice",
+    "profiles",
+    "activity",
+    "tools",
+    "settings",
+]
+
+#: DwmSetWindowAttribute ids for the native caption bar (Windows 10/11).
+_DWMWA_USE_IMMERSIVE_DARK_MODE = 20
+_DWMWA_CAPTION_COLOR = 35
+_DWMWA_TEXT_COLOR = 36
 
 
 class MainWindow(QWidget):
     def __init__(self, controller):
         super().__init__(None)
         self.controller = controller
-        self.setWindowFlags(Qt.Window | Qt.FramelessWindowHint)
-        self.setWindowTitle("Amue KeyFlow")
+        self.setWindowTitle(APP_NAME)
         self.setWindowIcon(app_icon(128))
-        self.setMinimumSize(1120, 700)
-        self.resize(1360, 860)
+        self.setMinimumSize(1020, 660)
+        self.resize(1240, 820)
         self._allow_close = False
         self._tray_hint_shown = False
+        self._settings = QSettings("Amue", "AmueKeyFlow")
 
         root = QHBoxLayout(self)
         root.setContentsMargins(0, 0, 0, 0)
@@ -57,9 +74,6 @@ class MainWindow(QWidget):
         self.topbar.search_requested.connect(self.controller.open_search)
         self.topbar.mappings_toggled.connect(self.controller.set_mappings_enabled)
         self.topbar.pause_clicked.connect(self.controller.toggle_pause)
-        self.topbar.minimize_clicked.connect(self.showMinimized)
-        self.topbar.maximize_clicked.connect(self.toggle_maximized)
-        self.topbar.close_clicked.connect(self.controller.request_close)
         content_layout.addWidget(self.topbar)
 
         self.stack = QStackedWidget()
@@ -70,6 +84,7 @@ class MainWindow(QWidget):
             "voice": VoiceFxPage(controller),
             "profiles": ProfilesPage(controller),
             "activity": ActivityPage(controller),
+            "tools": ToolsPage(controller),
             "settings": SettingsPage(controller),
         }
         for key in PAGE_ORDER:
@@ -83,6 +98,20 @@ class MainWindow(QWidget):
         QShortcut(QKeySequence("Ctrl+K"), self, activated=self.controller.open_search)
         QShortcut(QKeySequence("Ctrl+N"), self, activated=self.controller.create_mapping)
         QShortcut(QKeySequence("Ctrl+Shift+P"), self, activated=self.controller.toggle_pause)
+        QShortcut(QKeySequence("?"), self, activated=self.show_shortcuts)
+
+        self._restore_geometry()
+
+    def show_shortcuts(self) -> None:
+        """Open the cheat sheet, except while the user is typing in a field."""
+        focus = QApplication.focusWidget()
+        if focus is not None and any(
+            focus.inherits(widget) for widget in ("QLineEdit", "QPlainTextEdit", "QTextEdit", "QAbstractSpinBox")
+        ):
+            return
+        dialog = ShortcutsDialog(self)
+        dialog.center_on_parent()
+        dialog.exec()
 
     # -- navigation --------------------------------------------------------
     def navigate(self, key: str) -> None:
@@ -109,7 +138,20 @@ class MainWindow(QWidget):
         self.sidebar.set_status(status["running"], status["enabled"], status["paused"], status["emergency"])
         self.topbar.set_mappings_enabled(status["enabled"])
         self.topbar.set_paused(status["paused"])
-        self.topbar.set_maximized(bool(self.windowState() & Qt.WindowMaximized))
+        self._sync_title(status)
+
+    def _sync_title(self, status: dict) -> None:
+        """Answer "is it on?" from the taskbar and Alt-Tab."""
+        parts = [APP_NAME, f"— {self.controller.profiles.active.name}"]
+        if status["emergency"]:
+            parts.append("· Emergency stop")
+        elif not status["enabled"]:
+            parts.append("· Mappings off")
+        elif not status["running"]:
+            parts.append("· Engine off")
+        elif status["paused"]:
+            parts.append("· Paused")
+        self.setWindowTitle(" ".join(parts))
 
     def refresh_all_pages(self) -> None:
         for key, page in self.pages.items():
@@ -127,15 +169,25 @@ class MainWindow(QWidget):
             self.showNormal()
         else:
             self.showMaximized()
-        self.topbar.set_maximized(self.isMaximized())
 
     def changeEvent(self, event):  # noqa: N802
         super().changeEvent(event)
         if event.type() == QEvent.WindowStateChange:
-            self.topbar.set_maximized(self.isMaximized())
+            if self.isMinimized() and self.controller.settings.get_bool("minimize_to_tray", False):
+                # Hiding from a window-state change has to wait until Qt has
+                # finished handling it, otherwise Windows keeps the taskbar entry.
+                QTimer.singleShot(0, self.hide)
+            self._apply_native_frame()
+        elif event.type() == QEvent.ActivationChange:
+            self.sidebar.update()
+
+    def showEvent(self, event):  # noqa: N802
+        super().showEvent(event)
+        self._apply_native_frame()
 
     def closeEvent(self, event):  # noqa: N802
         if self._allow_close:
+            self._save_geometry()
             event.accept()
             return
         event.ignore()
@@ -145,72 +197,50 @@ class MainWindow(QWidget):
         self._allow_close = True
         self.close()
 
-    def paintEvent(self, event):  # noqa: N802
+    # -- geometry ----------------------------------------------------------
+    def _restore_geometry(self) -> None:
+        try:
+            saved = self._settings.value("window/geometry")
+            if saved is not None and self.restoreGeometry(saved):
+                return
+            self.resize(1240, 820)
+        except Exception:  # pragma: no cover - never block startup on cosmetics
+            self.resize(1240, 820)
+
+    def _save_geometry(self) -> None:
+        try:
+            self._settings.setValue("window/geometry", self.saveGeometry())
+            self._settings.setValue("window/maximized", self.isMaximized())
+        except Exception:  # pragma: no cover
+            pass
+
+    def _apply_native_frame(self) -> None:
+        """Colour the native title bar so it matches the active theme."""
+        if sys.platform != "win32":
+            return
+        handle = self.windowHandle()
+        if handle is None:
+            return
         p = palette()
+        try:
+            hwnd = int(handle.winId())
+            dwm = ctypes.windll.dwmapi
+            dark = ctypes.c_int(1 if p["is_dark"] else 0)
+            dwm.DwmSetWindowAttribute(hwnd, _DWMWA_USE_IMMERSIVE_DARK_MODE, ctypes.byref(dark), ctypes.sizeof(dark))
+
+            def _colorref(hex_color: str) -> int:
+                c = QColor(hex_color)
+                return c.red() | (c.green() << 8) | (c.blue() << 16)
+
+            caption = ctypes.c_int(_colorref(p["sidebar"]))
+            text = ctypes.c_int(_colorref(p["text"]))
+            # Only Windows 11 honours these; older builds reject them harmlessly.
+            dwm.DwmSetWindowAttribute(hwnd, _DWMWA_CAPTION_COLOR, ctypes.byref(caption), ctypes.sizeof(caption))
+            dwm.DwmSetWindowAttribute(hwnd, _DWMWA_TEXT_COLOR, ctypes.byref(text), ctypes.sizeof(text))
+        except Exception:  # pragma: no cover - theming must never break the window
+            pass
+
+    def paintEvent(self, event):  # noqa: N802
         painter = QPainter(self)
-        painter.setRenderHint(QPainter.Antialiasing, True)
-        rect = self.rect()
-        gradient = QLinearGradient(0, 0, rect.width(), rect.height())
-        gradient.setColorAt(0.0, QColor(p["bg"]))
-        gradient.setColorAt(0.55, QColor(p["bg2"]))
-        gradient.setColorAt(1.0, QColor(p["bg3"]))
-        painter.fillRect(rect, gradient)
-
-        accent = QColor(p["accent"]["primary"])
-        glow = QRadialGradient(QPointF(rect.width() * 0.18, -rect.height() * 0.1), rect.height() * 0.75)
-        glow.setColorAt(0.0, color(accent.name(), 52 if p["is_dark"] else 24))
-        glow.setColorAt(1.0, color(accent.name(), 0))
-        painter.fillRect(rect, glow)
-
-        cyan = QRadialGradient(QPointF(rect.width() * 0.98, rect.height() * 0.95), rect.height() * 0.7)
-        cyan.setColorAt(0.0, color("#2DD4BF", 34 if p["is_dark"] else 16))
-        cyan.setColorAt(1.0, color("#2DD4BF", 0))
-        painter.fillRect(rect, cyan)
+        painter.fillRect(self.rect(), QColor(palette()["bg"]))
         painter.end()
-
-    # -- frameless resizing ------------------------------------------------
-    def nativeEvent(self, event_type, message):  # noqa: N802
-        if sys.platform == "win32" and event_type == b"windows_generic_MSG" and not self.isMaximized():
-            try:
-                from ctypes import wintypes
-
-                class _MSG(ctypes.Structure):
-                    _fields_ = [
-                        ("hWnd", wintypes.HWND),
-                        ("message", wintypes.UINT),
-                        ("wParam", ctypes.c_size_t),
-                        ("lParam", ctypes.c_ssize_t),
-                        ("time", wintypes.DWORD),
-                        ("pt_x", wintypes.LONG),
-                        ("pt_y", wintypes.LONG),
-                    ]
-
-                msg = _MSG.from_address(int(message))
-                if msg.message == 0x0084:  # WM_NCHITTEST
-                    x = ctypes.c_short(msg.lParam & 0xFFFF).value
-                    y = ctypes.c_short((msg.lParam >> 16) & 0xFFFF).value
-                    geo = self.frameGeometry()
-                    border = 7
-                    left = abs(x - geo.left()) <= border
-                    right = abs(x - geo.right()) <= border
-                    top = abs(y - geo.top()) <= border
-                    bottom = abs(y - geo.bottom()) <= border
-                    if top and left:
-                        return True, 13
-                    if top and right:
-                        return True, 14
-                    if bottom and left:
-                        return True, 16
-                    if bottom and right:
-                        return True, 17
-                    if left:
-                        return True, 10
-                    if right:
-                        return True, 11
-                    if top:
-                        return True, 12
-                    if bottom:
-                        return True, 15
-            except Exception:  # pragma: no cover - never break window messages
-                pass
-        return super().nativeEvent(event_type, message)

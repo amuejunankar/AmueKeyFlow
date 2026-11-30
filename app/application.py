@@ -218,9 +218,15 @@ class AppController(QObject):
     def _engine_notify(self, event: str, payload: dict) -> None:
         self.bridge.event.emit(event, payload)
 
-    def notify(self, text: str, tone: str = "success") -> None:
+    def notify(
+        self,
+        text: str,
+        tone: str = "success",
+        action_text: str | None = None,
+        on_action=None,
+    ) -> None:
         if self.window is not None:
-            Toast.show_message(self.window, text, tone)
+            Toast.show_message(self.window, text, tone, action_text=action_text, on_action=on_action)
         else:
             log.info("%s", text)
 
@@ -250,6 +256,7 @@ class AppController(QObject):
         if self.window is not None:
             self.window.refresh_all_pages()
             self.window.update()
+            self.window._apply_native_frame()
         if self.tray is not None:
             self.tray.refresh_state()
 
@@ -323,8 +330,12 @@ class AppController(QObject):
             return
         log.debug("Engine event: %s %s", event, payload)
         if event == "mapping_triggered":
-            if self.window is not None and self.window.current_page_key == "activity":
-                self.window.pages["activity"].refresh()
+            if self.window is not None:
+                dashboard = self.window.pages.get("dashboard")
+                if dashboard is not None:
+                    dashboard.note_mapping_fired(payload)
+                if self.window.current_page_key == "activity":
+                    self.window.pages["activity"].refresh()
             return
         if event == "mapping_failed":
             self.notify(f"Mapping “{payload.get('name', '')}” failed: {payload.get('error', 'unknown error')}", "error")
@@ -361,19 +372,12 @@ class AppController(QObject):
         QDesktopServices.openUrl(QUrl.fromLocalFile(str(DATA_DIR)))
 
     def request_close(self) -> None:
+        """The window's close button quits, like any other Windows app.
+
+        Keeping the app alive in the tray is a deliberate choice now: it happens
+        when *minimising* with "Minimize to tray" enabled.
+        """
         if self._shutting_down:
-            return
-        minimize_to_tray = self.settings.get_bool("minimize_to_tray", True)
-        tray_available = self.tray is not None
-        if minimize_to_tray and tray_available:
-            if self.window is not None:
-                self.window.hide()
-            if not self._tray_hint_shown:
-                self._tray_hint_shown = True
-                self.tray.notify(
-                    APP_NAME,
-                    "Still running in the tray — mappings stay active. Use the tray menu to exit.",
-                )
             return
         self.quit_application()
 
@@ -471,7 +475,24 @@ class AppController(QObject):
                 return
         self.db.delete_mapping(mapping_id)
         self.refresh_state(full=True)
-        self.notify("Mapping deleted.", "info")
+        label = mapping.name or mapping.input_display
+        self.notify(
+            f"“{label}” deleted.",
+            "info",
+            action_text="Undo",
+            on_action=lambda: self._restore_mapping(mapping),
+        )
+
+    def _restore_mapping(self, mapping: Mapping) -> None:
+        """Undo a delete by re-inserting the mapping with its original id."""
+        try:
+            self.db.save_mapping(mapping)
+        except Exception as exc:
+            log.exception("Restoring mapping failed")
+            self.notify(f"The mapping could not be restored: {exc}", "error")
+            return
+        self.refresh_state(full=True)
+        self.notify("Mapping restored.", "success")
 
     def set_mapping_enabled(self, mapping: Mapping, enabled: bool) -> None:
         mapping.is_enabled = enabled

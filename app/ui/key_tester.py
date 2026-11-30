@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from PySide6.QtCore import QObject, QRectF, Qt, Signal
-from PySide6.QtGui import QFont, QFontMetrics, QLinearGradient, QPainter, QPen
+from PySide6.QtGui import QColor, QFont, QFontMetrics, QPainter, QPen
 from PySide6.QtWidgets import (
     QHBoxLayout,
     QLabel,
@@ -78,7 +78,7 @@ class KeyboardMap(QWidget):
         painter.setRenderHint(QPainter.Antialiasing, True)
         unit, row_h, tops = self._metrics()
 
-        idle_brush = color(p["white"], 20 if p["is_dark"] else 12)
+        idle_brush = QColor(p["panel_alt"])
         idle_pen = QPen(color(p["white"], p["border_alpha"]), 1)
 
         for block in BLOCKS:
@@ -93,11 +93,8 @@ class KeyboardMap(QWidget):
                     rect = self._cap_rect(entry, x, absolute_row, unit, row_h, tops)
                     pressed = entry.key_id in self._pressed
                     if pressed:
-                        gradient = QLinearGradient(rect.topLeft(), rect.bottomRight())
-                        gradient.setColorAt(0.0, color(accent["primary"], 235))
-                        gradient.setColorAt(1.0, color(accent["secondary"], 210))
-                        painter.setBrush(gradient)
-                        painter.setPen(QPen(color(accent["primary"]), 1))
+                        painter.setBrush(QColor(accent["primary"]))
+                        painter.setPen(Qt.NoPen)
                     else:
                         painter.setBrush(idle_brush)
                         painter.setPen(idle_pen)
@@ -111,7 +108,7 @@ class KeyboardMap(QWidget):
                         size -= 0.4
                         font.setPointSizeF(size)
                     painter.setFont(font)
-                    painter.setPen(color(p["accent_text"] if pressed else p["muted"]))
+                    painter.setPen(color("#FFFFFF" if pressed else p["muted"]))
                     painter.drawText(rect, Qt.AlignCenter, entry.label)
                     offset += entry.width
         painter.end()
@@ -139,7 +136,7 @@ class KeyTesterPage(BasePage):
         self.tester.add_listener(self._on_tester_event)
 
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(28, 8, 28, 24)
+        layout.setContentsMargins(32, 6, 32, 24)
         layout.setSpacing(14)
 
         header = QHBoxLayout()
@@ -155,7 +152,7 @@ class KeyTesterPage(BasePage):
         header.addWidget(self.reset_button)
         layout.addLayout(header)
 
-        keyboard_card = GlassCard(radius=18)
+        keyboard_card = GlassCard(radius=14)
         keyboard_card.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
         card_layout = QVBoxLayout(keyboard_card)
         card_layout.setContentsMargins(16, 14, 16, 10)
@@ -178,11 +175,11 @@ class KeyTesterPage(BasePage):
 
     # -- cards -------------------------------------------------------------
     def _build_last_card(self) -> QWidget:
-        card = GlassCard(radius=18)
-        card.setMinimumHeight(212)
+        card = GlassCard(radius=14)
+        card.setMinimumHeight(200)
         card.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
         box = QVBoxLayout(card)
-        box.setContentsMargins(18, 16, 18, 16)
+        box.setContentsMargins(16, 14, 16, 14)
         box.setSpacing(8)
 
         title = QLabel("LAST KEY")
@@ -204,11 +201,11 @@ class KeyTesterPage(BasePage):
         return card
 
     def _build_mapping_card(self) -> QWidget:
-        card = GlassCard(radius=18)
-        card.setMinimumHeight(212)
+        card = GlassCard(radius=14)
+        card.setMinimumHeight(200)
         card.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
         box = QVBoxLayout(card)
-        box.setContentsMargins(18, 16, 18, 16)
+        box.setContentsMargins(16, 14, 16, 14)
         box.setSpacing(5)
 
         title = QLabel("ACTIVE PROFILE")
@@ -253,11 +250,11 @@ class KeyTesterPage(BasePage):
         return card
 
     def _build_outside_card(self) -> QWidget:
-        card = GlassCard(radius=18)
-        card.setMinimumHeight(212)
+        card = GlassCard(radius=14)
+        card.setMinimumHeight(200)
         card.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
         box = QVBoxLayout(card)
-        box.setContentsMargins(18, 16, 18, 12)
+        box.setContentsMargins(16, 14, 16, 12)
         box.setSpacing(6)
 
         title = QLabel("OUTSIDE THE LAYOUT")
