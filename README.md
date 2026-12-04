@@ -534,8 +534,8 @@ offers Start Menu and optional desktop shortcuts, an optional per-user startup e
 and an option to launch the app after installation. See `installer/README.md`.
 
 The installer always uses the per-user location
-`%LOCALAPPDATA%\Programs\Amue KeyFlow` (no administrator rights), so a newer version
-replaces the installed one in place. An older copy at `C:\Program Files\Amue KeyFlow`
+`%LOCALAPPDATA%\Programs\AmueKeyFlow` (no administrator rights), so a newer version
+replaces the installed one in place. An older copy at `C:\Program Files\AmueKeyFlow`
 from an earlier elevated install is removed first, and `%APPDATA%\AmueKeyFlow` — profiles,
 mappings, app rules and settings — is never touched by an install or uninstall.
 

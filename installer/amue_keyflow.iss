@@ -1,7 +1,7 @@
 ; Amue KeyFlow installer for Inno Setup 6
 ; Build the app first (PyInstaller), then compile this script with ISCC.exe.
 ;
-; Upgrades always land in {localappdata}\Programs\Amue KeyFlow, which Inno Setup
+; Upgrades always land in {localappdata}\Programs\AmueKeyFlow, which Inno Setup
 ; upgrades in place because the AppId and directory never change. Earlier builds
 ; could also land in C:\Program Files when Setup was run elevated; those copies
 ; are removed before installing so only one installation ever exists.
