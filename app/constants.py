@@ -8,7 +8,7 @@ from pathlib import Path
 
 APP_NAME = "Amue KeyFlow"
 APP_SLUG = "AmueKeyFlow"
-APP_VERSION = "1.8.0"
+APP_VERSION = "1.8.1"
 APP_PUBLISHER = "Amue"
 APP_DESCRIPTION = "Windows keyboard mapper and shortcut automation"
 
@@ -107,6 +107,10 @@ DEFAULT_SETTINGS: dict[str, object] = {
 
 #: Short, honest release notes shown once per version inside the app.
 RELEASE_HIGHLIGHTS: dict[str, list[str]] = {
+    "1.8.1": [
+        "Fixed the installer: the 1.8.0 bundle was missing PySide6's shiboken6 runtime, so the app failed to start with “DLL load failed while importing QtCore”.",
+        "The build now checks for shiboken6 and the Qt plugins and stops instead of shipping an installer that cannot start.",
+    ],
     "1.8.0": [
         "Closing the window now keeps Amue KeyFlow running in the tray; use Exit in the tray menu to quit.",
         "A Google Material 3 look: new light and dark palettes, rounder cards, pill buttons and roomier spacing.",

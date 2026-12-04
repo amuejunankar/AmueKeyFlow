@@ -63,6 +63,26 @@ try {
         throw "Build failed: $exe was not created."
     }
 
+    # A frozen PySide6 app needs the shiboken6 runtime next to Qt and Qt's
+    # plugin directory. PyInstaller skips both without a word when PySide6 is
+    # a namespace package (6.12+), and the installed app then dies with
+    # "DLL load failed while importing QtCore". Refuse to ship that bundle.
+    Write-Host "== Verifying the PySide6 runtime in the bundle ==" -ForegroundColor Cyan
+    $internal = Join-Path $root "dist\AmueKeyFlow\_internal"
+    $requiredFiles = @(
+        (Join-Path $internal "shiboken6\shiboken6.abi3.dll"),
+        (Join-Path $internal "PySide6\Qt6Core.dll"),
+        (Join-Path $internal "PySide6\pyside6.abi3.dll")
+    )
+    $missing = @($requiredFiles | Where-Object { -not (Test-Path -LiteralPath $_) })
+    if (-not (Test-Path -LiteralPath (Join-Path $internal "PySide6\plugins\platforms"))) {
+        $missing += Join-Path $internal "PySide6\plugins\platforms"
+    }
+    if ($missing.Count -gt 0) {
+        throw "Build failed: the bundle is missing PySide6 runtime files: $($missing -join '; ')"
+    }
+    Write-Host "   shiboken6 and the Qt plugins are present" -ForegroundColor Green
+
     if ($signing) {
         Write-Host "== Signing executable ==" -ForegroundColor Cyan
         Invoke-KeyFlowSign -Config $signing -Files @($exe)

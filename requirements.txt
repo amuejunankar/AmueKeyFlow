@@ -1,5 +1,8 @@
 # Amue KeyFlow runtime dependencies (Windows 10/11, Python 3.11+)
-PySide6>=6.6,<7
+# PySide6 is capped below 6.12: 6.12 ships PySide6 as a namespace package
+# (no __init__.py), which PyInstaller does not recognise, so it skips
+# shiboken6 and the Qt plugins and the frozen app dies importing QtCore.
+PySide6>=6.6,<6.12
 numpy>=1.26
 sounddevice>=0.5
 pedalboard>=0.9.26
