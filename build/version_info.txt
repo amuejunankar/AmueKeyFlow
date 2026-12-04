@@ -17,12 +17,12 @@ VSVersionInfo(
           [
             StringStruct('CompanyName', 'Amue'),
             StringStruct('FileDescription', 'Amue KeyFlow - Windows keyboard mapper'),
-            StringStruct('FileVersion', '1.7.0.0'),
+            StringStruct('FileVersion', '1.8.0.0'),
             StringStruct('InternalName', 'AmueKeyFlow'),
             StringStruct('LegalCopyright', 'Copyright (c) 2026 Amue'),
             StringStruct('OriginalFilename', 'AmueKeyFlow.exe'),
             StringStruct('ProductName', 'Amue KeyFlow'),
-            StringStruct('ProductVersion', '1.7.0')
+            StringStruct('ProductVersion', '1.8.0')
           ]
         )
       ]

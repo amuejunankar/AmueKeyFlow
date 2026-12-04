@@ -28,7 +28,7 @@ PAGES = (
     ("voice", "Voice FX", "wave", "Microphone"),
     ("profiles", "Profiles", "info", "Mapping sets"),
     ("activity", "Activity", "activity", "Event log"),
-    ("tools", "Tools", "tools", "Ten utilities"),
+    ("tools", "Tools", "tools", "Sixteen utilities"),
     ("settings", "Settings", "settings", "Preferences"),
 )
 
@@ -44,6 +44,12 @@ TOOLS = (
     ("bandwidth", "Bandwidth Limiter", "tools"),
     ("empty", "Empty Folders", "trash"),
     ("duplicates", "Duplicate Files", "copy"),
+    ("screenshot", "Quick Screenshot", "copy"),
+    ("controller", "Controller Tester", "tester"),
+    ("latency", "Keyboard Latency", "activity"),
+    ("deadpixel", "Dead Pixel Test", "dashboard"),
+    ("numpad", "Virtual Numpad", "keyboard"),
+    ("macropad", "Macro Keyboard", "keyboard"),
 )
 
 #: ``(key, label, icon, keywords)``; dispatch lives in :meth:`CommandPalette._run_action`.

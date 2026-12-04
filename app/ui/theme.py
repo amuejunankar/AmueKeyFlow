@@ -14,68 +14,68 @@ from app.constants import ACCENTS, RESOURCE_DIR
 
 _DARK = {
     "is_dark": True,
-    "bg": "#1C1C1E",
-    "bg2": "#1C1C1E",
-    "bg3": "#1C1C1E",
-    "panel": "#242426",
-    "panel_alt": "#2C2C2E",
-    "card": "#252527",
-    "card_hover": "#2E2E31",
-    "sidebar": "#202023",
-    "surface": "#2C2C2E",
-    "surface_hover": "#3A3A3E",
+    "bg": "#131314",
+    "bg2": "#131314",
+    "bg3": "#131314",
+    "panel": "#1E1F20",
+    "panel_alt": "#252628",
+    "card": "#1E1F20",
+    "card_hover": "#282A2C",
+    "sidebar": "#1E1F20",
+    "surface": "#282A2C",
+    "surface_hover": "#333537",
     "white": "#FFFFFF",
     "sidebar_alpha": 0,
-    "card_alpha": 18,
-    "card_hover_alpha": 30,
-    "border_alpha": 26,
-    "border_strong_alpha": 52,
+    "card_alpha": 255,
+    "card_hover_alpha": 255,
+    "border_alpha": 30,
+    "border_strong_alpha": 58,
     "input_alpha": 26,
-    "text": "#F2F2F7",
-    "muted": "#9C9CA3",
-    "faint": "#6E6E76",
+    "text": "#E3E3E3",
+    "muted": "#9AA0A6",
+    "faint": "#6B7280",
     "accent_text": "#FFFFFF",
-    "success": "#32D74B",
-    "warning": "#FFD60A",
-    "danger": "#FF453A",
-    "info": "#0A84FF",
-    "shadow_alpha": 120,
-    "scroll_alpha": 46,
-    "popup": "#2C2C2E",
-    "popup_border_alpha": 44,
+    "success": "#81C995",
+    "warning": "#FDD663",
+    "danger": "#F28B82",
+    "info": "#8AB4F8",
+    "shadow_alpha": 140,
+    "scroll_alpha": 42,
+    "popup": "#282A2C",
+    "popup_border_alpha": 48,
 }
 
 _LIGHT = {
     "is_dark": False,
-    "bg": "#F5F5F7",
-    "bg2": "#F5F5F7",
-    "bg3": "#F5F5F7",
+    "bg": "#F6F8FC",
+    "bg2": "#F6F8FC",
+    "bg3": "#F6F8FC",
     "panel": "#FFFFFF",
-    "panel_alt": "#F2F2F5",
+    "panel_alt": "#F1F3F4",
     "card": "#FFFFFF",
-    "card_hover": "#FAFAFC",
-    "sidebar": "#E8E8EC",
+    "card_hover": "#F8FAFD",
+    "sidebar": "#FFFFFF",
     "surface": "#FFFFFF",
-    "surface_hover": "#F0F0F4",
-    "white": "#1D1D1F",
+    "surface_hover": "#F1F3F4",
+    "white": "#1F1F1F",
     "sidebar_alpha": 0,
     "card_alpha": 255,
     "card_hover_alpha": 255,
-    "border_alpha": 22,
-    "border_strong_alpha": 50,
-    "input_alpha": 22,
-    "text": "#1D1D1F",
-    "muted": "#6E6E73",
-    "faint": "#A6A6AD",
+    "border_alpha": 26,
+    "border_strong_alpha": 54,
+    "input_alpha": 20,
+    "text": "#1F1F1F",
+    "muted": "#5F6368",
+    "faint": "#9AA0A6",
     "accent_text": "#FFFFFF",
-    "success": "#1DA84B",
-    "warning": "#B25000",
-    "danger": "#E5484D",
-    "info": "#007AFF",
-    "shadow_alpha": 40,
-    "scroll_alpha": 52,
+    "success": "#1E8E3E",
+    "warning": "#B06000",
+    "danger": "#D93025",
+    "info": "#1A73E8",
+    "shadow_alpha": 30,
+    "scroll_alpha": 46,
     "popup": "#FFFFFF",
-    "popup_border_alpha": 48,
+    "popup_border_alpha": 44,
 }
 
 #: Named themes.  ``kind`` picks the base palette and ``colors`` overrides it, so
@@ -402,8 +402,8 @@ QToolTip {{
     background: {popup};
     color: {text};
     border: 1px solid {border};
-    border-radius: 7px;
-    padding: 5px 8px;
+    border-radius: 8px;
+    padding: 6px 10px;
     font-size: 12px;
 }}
 QLabel {{
@@ -465,8 +465,8 @@ QPushButton {{
     background: {surface};
     color: {text};
     border: 1px solid {border};
-    border-radius: 8px;
-    padding: 8px 14px;
+    border-radius: 10px;
+    padding: 9px 16px;
     font-size: 12.5px;
     font-weight: 500;
 }}
@@ -570,8 +570,8 @@ QPushButton[variant="close"]:hover {{
 QLineEdit, QPlainTextEdit, QTextEdit {{
     background: {surface};
     border: 1px solid {border};
-    border-radius: 8px;
-    padding: 8px 11px;
+    border-radius: 10px;
+    padding: 10px 12px;
     selection-background-color: {accent_color};
     selection-color: {p["accent_text"]};
 }}
@@ -584,8 +584,8 @@ QLineEdit:disabled, QPlainTextEdit:disabled {{
 QComboBox {{
     background: {surface};
     border: 1px solid {border};
-    border-radius: 8px;
-    padding: 7px 11px;
+    border-radius: 10px;
+    padding: 9px 12px;
     min-height: 18px;
 }}
 QComboBox:hover {{
@@ -621,8 +621,8 @@ QComboBox QAbstractItemView::item {{
 QSpinBox {{
     background: {surface};
     border: 1px solid {border};
-    border-radius: 8px;
-    padding: 7px 9px;
+    border-radius: 10px;
+    padding: 9px 11px;
     min-height: 18px;
 }}
 QSpinBox:focus {{
@@ -666,13 +666,13 @@ QScrollArea > QWidget > QWidget {{
 }}
 QScrollBar:vertical {{
     background: transparent;
-    width: 11px;
+    width: 12px;
     margin: 2px 0px 2px 0px;
 }}
 QScrollBar::handle:vertical {{
     background: {rgba(p["white"], p["scroll_alpha"])};
     min-height: 30px;
-    border-radius: 4px;
+    border-radius: 6px;
     margin: 2px;
 }}
 QScrollBar::handle:vertical:hover {{
@@ -690,7 +690,7 @@ QScrollBar:horizontal {{
 QScrollBar::handle:horizontal {{
     background: {rgba(p["white"], p["scroll_alpha"])};
     min-width: 30px;
-    border-radius: 4px;
+    border-radius: 6px;
     margin: 2px;
 }}
 QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal,
@@ -703,12 +703,12 @@ QMenu {{
     background: {popup};
     color: {text};
     border: 1px solid {border};
-    border-radius: 8px;
-    padding: 5px;
+    border-radius: 12px;
+    padding: 6px;
 }}
 QMenu::item {{
-    padding: 7px 24px 7px 12px;
-    border-radius: 5px;
+    padding: 9px 24px 9px 12px;
+    border-radius: 8px;
 }}
 QMenu::item:selected {{
     background: {rgba(accent_color, 60)};
@@ -726,8 +726,8 @@ QTabWidget::pane {{
 QTabBar::tab {{
     background: transparent;
     color: {muted};
-    padding: 7px 12px;
-    border-radius: 7px;
+    padding: 8px 14px;
+    border-radius: 9px;
 }}
 QTabBar::tab:selected {{
     color: {text};
@@ -740,8 +740,8 @@ QListWidget {{
     outline: none;
 }}
 QListWidget::item {{
-    padding: 6px 9px;
-    border-radius: 7px;
+    padding: 8px 10px;
+    border-radius: 8px;
 }}
 QListWidget::item:selected {{
     background: {rgba(accent_color, 50)};
@@ -753,15 +753,15 @@ QListWidget::item:hover {{
 QListWidget#ToolRail {{
     background: {rgba(p["white"], 18 if p["is_dark"] else 28)};
     border: 1px solid {border};
-    border-radius: 12px;
-    padding: 7px;
+    border-radius: 16px;
+    padding: 8px;
 }}
 QListWidget#ToolRail::item {{
     color: {muted};
     font-size: 13px;
     padding: 8px 10px;
     margin: 1px 0px;
-    border-radius: 8px;
+    border-radius: 10px;
 }}
 QListWidget#ToolRail::item:hover {{
     color: {text};
@@ -794,7 +794,7 @@ QFrame#VSeparator {{
 #Toast {{
     background: {popup};
     border: 1px solid {border};
-    border-radius: 10px;
+    border-radius: 12px;
 }}
 #ErrorBanner {{
     background: {rgba(p["danger"], 22)};
@@ -819,7 +819,7 @@ QFrame#VSeparator {{
 #DialogSheet {{
     background: {p["panel"]};
     border: 1px solid {border};
-    border-radius: 12px;
+    border-radius: 16px;
 }}
 QProgressBar {{
     background: {p["panel_alt"]};

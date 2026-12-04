@@ -274,8 +274,16 @@ class SettingsPage(ScrollPage):
         card.body.addWidget(
             SettingRow(
                 "Minimize to tray",
-                "Minimising keeps the window in the tray instead of the taskbar. Closing always exits.",
+                "Minimising keeps the window in the tray instead of the taskbar.",
                 self.minimize_toggle,
+            )
+        )
+        self.close_toggle = self._toggle("close_to_tray")
+        card.body.addWidget(
+            SettingRow(
+                "Close to tray",
+                "Closing keeps Amue KeyFlow running in the tray. Use Exit in the tray menu to quit.",
+                self.close_toggle,
             )
         )
         self.activity_toggle = self._toggle("activity_logging")
@@ -404,6 +412,7 @@ class SettingsPage(ScrollPage):
         self.startup_toggle.setChecked(s.get_bool("start_with_windows"), animate=False)
         self.start_min_toggle.setChecked(s.get_bool("launch_minimized", False), animate=False)
         self.minimize_toggle.setChecked(s.get_bool("minimize_to_tray"), animate=False)
+        self.close_toggle.setChecked(s.get_bool("close_to_tray", True), animate=False)
         self.activity_toggle.setChecked(s.get_bool("activity_logging", True), animate=False)
         theme_key = str(s.get("theme"))
         for key, tile in self.theme_tiles.items():

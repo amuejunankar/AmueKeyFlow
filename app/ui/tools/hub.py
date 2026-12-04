@@ -28,6 +28,12 @@ TOOLS = (
     ("bandwidth", "Bandwidth Limiter"),
     ("empty", "Empty Folders"),
     ("duplicates", "Duplicate Files"),
+    ("screenshot", "Quick Screenshot"),
+    ("controller", "Controller Tester"),
+    ("latency", "Keyboard Latency"),
+    ("deadpixel", "Dead Pixel Test"),
+    ("numpad", "Virtual Numpad"),
+    ("macropad", "Macro Keyboard"),
 )
 
 
@@ -43,8 +49,8 @@ class ToolsPage(QWidget):
         self.current_key = ""
 
         layout = QHBoxLayout(self)
-        layout.setContentsMargins(24, 4, 24, 20)
-        layout.setSpacing(20)
+        layout.setContentsMargins(24, 10, 24, 24)
+        layout.setSpacing(24)
 
         rail = QVBoxLayout()
         rail.setSpacing(8)
@@ -65,12 +71,18 @@ class ToolsPage(QWidget):
         layout.addWidget(self.stack, 1)
 
         from app.ui.tools.bandwidth_tool import BandwidthTool
+        from app.ui.tools.controller_tool import ControllerTool
+        from app.ui.tools.dead_pixel_tool import DeadPixelTool
         from app.ui.tools.disk_tool import EmptyFoldersTool
         from app.ui.tools.dns_tool import DnsTool
         from app.ui.tools.duplicates_tool import DuplicatesTool
         from app.ui.tools.find_mouse import FindMouseTool
+        from app.ui.tools.latency_tool import LatencyTool
+        from app.ui.tools.macro_pad_tool import MacroPadTool
+        from app.ui.tools.numpad_tool import NumpadTool
         from app.ui.tools.performance_tool import PerformanceTool
         from app.ui.tools.power_tool import PowerTool
+        from app.ui.tools.screenshot_tool import ScreenshotTool
         from app.ui.tools.soundboard_tool import SoundboardTool
         from app.ui.tools.timer_tool import TimerTool
         from app.ui.tools.wifi_tool import WifiTool
@@ -86,6 +98,12 @@ class ToolsPage(QWidget):
             "bandwidth": BandwidthTool,
             "empty": EmptyFoldersTool,
             "duplicates": DuplicatesTool,
+            "screenshot": ScreenshotTool,
+            "controller": ControllerTool,
+            "latency": LatencyTool,
+            "deadpixel": DeadPixelTool,
+            "numpad": NumpadTool,
+            "macropad": MacroPadTool,
         }
 
         # Each utility is built when its row is picked, so opening Tools does

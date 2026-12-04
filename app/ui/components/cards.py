@@ -25,7 +25,7 @@ class GlassCard(QFrame):
     flat panels keep text crisp and make the window read as one calm whole.
     """
 
-    def __init__(self, parent: QWidget | None = None, radius: int = 14, hoverable: bool = False, padding: int = 0):
+    def __init__(self, parent: QWidget | None = None, radius: int = 16, hoverable: bool = False, padding: int = 0):
         super().__init__(parent)
         self._radius = radius
         self._hoverable = hoverable
@@ -89,7 +89,7 @@ class IconBadge(QWidget):
 
 class StatCard(GlassCard):
     def __init__(self, title: str, icon_name: str, parent: QWidget | None = None):
-        super().__init__(parent, radius=14, hoverable=True)
+        super().__init__(parent, radius=16, hoverable=True)
         self.setMinimumHeight(110)
         self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
         layout = QVBoxLayout(self)
@@ -125,7 +125,7 @@ class SectionCard(GlassCard):
     """Card with a title row and a content layout."""
 
     def __init__(self, title: str = "", subtitle: str = "", parent: QWidget | None = None, padding: int = 18):
-        super().__init__(parent, radius=14)
+        super().__init__(parent, radius=16)
         self._layout = QVBoxLayout(self)
         self._layout.setContentsMargins(padding, padding, padding, padding)
         self._layout.setSpacing(12)

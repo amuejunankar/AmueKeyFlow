@@ -40,5 +40,5 @@ class ScrollPage(BasePage):
         self.scroll.setWidget(self.content)
         outer.addWidget(self.scroll)
         self.layout_main = QVBoxLayout(self.content)
-        self.layout_main.setContentsMargins(32, 6, 32, 28)
-        self.layout_main.setSpacing(18)
+        self.layout_main.setContentsMargins(28, 10, 28, 32)
+        self.layout_main.setSpacing(20)

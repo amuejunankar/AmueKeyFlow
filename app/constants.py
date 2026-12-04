@@ -8,7 +8,7 @@ from pathlib import Path
 
 APP_NAME = "Amue KeyFlow"
 APP_SLUG = "AmueKeyFlow"
-APP_VERSION = "1.7.0"
+APP_VERSION = "1.8.0"
 APP_PUBLISHER = "Amue"
 APP_DESCRIPTION = "Windows keyboard mapper and shortcut automation"
 
@@ -62,6 +62,7 @@ DEFAULT_SETTINGS: dict[str, object] = {
     "start_with_windows": False,
     "startup_behavior": "window",  # "tray" | "window"
     "minimize_to_tray": False,
+    "close_to_tray": True,
     "launch_minimized": False,
     "auto_switch_profiles": True,
     "confirm_exit": False,
@@ -100,10 +101,17 @@ DEFAULT_SETTINGS: dict[str, object] = {
     # Internal
     "active_profile_id": "",
     "seen_version": "",
+    "numpad_layout": "Calculator",
+    "macro_pad_buttons": "",
 }
 
 #: Short, honest release notes shown once per version inside the app.
 RELEASE_HIGHLIGHTS: dict[str, list[str]] = {
+    "1.8.0": [
+        "Closing the window now keeps Amue KeyFlow running in the tray; use Exit in the tray menu to quit.",
+        "A Google Material 3 look: new light and dark palettes, rounder cards, pill buttons and roomier spacing.",
+        "Six new tools: quick screenshot to clipboard, controller tester, keyboard latency, dead pixel test, virtual numpad and a floating macro keyboard.",
+    ],
     "1.7.0": [
         "A new workspace: collapsible navigation, a quick-jump palette on Ctrl+K, and Alt+1…8 page shortcuts.",
         "Eleven hand-tuned themes with live previews, from Carbon and Ocean to Mint and Blush.",

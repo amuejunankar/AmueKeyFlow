@@ -127,7 +127,8 @@ class FlowButton(QPushButton):
         painter = QPainter(self)
         painter.setRenderHint(QPainter.Antialiasing, True)
         rect = QRectF(self.rect()).adjusted(0.5, 0.5, -0.5, -0.5)
-        radius = 8 if self._variant != "link" else 6
+        # Material 3: filled and outlined buttons are pills, links are not.
+        radius = self.height() / 2 if self._variant != "link" else 6
 
         if self._variant == "primary" and self.isEnabled():
             tint = QColor(accent["secondary"] if self._hover else accent["primary"])

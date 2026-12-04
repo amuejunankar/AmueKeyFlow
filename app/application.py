@@ -388,14 +388,24 @@ class AppController(QObject):
         self.notify("Diagnostics copied to the clipboard.", "success")
 
     def request_close(self) -> None:
-        """The window's close button quits, like any other Windows app.
+        """The window's close button parks the app in the tray.
 
-        Keeping the app alive in the tray is a deliberate choice now: it happens
-        when *minimising* with "Minimize to tray" enabled.
+        A keyboard mapper that is not running does nothing, so closing keeps
+        the engine and Voice FX alive. Quitting is explicit: Exit in the tray
+        menu, which calls quit_application().
         """
-        if self._shutting_down:
+        if self._shutting_down or self.window is None:
             return
-        self.quit_application()
+        if not self.settings.get_bool("close_to_tray", True):
+            self.quit_application()
+            return
+        self.window.hide()
+        if not self._tray_hint_shown and self.tray is not None:
+            self._tray_hint_shown = True
+            self.tray.notify(
+                APP_NAME,
+                "Still running in the tray — right-click the icon to exit.",
+            )
 
     def quit_application(self) -> None:
         if self._shutting_down:
