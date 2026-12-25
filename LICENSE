@@ -1,0 +1,36 @@
+Amue KeyFlow — Proprietary License
+
+Copyright (c) 2026 Amue. All rights reserved.
+
+This project and everything in it — the source code, the user interface, the
+graphics, the documentation, the website, the application icon and the
+installer (the "Software") — is the property of Amue.
+
+You may:
+- download and use the official, unmodified installer to run Amue KeyFlow on
+  your own Windows computer;
+- view this repository on GitHub.
+
+You may not, without written permission from Amue:
+- copy the Software or any part of it, in source or built form;
+- modify, adapt, translate or create derivative works of the Software;
+- publish, distribute, sublicense, sell, rent or otherwise share the Software
+  or any copy of it, including through another repository, a website, an app
+  store or an installer;
+- remove, hide or change the name, logo, icon or copyright notices of the
+  Software;
+- use the Software or any part of it to build, train or improve another
+  product.
+
+No license or other right is granted except the rights listed above.
+
+Third-party components keep their own licenses. The bundled Inter and Plus
+Jakarta Sans typefaces are under the SIL Open Font License 1.1; see
+app/resources/fonts/OFL.txt and app/resources/fonts/OFL-PlusJakartaSans.txt.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
+ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

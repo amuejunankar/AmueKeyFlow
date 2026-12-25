@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amue KeyFlow — your keyboard, exactly the way you want it</title>
+<meta name="description" content="Amue KeyFlow is a native Windows keyboard remapper, macro runner and voice changer with sixteen desktop tools. New Ivory light palette, eleven hand-tuned themes, tray running, no account, no telemetry.">
+<meta name="theme-color" content="#F1EADB" id="metaTheme">
+<link rel="icon" href="assets/app-icon.png">
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fraunces-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:title" content="Amue KeyFlow 1.8.1 — Ivory redesign">
+<meta property="og:description" content="Remap keys, build macros, reshape your voice and get sixteen desktop tools — now with the warm Ivory light palette and a rebuilt Tools page.">
+<meta property="og:image" content="assets/dashboard.png">
+<meta property="og:type" content="website">
+<style>
+  @font-face {
+    font-family: "Plus Jakarta Sans";
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: swap;
+    src: url("assets/fonts/plus-jakarta-sans-latin.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "Plus Jakarta Sans";
+    font-style: italic;
+    font-weight: 400 800;
+    font-display: swap;
+    src: url("assets/fonts/plus-jakarta-sans-italic-latin.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "JetBrains Mono";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("assets/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "Fraunces";
+    font-style: italic;
+    font-weight: 400 600;
+    font-display: swap;
+    src: url("assets/fonts/fraunces-italic-latin.woff2") format("woff2");
+  }
+  :root {
+    --bg: #F1EADB;
+    --bg-glow-1: rgba(108, 75, 216, 0.16);
+    --bg-glow-2: rgba(45, 212, 191, 0.13);
+    --bg-glow-3: rgba(217, 70, 239, 0.08);
+    --card: #FBF7EC;
+    --card-2: #F5EEDF;
+    --ink: #2F2B24;
+    --muted: #665E51;
+    --faint: #6F675A;
+    --line: rgba(58, 47, 26, 0.14);
+    --line-strong: rgba(58, 47, 26, 0.26);
+    --violet: #6C4BD8;
+    --violet-2: #8B6CEB;
+    --violet-soft: rgba(108, 75, 216, 0.12);
+    --on-violet: #FCF8EF;
+    --cyan: #0E9BB8;
+    --nav-bg: rgba(241, 234, 219, 0.82);
+    --shadow: 0 34px 74px -34px rgba(58, 47, 26, 0.42);
+    --shadow-soft: 0 20px 44px -26px rgba(58, 47, 26, 0.34);
+    --radius: 22px;
+    --max: 1200px;
+    --font: "Plus Jakarta Sans", "Segoe UI Variable Display", "Segoe UI", Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --serif: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
+    --mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+    color-scheme: light;
+  }
+  html[data-theme="ink"] {
+    --bg: #131314;
+    --bg-glow-1: rgba(139, 108, 235, 0.22);
+    --bg-glow-2: rgba(56, 189, 248, 0.10);
+    --bg-glow-3: rgba(217, 70, 239, 0.08);
+    --card: #1E1F20;
+    --card-2: #282A2C;
+    --ink: #ECE9E2;
+    --muted: #A8A398;
+    --faint: #8A8579;
+    --line: rgba(255, 255, 255, 0.09);
+    --line-strong: rgba(255, 255, 255, 0.2);
+    --violet: #8B6CEB;
+    --violet-2: #B9A2FF;
+    --violet-soft: rgba(139, 108, 235, 0.16);
+    --on-violet: #FFFFFF;
+    --cyan: #38BDF8;
+    --nav-bg: rgba(19, 19, 20, 0.8);
+    --shadow: 0 40px 84px -36px rgba(0, 0, 0, 0.92);
+    --shadow-soft: 0 22px 48px -26px rgba(0, 0, 0, 0.72);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    transition: background .3s ease, color .3s ease;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(760px 480px at 8% -10%, var(--bg-glow-1), transparent 66%),
+      radial-gradient(720px 460px at 92% 0%, var(--bg-glow-2), transparent 62%),
+      radial-gradient(900px 620px at 50% 112%, var(--bg-glow-3), transparent 70%);
+    z-index: -1;
+  }
+  ::selection { background: var(--violet); color: #fff; }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; height: auto; display: block; }
+  code, pre { font-family: var(--mono); font-size: 0.88em; }
+  code { overflow-wrap: anywhere; }
+  :focus-visible { outline: 2px solid var(--violet-2); outline-offset: 3px; border-radius: 6px; }
+  .progress {
+    position: fixed; top: 0; left: 0; width: 100%; height: 2px; z-index: 120;
+    transform: scaleX(0); transform-origin: 0 50%;
+    background: linear-gradient(90deg, var(--violet), var(--violet-2) 55%, var(--cyan));
+  }
+  .wrap { width: min(var(--max), calc(100% - 44px)); margin-inline: auto; }
+
+  /* ---- shared bits ---- */
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 9px;
+    font-size: 12px; font-weight: 750; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--violet);
+  }
+  .eyebrow::before {
+    content: ""; width: 7px; height: 7px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--violet), var(--cyan));
+    box-shadow: 0 0 0 4px var(--violet-soft);
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    min-height: 48px; padding: 0 22px; border-radius: 14px;
+    font-family: inherit; font-weight: 650; font-size: 14.5px; letter-spacing: -0.01em;
+    border: 1px solid transparent; cursor: pointer; white-space: nowrap;
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary {
+    color: #fff;
+    background: linear-gradient(135deg, #6C4BD8, #8B6CEB 60%, #A88BFA);
+    box-shadow: 0 14px 34px -12px rgba(108, 75, 216, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+  .btn-primary:hover { box-shadow: 0 20px 44px -14px rgba(108, 75, 216, 1), inset 0 1px 0 rgba(255, 255, 255, 0.38); }
+  .btn-ghost { border-color: var(--line-strong); background: var(--card); color: var(--ink); box-shadow: var(--shadow-soft); }
+  .btn-ghost:hover { border-color: var(--violet-2); }
+  .btn small { font-weight: 500; opacity: .78; font-size: 12.5px; }
+  kbd {
+    font-family: var(--mono); font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em;
+    background: var(--card); border: 1px solid var(--line-strong); border-bottom-width: 2px;
+    border-radius: 8px; padding: 3px 8px; color: var(--ink); white-space: nowrap;
+  }
+  .tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--violet); background: var(--violet-soft);
+    border: 1px solid color-mix(in srgb, var(--violet) 32%, transparent);
+    border-radius: 999px; padding: 4px 10px;
+  }
+  .card {
+    position: relative; min-width: 0;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 26px;
+    box-shadow: var(--shadow-soft);
+    transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+  }
+  .card:hover { border-color: var(--line-strong); transform: translateY(-3px); }
+  .card h3 { margin: 14px 0 8px; font-size: 18px; letter-spacing: -0.02em; font-weight: 750; }
+  .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .icon {
+    width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center;
+    background: linear-gradient(150deg, color-mix(in srgb, var(--violet) 26%, transparent), color-mix(in srgb, var(--cyan) 16%, transparent));
+    border: 1px solid color-mix(in srgb, var(--violet) 34%, transparent);
+    color: var(--violet-2);
+  }
+  .icon svg { width: 20px; height: 20px; }
+
+  /* ---- header ---- */
+  header {
+    position: sticky; top: 0; z-index: 90;
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border-bottom: 1px solid transparent;
+    transition: background .25s ease, border-color .25s ease;
+  }
+  header.scrolled { background: var(--nav-bg); border-bottom-color: var(--line); }
+  .nav { display: flex; align-items: center; gap: 22px; height: 76px; }
+  .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -0.025em; font-size: 16.5px; }
+  .brand img { width: 32px; height: 32px; border-radius: 10px; box-shadow: 0 8px 20px -8px rgba(108, 75, 216, 0.9); }
+  .nav-links { display: flex; gap: 2px; margin-left: 4px; }
+  .nav-links a {
+    color: var(--muted); font-size: 14px; font-weight: 560; padding: 8px 12px; border-radius: 10px;
+    transition: color .16s ease, background .16s ease;
+  }
+  .nav-links a:hover { color: var(--ink); background: var(--violet-soft); }
+  .nav-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+  .nav-right .ghost-link { color: var(--muted); font-size: 14px; font-weight: 560; display: inline-flex; align-items: center; gap: 7px; padding: 8px 10px; border-radius: 10px; }
+  .nav-right .ghost-link:hover { color: var(--ink); }
+  .icon-btn {
+    width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+    background: var(--card); border: 1px solid var(--line-strong); color: var(--ink); cursor: pointer;
+    transition: border-color .18s ease, transform .18s ease, background .18s ease;
+  }
+  .icon-btn:hover { border-color: var(--violet-2); transform: translateY(-1px); }
+  .icon-btn svg { width: 18px; height: 18px; }
+  .icon-btn .moon { display: none; }
+  html[data-theme="ink"] .icon-btn .sun { display: none; }
+  html[data-theme="ink"] .icon-btn .moon { display: block; }
+  .nav .btn { min-height: 42px; padding: 0 18px; font-size: 13.5px; }
+
+  /* ---- hero ---- */
+  .hero { padding: 72px 0 0; position: relative; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr); gap: 56px; align-items: center; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px 7px 10px;
+    background: var(--card); border: 1px solid var(--line-strong); border-radius: 999px;
+    font-size: 12.5px; font-weight: 650; color: var(--muted); box-shadow: var(--shadow-soft);
+  }
+  .pill i {
+    width: 8px; height: 8px; border-radius: 50%; background: #22C55E; margin-left: 3px;
+    box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.18);
+  }
+  .hero h1 {
+    margin: 22px 0 0;
+    font-size: clamp(42px, 6.2vw, 84px);
+    line-height: 0.96;
+    letter-spacing: -0.045em;
+    font-weight: 800;
+    text-wrap: balance;
+  }
+  .hero h1 .serif {
+    display: inline-block; margin-top: 6px;
+    font-family: var(--serif); font-style: italic; font-weight: 500;
+    letter-spacing: -0.025em; line-height: 1.02;
+    background: linear-gradient(100deg, var(--violet) 0%, var(--violet-2) 46%, #4D7CFE 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    padding-right: 0.08em;
+  }
+  .hero p.lead { color: var(--muted); font-size: clamp(16px, 1.3vw, 18.5px); max-width: 50ch; margin: 22px 0 0; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 22px; }
+  .hero-meta span {
+    display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600; color: var(--muted);
+    padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); background: color-mix(in srgb, var(--card) 60%, transparent);
+  }
+  .hero-meta svg { width: 13px; height: 13px; color: var(--violet); }
+  .hero-visual { position: relative; padding: 10px 0; }
+  .hero-visual::before {
+    content: ""; position: absolute; inset: -30px -20px -10px -20px; z-index: -1;
+    background-image: radial-gradient(var(--line-strong) 1px, transparent 1px);
+    background-size: 22px 22px;
+    -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent 100%);
+    mask-image: radial-gradient(closest-side, #000 30%, transparent 100%);
+  }
+  .shot-frame {
+    border-radius: 20px; border: 1px solid var(--line-strong); background: var(--card);
+    padding: 8px; box-shadow: var(--shadow), 0 0 100px -36px rgba(108, 75, 216, 0.7);
+    transform: perspective(1500px) rotateY(-5deg) rotateX(1.5deg);
+    transform-origin: center left;
+    transition: transform .55s cubic-bezier(.2, .8, .2, 1);
+  }
+  .hero-visual:hover .shot-frame { transform: perspective(1500px) rotateY(-1deg) rotateX(0); }
+  .shot-frame img { border-radius: 13px; }
+  .shot-caption { display: flex; justify-content: space-between; gap: 14px; align-items: center; margin-top: 16px; color: var(--faint); font-size: 12.5px; }
+  .shot-caption strong { color: var(--ink); font-weight: 650; }
+  .float-chip {
+    position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: 8px;
+    padding: 9px 13px; border-radius: 14px; background: var(--card); border: 1px solid var(--line-strong);
+    box-shadow: var(--shadow-soft); font-size: 12px; font-weight: 650; color: var(--muted);
+    animation: bob 6.5s ease-in-out infinite;
+  }
+  .float-chip b { color: var(--ink); font-weight: 700; }
+  .float-chip svg { width: 14px; height: 14px; color: var(--violet); }
+  .float-chip.one { top: -16px; right: -6px; }
+  .float-chip.two { bottom: 48px; left: -26px; animation-delay: -3s; }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+  /* ---- ticker ---- */
+  .ticker { margin-top: 46px; padding: 15px 0; border-block: 1px solid var(--line); overflow: hidden; }
+  .ticker-track { display: flex; width: max-content; animation: slide 36s linear infinite; }
+  .ticker:hover .ticker-track { animation-play-state: paused; }
+  .ticker ul { display: flex; align-items: center; list-style: none; margin: 0; padding: 0 30px 0 0; gap: 30px; }
+  .ticker li { display: inline-flex; align-items: center; gap: 30px; white-space: nowrap; font-size: 14px; font-weight: 650; letter-spacing: -0.01em; color: var(--muted); }
+  .ticker li::after { content: "✦"; color: var(--violet-2); font-size: 12px; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  /* ---- stats ---- */
+  .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--card); box-shadow: var(--shadow-soft); overflow: hidden;
+  }
+  .stat { padding: 26px 28px; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: none; }
+  .stat b { display: block; font-size: clamp(30px, 3vw, 40px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; }
+  .stat b em { font-style: normal; color: var(--violet); }
+  .stat span { color: var(--muted); font-size: 13px; }
+
+  section { padding: 86px 0 0; }
+  .stats-wrap { padding-top: 46px; }
+  .section-head { max-width: 760px; margin-bottom: 40px; }
+  .section-head h2 { font-size: clamp(30px, 3.6vw, 48px); letter-spacing: -0.04em; line-height: 1.06; margin: 14px 0 0; font-weight: 800; text-wrap: balance; }
+  .section-head p { color: var(--muted); margin: 16px 0 0; font-size: 16.5px; }
+
+  /* ---- what's new ---- */
+  .grid { display: grid; gap: 16px; }
+  .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .new-card .tag { position: absolute; top: 20px; right: 20px; }
+  .swatches { display: flex; gap: 6px; margin-top: 16px; }
+  .swatches i { width: 26px; height: 26px; border-radius: 9px; display: block; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12); }
+  .footnote-line { margin-top: 18px; color: var(--faint); font-size: 13.5px; }
+  .footnote-line a { color: var(--violet); font-weight: 600; }
+
+  /* ---- theme studio ---- */
+  .studio { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); gap: 22px; align-items: start; }
+  .themes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .theme-tile {
+    position: relative; display: block; width: 100%; padding: 0; cursor: pointer;
+    border-radius: 16px; border: 1px solid var(--line); overflow: hidden; background: var(--card);
+    color: inherit; font: inherit; text-align: left;
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
+  .theme-tile:hover { transform: translateY(-3px); border-color: var(--line-strong); }
+  .theme-tile[aria-pressed="true"] { border-color: var(--violet); box-shadow: 0 0 0 3px var(--violet-soft), var(--shadow-soft); }
+  .theme-tile .swatch { height: 70px; display: flex; align-items: flex-end; padding: 10px; gap: 6px; background: var(--t-bg); }
+  .theme-tile .swatch i { width: 15px; height: 15px; border-radius: 5px; display: block; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16); }
+  .theme-tile .swatch i:nth-child(1) { background: var(--t-a); }
+  .theme-tile .swatch i:nth-child(2) { background: var(--t-b); }
+  .theme-tile .swatch i:nth-child(3) { background: var(--t-c); }
+  .theme-tile .meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 10px 12px; background: var(--card); }
+  .theme-tile .meta b { font-size: 13px; font-weight: 700; letter-spacing: -0.01em; }
+  .theme-tile .meta em { font-style: normal; font-size: 10px; font-weight: 700; color: var(--faint); text-transform: uppercase; letter-spacing: 0.08em; }
+  .theme-tile[aria-pressed="true"]::after {
+    content: "✓"; position: absolute; top: 8px; right: 8px; width: 20px; height: 20px; display: grid; place-items: center;
+    border-radius: 50%; background: var(--violet); color: #fff; font-size: 11px; font-weight: 800;
+  }
+  .accent-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; color: var(--muted); font-size: 13px; font-weight: 600; }
+  .accent-btn {
+    width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--card); cursor: pointer; padding: 0;
+    box-shadow: 0 0 0 1px var(--line-strong); transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .accent-btn:hover { transform: scale(1.12); }
+  .accent-btn[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--violet); }
+  .studio-right { position: sticky; top: 96px; }
+
+  /* live preview mock */
+  .preview-wrap { padding: 8px; border-radius: 22px; border: 1px solid var(--line-strong); background: var(--card); box-shadow: var(--shadow); }
+  .preview {
+    --p-bg: #F1EADB; --p-rail: #FBF7EC; --p-panel: #FBF7EC; --p-surface: #F5EEDF;
+    --p-text: #2F2B24; --p-muted: #665E51; --p-accent: #6C4BD8; --p-accent2: #8B6CEB; --p-on: #FFFFFF;
+    display: grid; grid-template-columns: 156px minmax(0, 1fr); overflow: hidden; border-radius: 14px;
+    background: var(--p-bg); color: var(--p-text); min-height: 348px;
+    transition: background .3s ease, color .3s ease;
+  }
+  .pv-rail { background: var(--p-rail); border-right: 1px solid color-mix(in srgb, var(--p-text) 12%, transparent); padding: 14px 10px; display: flex; flex-direction: column; gap: 3px; transition: background .3s ease; }
+  .pv-brand { display: flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 800; letter-spacing: -0.02em; padding: 2px 4px 12px; }
+  .pv-logo { width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center; background: var(--p-accent); color: var(--p-on); font-size: 10px; font-weight: 800; }
+  .pv-nav { display: flex; align-items: center; gap: 7px; font-size: 10.5px; font-weight: 600; color: var(--p-muted); padding: 6px 8px; border-radius: 8px; }
+  .pv-nav i { width: 6px; height: 6px; border-radius: 2px; background: currentColor; opacity: .6; }
+  .pv-nav.is-on { background: color-mix(in srgb, var(--p-accent) 16%, transparent); color: var(--p-accent); font-weight: 750; }
+  .pv-nav.is-on i { opacity: 1; }
+  .pv-foot { margin-top: auto; font-size: 9px; color: var(--p-muted); padding: 8px 8px 0; }
+  .pv-main { padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .pv-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .pv-head b { display: block; font-size: 16px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; }
+  .pv-head span { font-size: 10px; color: var(--p-muted); }
+  .pv-pill { font-family: var(--mono); font-size: 9.5px; padding: 4px 9px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--p-text) 16%, transparent); color: var(--p-muted); white-space: nowrap; }
+  .pv-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pv-card {
+    background: var(--p-panel); border: 1px solid color-mix(in srgb, var(--p-text) 11%, transparent);
+    border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 2px;
+    transition: background .3s ease, border-color .3s ease;
+  }
+  .pv-card span { font-size: 9.5px; font-weight: 650; color: var(--p-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .pv-card b { font-size: 20px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; }
+  .pv-card em { font-style: normal; font-size: 9.5px; color: var(--p-muted); }
+  .pv-list { gap: 0; padding: 6px; }
+  .pv-row { display: flex; align-items: center; gap: 8px; padding: 8px 6px; font-size: 11px; font-weight: 650; }
+  .pv-row + .pv-row { border-top: 1px solid color-mix(in srgb, var(--p-text) 9%, transparent); }
+  .pv-row .pv-key { font-family: var(--mono); font-size: 9px; padding: 3px 6px; border-radius: 6px; background: var(--p-surface); border: 1px solid color-mix(in srgb, var(--p-text) 14%, transparent); }
+  .pv-row i { font-style: normal; color: var(--p-muted); }
+  .pv-row em { margin-left: auto; font-style: normal; font-size: 8.5px; font-weight: 800; letter-spacing: 0.06em; color: #1E8E3E; }
+  .pv-actions { display: flex; align-items: center; gap: 8px; margin-top: auto; }
+  .pv-btn { font-size: 10.5px; font-weight: 750; padding: 7px 12px; border-radius: 9px; background: var(--p-accent); color: var(--p-on); }
+  .pv-ghost { font-size: 10.5px; font-weight: 650; padding: 7px 11px; border-radius: 9px; border: 1px solid color-mix(in srgb, var(--p-text) 16%, transparent); color: var(--p-muted); }
+  .preview-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px; padding: 0 6px; font-size: 12.5px; color: var(--muted); }
+  .preview-meta b { color: var(--ink); font-weight: 700; }
+  .preview-meta span { display: inline-flex; align-items: center; gap: 6px; }
+  .preview-meta i { width: 9px; height: 9px; border-radius: 50%; background: var(--violet); display: inline-block; }
+
+  /* ---- remap lab ---- */
+  .lab-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 34px; align-items: start; }
+  .lab-copy .section-head { margin-bottom: 24px; }
+  .check-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .check-list li { display: flex; gap: 12px; align-items: flex-start; color: var(--muted); font-size: 15px; }
+  .check-list li b { color: var(--ink); font-weight: 650; }
+  .check-list .tick {
+    flex: none; width: 22px; height: 22px; margin-top: 2px; border-radius: 7px; display: grid; place-items: center;
+    background: var(--violet-soft); color: var(--violet); border: 1px solid color-mix(in srgb, var(--violet) 30%, transparent);
+  }
+  .check-list .tick svg { width: 12px; height: 12px; }
+  .lab-card { padding: 22px; }
+  .lab-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .lab-top h3 { margin: 8px 0 4px; font-size: 20px; letter-spacing: -0.025em; }
+  .lab-top p { margin: 0; }
+  .lab-stage {
+    width: 100%; min-height: 178px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    padding: 24px; border-radius: 18px; border: 1.5px dashed var(--line-strong);
+    background: color-mix(in srgb, var(--card-2) 70%, transparent); color: var(--muted);
+    font: inherit; text-align: center; cursor: pointer;
+    transition: border-color .18s ease, background .18s ease;
+  }
+  .lab-stage:hover { border-color: var(--violet-2); }
+  .lab-stage.is-live { border-style: solid; border-color: var(--violet); background: var(--violet-soft); }
+  .lab-stage .hint { font-size: 14px; }
+  .lab-stage .hint b { color: var(--ink); font-weight: 700; }
+  .lab-stage .sub { font-size: 12.5px; color: var(--faint); }
+  .lab-state { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+  .lab-state i { width: 8px; height: 8px; border-radius: 50%; background: var(--faint); }
+  .is-live .lab-state { color: var(--violet); }
+  .is-live .lab-state i { background: var(--violet); box-shadow: 0 0 0 4px var(--violet-soft); animation: pulse 1.2s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 9px transparent; } }
+  .keys { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+  .keycap {
+    display: inline-flex; align-items: center; justify-content: center; min-width: 54px; min-height: 54px; padding: 10px 16px;
+    border-radius: 14px; background: var(--card); border: 1px solid var(--line-strong); border-bottom: 3px solid var(--line-strong);
+    font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: 0.03em; color: var(--ink);
+    box-shadow: var(--shadow-soft); animation: pop .22s cubic-bezier(.2, .9, .3, 1.3);
+  }
+  .keycap.out { background: var(--violet); border-color: var(--violet); color: #fff; border-bottom-color: color-mix(in srgb, var(--violet) 70%, #000); }
+  .keycap.pass { background: var(--card-2); color: var(--muted); border-bottom-color: var(--line-strong); animation: none; box-shadow: none; }
+  .keys .arrow { font-size: 20px; color: var(--violet); font-weight: 700; }
+  @keyframes pop { from { transform: scale(.86); opacity: .4; } to { transform: scale(1); opacity: 1; } }
+  .lab-result { font-size: 14px; color: var(--muted); }
+  .lab-result b { color: var(--ink); font-weight: 700; }
+  .lab-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 16px; font-size: 12.5px; color: var(--faint); }
+  .lab-legend kbd { font-size: 10.5px; padding: 2px 6px; }
+  .lab-legend .sep { color: var(--violet-2); }
+  .lab-stop { display: none; margin-top: 14px; }
+  .lab-stop.show { display: inline-flex; min-height: 40px; padding: 0 16px; font-size: 13px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+  /* ---- bento features ---- */
+  .bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+  .bento .card { grid-column: span 2; }
+  .bento .span4 { grid-column: span 4; }
+  .bento .span6 { grid-column: span 6; }
+  .bento .engine-demo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; }
+  .bento .engine-demo .arrow { color: var(--violet); font-weight: 700; }
+  .wide-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; padding: 30px; overflow: hidden;
+    background:
+      radial-gradient(420px 200px at 100% 0%, var(--violet-soft), transparent 70%),
+      var(--card);
+  }
+  .wide-card h3 { margin-top: 12px; font-size: 22px; }
+  .wide-card p { max-width: 62ch; }
+  .wide-stats { display: grid; grid-template-columns: repeat(3, auto); gap: 10px; }
+  .wide-stats div { padding: 12px 16px; border-radius: 14px; background: var(--card-2); border: 1px solid var(--line); text-align: center; }
+  .wide-stats b { display: block; font-size: 22px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; color: var(--violet); }
+  .wide-stats span { font-size: 11.5px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+
+  /* ---- tools rail ---- */
+  .tools-grid { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 18px; align-items: start; }
+  .tool-rail { padding: 14px 12px; }
+  .rail-title { font-size: 11px; font-weight: 750; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); padding: 6px 10px 10px; }
+  .tool-list { display: grid; gap: 2px; }
+  .tool-btn {
+    display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 12px; border-radius: 11px;
+    border: 1px solid transparent; background: transparent; color: var(--muted); font: inherit; font-size: 13.5px; font-weight: 600;
+    text-align: left; cursor: pointer; transition: background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .tool-btn:hover { background: var(--violet-soft); color: var(--ink); }
+  .tool-btn[aria-pressed="true"] { background: var(--violet); color: #fff; border-color: var(--violet); font-weight: 700; box-shadow: 0 8px 20px -10px rgba(108, 75, 216, 0.8); }
+  .tool-btn .tool-no { font-family: var(--mono); font-size: 10px; opacity: .55; width: 18px; flex: none; }
+  .tool-btn .new { margin-left: auto; font-size: 9px; font-weight: 800; letter-spacing: 0.08em; padding: 2px 7px; border-radius: 999px; background: color-mix(in srgb, var(--violet) 14%, transparent); color: var(--violet); }
+  .tool-btn[aria-pressed="true"] .new { background: rgba(255, 255, 255, 0.22); color: #fff; }
+  .tool-detail { padding: 30px; min-height: 100%; display: flex; flex-direction: column; }
+  .tool-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tool-detail h3 { margin: 16px 0 8px; font-size: clamp(24px, 3vw, 34px); letter-spacing: -0.035em; font-weight: 800; }
+  .tool-detail p.tool-desc { margin: 0; color: var(--muted); font-size: 16.5px; max-width: 56ch; }
+  .tool-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 24px; }
+  .tool-facts div { padding: 14px 16px; border-radius: 14px; background: var(--card-2); border: 1px solid var(--line); }
+  .tool-facts span { display: block; font-size: 10.5px; font-weight: 750; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); margin-bottom: 3px; }
+  .tool-facts b { font-size: 13.5px; font-weight: 650; color: var(--ink); }
+  .tool-tip { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0 0; padding: 14px 16px; border-radius: 14px; background: var(--violet-soft); border: 1px dashed color-mix(in srgb, var(--violet) 34%, transparent); color: var(--muted); font-size: 13.5px; }
+  .tool-tip svg { flex: none; width: 16px; height: 16px; margin-top: 2px; color: var(--violet); }
+  .tool-tip b { color: var(--ink); font-weight: 650; }
+
+  /* ---- screens ---- */
+  .gallery { columns: 2; column-gap: 18px; }
+  .gallery figure {
+    break-inside: avoid; margin: 0 0 18px; border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; background: var(--card); box-shadow: var(--shadow-soft);
+    transition: border-color .2s ease, transform .2s ease;
+  }
+  .gallery figure:hover { border-color: var(--line-strong); transform: translateY(-3px); }
+  .gallery img { width: 100%; }
+  .gallery figcaption { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 13px 16px; font-size: 13.5px; color: var(--muted); border-top: 1px solid var(--line); }
+  .gallery figcaption b { color: var(--ink); font-weight: 700; }
+
+  /* ---- install ---- */
+  .install-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 18px; align-items: start; }
+  .steps { counter-reset: step; display: grid; gap: 12px; min-width: 0; }
+  .install-grid > * { min-width: 0; }
+  .step {
+    display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 14px; align-items: start;
+    padding: 18px 20px; border-radius: 16px; border: 1px solid var(--line); background: var(--card); box-shadow: var(--shadow-soft);
+  }
+  .step::before {
+    counter-increment: step; content: counter(step);
+    width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
+    font-size: 14px; font-weight: 800; background: var(--violet-soft); border: 1px solid color-mix(in srgb, var(--violet) 34%, transparent); color: var(--violet);
+  }
+  .step h3 { margin: 5px 0 4px; font-size: 16px; letter-spacing: -0.015em; }
+  .step p { margin: 0; color: var(--muted); font-size: 14px; }
+  .note {
+    display: flex; gap: 12px; padding: 18px 20px; border-radius: 16px;
+    border: 1px dashed color-mix(in srgb, #D97706 48%, transparent); background: color-mix(in srgb, #FBBF24 10%, transparent);
+    color: var(--muted); font-size: 14px;
+  }
+  .note b { color: var(--ink); }
+  .note svg { flex: none; width: 18px; height: 18px; margin-top: 3px; color: #D97706; }
+  pre { margin: 12px 0 0; padding: 16px 18px; border-radius: 14px; background: var(--card-2); border: 1px solid var(--line); overflow-x: auto; color: var(--ink); line-height: 1.7; }
+  .source-card h3 { margin-top: 0; }
+  .source-card .btn { margin-top: 16px; }
+
+  /* ---- faq ---- */
+  details { border-bottom: 1px solid var(--line); padding: 20px 2px; }
+  details summary { cursor: pointer; font-weight: 650; font-size: 16px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after { content: "+"; color: var(--violet); font-size: 22px; line-height: 1; font-weight: 500; }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--muted); font-size: 14.5px; margin: 12px 0 0; max-width: 80ch; }
+
+  /* ---- cta ---- */
+  .cta {
+    margin-top: 86px;
+    border-radius: 30px; border: 1px solid var(--line-strong);
+    background:
+      radial-gradient(620px 260px at 14% 0%, var(--violet-soft), transparent 70%),
+      radial-gradient(540px 280px at 92% 110%, color-mix(in srgb, var(--cyan) 14%, transparent), transparent 70%),
+      var(--card);
+    box-shadow: var(--shadow);
+    padding: 56px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: center;
+    position: relative; overflow: hidden;
+  }
+  .cta::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(var(--line-strong) 1px, transparent 1px); background-size: 24px 24px;
+    -webkit-mask-image: linear-gradient(110deg, transparent 30%, #000 100%); mask-image: linear-gradient(110deg, transparent 30%, #000 100%);
+    opacity: .6;
+  }
+  .cta > * { position: relative; }
+  .cta h2 { margin: 0; font-size: clamp(30px, 3.8vw, 48px); letter-spacing: -0.04em; line-height: 1.04; font-weight: 800; }
+  .cta h2 .serif { font-family: var(--serif); font-style: italic; font-weight: 500; color: var(--violet); }
+  .cta p { color: var(--muted); margin: 14px 0 0; font-size: 16px; }
+  .cta-actions { display: flex; flex-direction: column; gap: 10px; align-items: stretch; }
+  .cta .btn { min-height: 54px; padding: 0 26px; font-size: 15.5px; }
+
+  footer { border-top: 1px solid var(--line); margin-top: 86px; padding: 36px 0 54px; color: var(--faint); font-size: 13.5px; }
+  .foot { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 20px; }
+  .foot-links a:hover, .foot .brand:hover { color: var(--ink); }
+
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .65s ease, transform .65s cubic-bezier(.2, .8, .2, 1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 1060px) {
+    .float-chip.two { left: -8px; }
+    .themes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 980px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .shot-frame { transform: none; }
+    .hero-visual:hover .shot-frame { transform: none; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(2) { border-right: none; }
+    .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .studio { grid-template-columns: 1fr; }
+    .studio-right { position: static; }
+    .lab-grid { grid-template-columns: 1fr; gap: 24px; }
+    .bento .card { grid-column: span 3; }
+    .bento .span4, .bento .span6 { grid-column: span 6; }
+    .wide-card { grid-template-columns: 1fr; }
+    .tools-grid { grid-template-columns: 1fr; }
+    .tool-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .install-grid { grid-template-columns: 1fr; }
+    .cta { grid-template-columns: 1fr; padding: 38px; }
+    .cta-actions { flex-direction: row; flex-wrap: wrap; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 680px) {
+    .hero { padding-top: 44px; }
+    .float-chip { display: none; }
+    .grid-4, .grid-2 { grid-template-columns: 1fr; }
+    .bento .card, .bento .span4, .bento .span6 { grid-column: span 6; }
+    .stats { grid-template-columns: 1fr; }
+    .stat { border-right: none; border-bottom: 1px solid var(--line); }
+    .stat:last-child { border-bottom: none; }
+    .themes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gallery { columns: 1; }
+    .tool-list { grid-template-columns: 1fr; }
+    .tool-facts { grid-template-columns: 1fr; }
+    .wide-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .wide-stats div { padding: 10px 8px; }
+    .preview { grid-template-columns: 1fr; }
+    .pv-rail { display: none; }
+    .nav-right .ghost-link { display: none; }
+    .nav { gap: 10px; }
+    .nav-right .btn { padding: 0 14px; }
+    section { padding: 64px 0 0; }
+    .cta { padding: 30px 24px; margin-top: 64px; }
+    .card { padding: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .ticker-track, .float-chip, .is-live .lab-state i, .keycap { animation: none; }
+    .shot-frame, .btn, .card, .theme-tile, .tool-btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <img src="assets/app-icon.png" alt="" width="32" height="32">
+      Amue KeyFlow
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#new">What's new</a>
+      <a href="#themes">Themes</a>
+      <a href="#features">Features</a>
+      <a href="#tools">Tools</a>
+      <a href="#screens">Screens</a>
+      <a href="#install">Install</a>
+    </nav>
+    <div class="nav-right">
+      <a class="ghost-link" href="https://github.com/amuejunankar/AmueKeyFlow" rel="noopener" aria-label="Amue KeyFlow on GitHub">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        GitHub
+      </a>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch between ivory and dark look" aria-pressed="false" title="Switch look">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.3 4.3l1.6 1.6M18.1 18.1l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.3 19.7l1.6-1.6M18.1 5.9l1.6-1.6"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <a class="btn btn-primary" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v1.8.1/AmueKeyFlow-1.8.1-Setup.exe">Download</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="pill"><i aria-hidden="true"></i> Version 1.8.1 · Windows 10 &amp; 11</span>
+          <h1>Your keyboard,<br><span class="serif">exactly the way you want it.</span></h1>
+          <p class="lead">
+            Remap any key, chain shortcuts into macros, switch profiles per app, reshape your
+            microphone and reach sixteen desktop tools — from one fast, native Windows app that
+            never phones home.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v1.8.1/AmueKeyFlow-1.8.1-Setup.exe">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
+              Download for Windows <small>· 44 MB</small>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/amuejunankar/AmueKeyFlow" rel="noopener">View the source</a>
+          </div>
+          <div class="hero-meta" aria-label="Highlights">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>No admin rights</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>No account</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>No telemetry</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Works offline</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <span class="float-chip one" aria-hidden="true"><b>CAPS LOCK</b> → <b>HOME</b></span>
+          <div class="shot-frame">
+            <img src="assets/dashboard.png" alt="Amue KeyFlow dashboard in the new ivory Daylight palette" width="1360" height="860" fetchpriority="high">
+          </div>
+          <span class="float-chip two" aria-hidden="true"><b>16</b> tools · <b>Ctrl K</b> to jump</span>
+          <div class="shot-caption">
+            <span><strong>New in 1.8.1</strong> — the Ivory redesign: warm light palette, refined Tools rail, smoother sliders</span>
+            <span>Daylight</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ticker" aria-label="Amue KeyFlow at a glance">
+      <div class="ticker-track">
+        <ul>
+          <li>Remap any key</li>
+          <li>16 desktop tools</li>
+          <li>11 hand-tuned themes</li>
+          <li>Ivory light palette</li>
+          <li>Voice FX</li>
+          <li>Close to tray</li>
+          <li>Works offline</li>
+          <li>No account</li>
+          <li>All rights reserved</li>
+        </ul>
+        <ul aria-hidden="true">
+          <li>Remap any key</li>
+          <li>16 desktop tools</li>
+          <li>11 hand-tuned themes</li>
+          <li>Ivory light palette</li>
+          <li>Voice FX</li>
+          <li>Close to tray</li>
+          <li>Works offline</li>
+          <li>No account</li>
+          <li>All rights reserved</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap stats-wrap">
+    <div class="stats reveal">
+      <div class="stat"><b>11</b><span>hand-tuned themes</span></div>
+      <div class="stat"><b>16</b><span>built-in desktop tools</span></div>
+      <div class="stat"><b><em>6</em></b><span>accent colours</span></div>
+      <div class="stat"><b>0</b><span>telemetry or accounts</span></div>
+    </div>
+  </div>
+
+  <!-- ============ WHAT'S NEW ============ -->
+  <section id="new">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">What's new in 1.8.1</span>
+        <h2>A warm new coat of paint, and a Tools page that finally feels finished.</h2>
+        <p>1.8.1 keeps the same fast engine and adds the Ivory redesign: a warm paper palette for every light theme, a calmer Tools page, and smoother sliders across the app.</p>
+      </div>
+      <div class="grid grid-4">
+        <article class="card new-card reveal">
+          <span class="tag">New look</span>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17" opacity=".5"/><path d="M12 3.5A8.5 8.5 0 0 1 20.5 12H12Z" fill="currentColor" stroke="none"/></svg></div>
+          <h3>Ivory, not white</h3>
+          <p>Daylight and every light theme now sit on warm paper: an ivory background, cream cards, deeper ink text and softer borders. Easy on the eyes in a bright room.</p>
+          <div class="swatches" aria-hidden="true">
+            <i style="background:#F1EADB"></i><i style="background:#FBF7EC"></i><i style="background:#F5EEDF"></i><i style="background:#E5DAC4"></i><i style="background:#6C4BD8"></i>
+          </div>
+        </article>
+        <article class="card new-card reveal">
+          <span class="tag">Tools</span>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="4" width="7" height="16" rx="2"/><path d="M14 8h6M14 12h6M14 16h4"/></svg></div>
+          <h3>A rail you want to use</h3>
+          <p>The tool list has its own bordered rail, rounder room to breathe, a gentle hover tint and a clear selected state, so all sixteen tools are easy to scan.</p>
+        </article>
+        <article class="card new-card reveal">
+          <span class="tag">Polish</span>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16"/><circle cx="9" cy="12" r="3" fill="currentColor" stroke="none"/><path d="M4 7h5M15 7h5M4 17h9M19 17h1" opacity=".55"/></svg></div>
+          <h3>Sliders that match the accent</h3>
+          <p>Range sliders now use the accent colour on a soft neutral groove with a round handle. The keyboard latency graph got a clean rounded frame with no dark corners.</p>
+        </article>
+        <article class="card new-card reveal">
+          <span class="tag">Accessibility</span>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M4.5 9h15M12 9v5M12 14l-3.5 6M12 14l3.5 6"/></svg></div>
+          <h3>Named for screen readers</h3>
+          <p>The tool rail, the tool content area and the latency measuring area now carry clear accessible names. Screen readers and automation tools can find them.</p>
+        </article>
+      </div>
+      <p class="footnote-line reveal">Everything from 1.8.0 is here too: close to tray, six new tools, and Ctrl+K for any page, tool or action. The installer also bundles the missing Qt runtime check that tripped up 1.8.0.</p>
+    </div>
+  </section>
+
+  <!-- ============ THEME STUDIO ============ -->
+  <section id="themes">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Theme studio</span>
+        <h2>Eleven looks. Click one and watch the app change.</h2>
+        <p>Real palettes from the app. Pick a theme tile, then try one of the six accent colours. Every theme is hand-tuned across surfaces, borders and text — not an inverted palette.</p>
+      </div>
+      <div class="studio">
+        <div>
+          <div class="themes reveal" role="group" aria-label="Themes">
+            <button class="theme-tile" type="button" data-theme-id="graphite" aria-pressed="false" style="--t-bg:#131314;--t-a:#1E1F20;--t-b:#282A2C;--t-c:#8B6CEB"><span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta"><b>Graphite</b><em>Dark</em></span></button>
+            <button class="theme-tile is-on" type="button" data-theme-id="daylight" aria-pressed="true" style="--t-bg:#F1EADB;--t-a:#FBF7EC;--t-b:#F5EEDF;--t-c:#6C4BD8"><span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta"><b>Daylight</b><em>Light</em></span></button>
+            <button class="theme-tile" type="button" data-theme-id="midnight" aria-pressed="false" style="--t-bg:#0F1424;--t-a:#151B2E;--t-b:#1F273D;--t-c:#8B6CEB"><span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta"><b>Midnight</b><em>Dark</em></span></button>
+            <button class="theme-tile" type="button" data-theme-id="nord" aria-pressed="false" style="--t-bg:#222831;--t-a:#293039;--t-b:#313945;--t-c:#81A1C1"><span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta"><b>Nord</b><em>Dark</em></span></button>
+            <button class="theme-tile" type="button" data-theme-id="sand" aria-pressed="false" style="--t-bg:#F1EADB;--t-a:#FBF7EC;--t-b:#F5EEDF;--t-c:#B45309"><span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta"><b>Sand</b><em>Light</em></span></button>
+            <button class="theme-tile" type="button" data-theme-id="carbon" aria-pressed="false" style="--t-bg:#17181A;--t-a:#1D1F22;--t-b:#24272B;--t-c:#A78BFA"><span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta"><b>Carbon</b><em>Dark</em></span></button>
+            <button class="theme-tile" type="button" data-theme-id="ocean" aria-pressed="false" style="--t-bg:#0B1B22;--t-a:#10242D;--t-b:#17323D;--t-c:#38BDF8"><span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta"><b>Ocean</b><em>Dark</em></span></button>
+            <button class="theme-tile" type="button" data-theme-id="forest" aria-pressed="false" style="--t-bg:#10160F;--t-a:#161E15;--t-b:#1F2A1D;--t-c:#86C27A"><span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta"><b>Forest</b><em>Dark</em></span></button>
+            <button class="theme-tile" type="button" data-theme-id="plum" aria-pressed="false" style="--t-bg:#17131C;--t-a:#1E1826;--t-b:#2A2238;--t-c:#9B8CFF"><span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta"><b>Plum</b><em>Dark</em></span></button>
+            <button class="theme-tile" type="button" data-theme-id="mint" aria-pressed="false" style="--t-bg:#F2F6F3;--t-a:#FBF7EC;--t-b:#E9F1EC;--t-c:#12A150"><span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta"><b>Mint</b><em>Light</em></span></button>
+            <button class="theme-tile" type="button" data-theme-id="blush" aria-pressed="false" style="--t-bg:#FBF3F4;--t-a:#FBF7EC;--t-b:#F7E9EC;--t-c:#E5484D"><span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta"><b>Blush</b><em>Light</em></span></button>
+            <button class="theme-tile" type="button" data-theme-id="system" aria-pressed="false" style="--t-bg:linear-gradient(115deg,#131314 50%,#F1EADB 50%);--t-a:#8B6CEB;--t-b:#FBF7EC;--t-c:#6C4BD8"><span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta"><b>Follow Windows</b><em>Auto</em></span></button>
+          </div>
+          <div class="accent-row reveal" role="group" aria-label="Accent colour">
+            <span>Accent</span>
+            <button class="accent-btn" type="button" data-accent="violet" aria-label="Violet accent" aria-pressed="true" style="background:linear-gradient(135deg,#6C4BD8,#8B6CEB)"></button>
+            <button class="accent-btn" type="button" data-accent="blue" aria-label="Blue accent" aria-pressed="false" style="background:linear-gradient(135deg,#4D7CFE,#60A5FA)"></button>
+            <button class="accent-btn" type="button" data-accent="cyan" aria-label="Cyan accent" aria-pressed="false" style="background:linear-gradient(135deg,#2DD4BF,#38BDF8)"></button>
+            <button class="accent-btn" type="button" data-accent="magenta" aria-label="Magenta accent" aria-pressed="false" style="background:linear-gradient(135deg,#D946EF,#F472B6)"></button>
+            <button class="accent-btn" type="button" data-accent="amber" aria-label="Amber accent" aria-pressed="false" style="background:linear-gradient(135deg,#F59E0B,#FBBF24)"></button>
+            <button class="accent-btn" type="button" data-accent="rose" aria-label="Rose accent" aria-pressed="false" style="background:linear-gradient(135deg,#F43F5E,#FB7185)"></button>
+          </div>
+        </div>
+        <div class="studio-right reveal">
+          <div class="preview-wrap">
+            <div class="preview" id="preview" aria-live="polite" aria-label="Theme preview">
+              <div class="pv-rail" aria-hidden="true">
+                <div class="pv-brand"><span class="pv-logo">A</span> Amue KeyFlow</div>
+                <div class="pv-nav is-on"><i></i>Dashboard</div>
+                <div class="pv-nav"><i></i>Key Mapper</div>
+                <div class="pv-nav"><i></i>Profiles</div>
+                <div class="pv-nav"><i></i>Voice FX</div>
+                <div class="pv-nav"><i></i>Tools</div>
+                <div class="pv-foot">Version 1.8.1</div>
+              </div>
+              <div class="pv-main" aria-hidden="true">
+                <div class="pv-head">
+                  <div><b>Dashboard</b><span>Overview of your keyboard workspace</span></div>
+                  <span class="pv-pill">Jump to anything · Ctrl K</span>
+                </div>
+                <div class="pv-cards">
+                  <div class="pv-card"><span>Mappings</span><b>7</b><em>6 enabled</em></div>
+                  <div class="pv-card"><span>Active profile</span><b>Default</b><em>6 mapping(s)</em></div>
+                </div>
+                <div class="pv-card pv-list">
+                  <div class="pv-row"><span class="pv-key">CAPS LOCK</span><i>→</i><span>HOME</span><em>ON</em></div>
+                  <div class="pv-row"><span class="pv-key">F14</span><i>→</i><span>CTRL + C</span><em>ON</em></div>
+                  <div class="pv-row"><span class="pv-key">F15</span><i>→</i><span>CTRL + V</span><em>ON</em></div>
+                </div>
+                <div class="pv-actions"><span class="pv-btn">+ New mapping</span><span class="pv-ghost">Settings</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="preview-meta">
+            <span><i aria-hidden="true"></i><b id="previewLabel">Daylight · Light · Violet accent</b></span>
+            <button class="btn btn-ghost" id="siteThemeBtn" type="button" style="min-height:38px;padding:0 14px;font-size:12.5px">Try this page in Graphite</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REMAP LAB ============ -->
+  <section id="lab">
+    <div class="wrap">
+      <div class="lab-grid">
+        <div class="lab-copy reveal">
+          <div class="section-head">
+            <span class="eyebrow">Try it</span>
+            <h2>Press a key. See the remap.</h2>
+            <p>A tiny demo right here in your browser. Turn on the pad and press a key to see what a mapping does. In the app, the low-level hook catches the real key and sends the new one instead.</p>
+          </div>
+          <ul class="check-list">
+            <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span><b>Any trigger.</b> Press, release, hold or latch.</span></li>
+            <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span><b>Any output.</b> A key, a shortcut, typed text, a Windows action or a macro with waits.</span></li>
+            <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span><b>One keystroke away.</b> Ctrl+K lists every page, tool and action. Alt+7 opens Tools.</span></li>
+            <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span><b>Per-app layers.</b> Add a few extra keys only while one program is in front.</span></li>
+          </ul>
+        </div>
+        <div class="card lab-card reveal">
+          <div class="lab-top">
+            <div>
+              <span class="tag">Live demo</span>
+              <h3>Remap pad</h3>
+              <p>Nothing gets installed. Keys are only read while the pad is on.</p>
+            </div>
+          </div>
+          <button class="lab-stage" id="labStage" type="button" aria-pressed="false" aria-describedby="labResult">
+            <span class="lab-state"><i aria-hidden="true"></i><span id="labStateText">Pad is off</span></span>
+            <span class="keys" id="labKeys" aria-hidden="true"><span class="keycap pass">?</span></span>
+            <span class="hint" id="labHint">Click here to <b>start the demo</b>, then press any key.</span>
+            <span class="sub">Demo map: Caps Lock, F14, F15 and F16. Esc stops the demo.</span>
+          </button>
+          <p class="lab-result" id="labResult" aria-live="polite">Ready when you are.</p>
+          <div class="lab-legend" aria-hidden="true">
+            <kbd>CAPS LOCK</kbd><span class="sep">→</span><kbd>HOME</kbd>
+            <kbd>F14</kbd><span class="sep">→</span><kbd>CTRL + C</kbd>
+            <kbd>F15</kbd><span class="sep">→</span><kbd>CTRL + V</kbd>
+            <kbd>F16</kbd><span class="sep">→</span><kbd>VOLUME UP</kbd>
+          </div>
+          <button class="btn btn-ghost lab-stop" id="labStop" type="button">Stop the demo</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Features</span>
+        <h2>Everything a keyboard tool should be. Nothing it shouldn't.</h2>
+        <p>No hardcoded mappings, no cloud, no driver installs. Every mapping is one you created, stored in a local SQLite database you own.</p>
+      </div>
+      <div class="bento">
+        <article class="card span4 reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/></svg></div>
+          <h3>Real Windows engine</h3>
+          <p>A low-level hook with SendInput playback, injected-event tagging so output never loops, and modifier parking so combined triggers stay clean. Press a chord, get exactly one result.</p>
+          <div class="engine-demo" aria-hidden="true">
+            <kbd>ALT</kbd><span>+</span><kbd>SHIFT</kbd><span>+</span><kbd>F16</kbd><span class="arrow">→</span><kbd>VOLUME UP</kbd>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v10"/><path d="M8 7a5 5 0 0 0-3 4.5 5 5 0 0 0 5 5h4a5 5 0 0 0 5-5A5 5 0 0 0 16 7"/><rect x="9" y="13" width="6" height="8" rx="3"/></svg></div>
+          <h3>Voice FX</h3>
+          <p>Five microphone presets, pitch fine-tune, dry/wet mix and 48 kHz WAV recording. Works with VB-Cable in Discord, Zoom and games.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18" cy="17" r="2.4"/></svg></div>
+          <h3>Macros and triggers</h3>
+          <p>Chain shortcuts, typed text and waits into one key. Choose whether the trigger fires on press, release, hold or latch.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7.5h.01M7 17h.01"/></svg></div>
+          <h3>Profiles and per-app layers</h3>
+          <p>Switch whole mapping sets per app, or layer a handful of extra keys on top of your profile only while one program is in front.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4 6.5v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10v-6l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h3>Safety first</h3>
+          <p>Emergency hotkey, pause, full stop, watchdog recovery, key-state cleanup and automatic database backups. Your keyboard is never held hostage.</p>
+        </article>
+        <article class="card span6 wide-card reveal">
+          <div>
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor" stroke="none"/></svg></div>
+            <h3>Yours, offline, and private</h3>
+            <p>No accounts, no telemetry, no update pings. Settings and mappings live in a local SQLite file, recordings stay in your AppData folder, and nothing ever leaves your PC.</p>
+          </div>
+          <div class="wide-stats">
+            <div><b>0</b><span>accounts</span></div>
+            <div><b>0</b><span>telemetry</span></div>
+            <div><b>100%</b><span>local data</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TOOLS ============ -->
+  <section id="tools">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Tools</span>
+        <h2>Sixteen desktop tools, one rail, one keystroke.</h2>
+        <p>Open Tools with Alt+7 or type Ctrl+K. The rail on the left now has its own quiet border, a clearer selected state and room to breathe. Pick a tool to read what it does.</p>
+      </div>
+      <div class="tools-grid">
+        <div class="card tool-rail reveal">
+          <div class="rail-title">Tools</div>
+          <div class="tool-list" role="group" aria-label="Desktop tools">
+            <button class="tool-btn" type="button" data-tool="timer" aria-pressed="true"><span class="tool-no">01</span>Floating Timer</button>
+            <button class="tool-btn" type="button" data-tool="soundboard" aria-pressed="false"><span class="tool-no">02</span>Soundboard</button>
+            <button class="tool-btn" type="button" data-tool="findmouse" aria-pressed="false"><span class="tool-no">03</span>Find My Mouse</button>
+            <button class="tool-btn" type="button" data-tool="performance" aria-pressed="false"><span class="tool-no">04</span>Performance</button>
+            <button class="tool-btn" type="button" data-tool="power" aria-pressed="false"><span class="tool-no">05</span>Power Plans</button>
+            <button class="tool-btn" type="button" data-tool="dns" aria-pressed="false"><span class="tool-no">06</span>DNS Switcher</button>
+            <button class="tool-btn" type="button" data-tool="wifi" aria-pressed="false"><span class="tool-no">07</span>Wi-Fi</button>
+            <button class="tool-btn" type="button" data-tool="bandwidth" aria-pressed="false"><span class="tool-no">08</span>Bandwidth Limiter</button>
+            <button class="tool-btn" type="button" data-tool="empty" aria-pressed="false"><span class="tool-no">09</span>Empty Folders</button>
+            <button class="tool-btn" type="button" data-tool="duplicates" aria-pressed="false"><span class="tool-no">10</span>Duplicate Files</button>
+            <button class="tool-btn" type="button" data-tool="screenshot" aria-pressed="false"><span class="tool-no">11</span>Quick Screenshot<span class="new">New</span></button>
+            <button class="tool-btn" type="button" data-tool="controller" aria-pressed="false"><span class="tool-no">12</span>Controller Tester<span class="new">New</span></button>
+            <button class="tool-btn" type="button" data-tool="latency" aria-pressed="false"><span class="tool-no">13</span>Keyboard Latency<span class="new">New</span></button>
+            <button class="tool-btn" type="button" data-tool="deadpixel" aria-pressed="false"><span class="tool-no">14</span>Dead Pixel Test<span class="new">New</span></button>
+            <button class="tool-btn" type="button" data-tool="numpad" aria-pressed="false"><span class="tool-no">15</span>Virtual Numpad<span class="new">New</span></button>
+            <button class="tool-btn" type="button" data-tool="macropad" aria-pressed="false"><span class="tool-no">16</span>Macro Keyboard<span class="new">New</span></button>
+          </div>
+        </div>
+        <div class="card tool-detail reveal" id="toolDetail" aria-live="polite">
+          <div class="tool-tags">
+            <span class="tag" id="toolCat">Focus</span>
+            <span class="tag" id="toolNew" hidden>New in 1.8.0</span>
+          </div>
+          <h3 id="toolName">Floating Timer</h3>
+          <p class="tool-desc" id="toolDesc">A countdown that stays above other windows while you work. Start it from the page or pop out the floating timer.</p>
+          <div class="tool-facts">
+            <div><span>Where</span><b id="toolWhere">Tools → Floating Timer</b></div>
+            <div><span>Open it</span><b>Alt+7, or Ctrl+K and type the name</b></div>
+          </div>
+          <p class="tool-tip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5.9 1.2.9 2V17h5.2v-1.1c0-.8.3-1.5.9-2A6 6 0 0 0 12 3Z"/><path d="M9.5 20.5h5"/></svg>
+            <span id="toolTip"><b>Good to know:</b> presets cover 1, 5, 10 and 25 minutes, or type any custom time.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCREENS ============ -->
+  <section id="screens">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Screens</span>
+        <h2>Quiet, dense, and built for a keyboard.</h2>
+        <p>Daylight shows the new ivory palette; Graphite shows the dark side. Both ship in 1.8.1 — try Ocean, Plum or Blush and they change everything, not just the background.</p>
+      </div>
+      <div class="gallery">
+        <figure class="reveal"><img src="assets/dashboard.png" alt="Dashboard in the ivory Daylight theme with mappings, engine status and quick cards" loading="lazy" width="1360" height="860"><figcaption><b>Dashboard</b><span>Daylight · ivory</span></figcaption></figure>
+        <figure class="reveal"><img src="assets/tools-dark.png" alt="Tools page in the Graphite theme with the restyled tool rail" loading="lazy" width="1360" height="860"><figcaption><b>Tools</b><span>Graphite · new rail</span></figcaption></figure>
+        <figure class="reveal"><img src="assets/mapping-editor.png" alt="New mapping editor with trigger recording and output options" loading="lazy" width="928" height="792"><figcaption><b>Mapping editor</b><span>Record, pick or script</span></figcaption></figure>
+        <figure class="reveal"><img src="assets/key-tester.png" alt="Key tester with a live keyboard diagram in the ivory theme" loading="lazy" width="1360" height="860"><figcaption><b>Key Tester</b><span>See every key Windows sends</span></figcaption></figure>
+        <figure class="reveal"><img src="assets/voice-fx.png" alt="Voice FX page with presets and levels in the ivory theme" loading="lazy" width="1360" height="860"><figcaption><b>Voice FX</b><span>Presets, levels, recording</span></figcaption></figure>
+        <figure class="reveal"><img src="assets/settings.png" alt="Settings page with eleven live theme previews" loading="lazy" width="1360" height="860"><figcaption><b>Settings</b><span>Eleven live theme previews</span></figcaption></figure>
+        <figure class="reveal"><img src="assets/tools.png" alt="Tools page in the ivory Daylight theme with sixteen utilities" loading="lazy" width="1360" height="860"><figcaption><b>Tools</b><span>Daylight · sixteen utilities</span></figcaption></figure>
+        <figure class="reveal"><img src="assets/dashboard-dark.png" alt="Dashboard in the Graphite dark theme" loading="lazy" width="1360" height="860"><figcaption><b>Dashboard</b><span>Graphite · dark</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INSTALL ============ -->
+  <section id="install">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Install</span>
+        <h2>Two minutes, no administrator prompt.</h2>
+        <p>The installer is per-user and upgrades in place. Your profiles, mappings and settings in %APPDATA%\AmueKeyFlow are never touched.</p>
+      </div>
+      <div class="install-grid">
+        <div class="steps reveal">
+          <div class="step">
+            <div><h3>Download the installer</h3><p>Grab <a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v1.8.1/AmueKeyFlow-1.8.1-Setup.exe" style="color:var(--violet);font-weight:600">AmueKeyFlow-1.8.1-Setup.exe</a> (about 44 MB) from the release.</p></div>
+          </div>
+          <div class="step">
+            <div><h3>Run it</h3><p>It installs to <code>%LOCALAPPDATA%\Programs\AmueKeyFlow</code> and offers Start Menu and optional desktop shortcuts.</p></div>
+          </div>
+          <div class="step">
+            <div><h3>Create your first mapping</h3><p>Key Mapper → New mapping, press the chord you want to replace, choose what it should do. Test it on the Key Tester page.</p></div>
+          </div>
+          <div class="note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 3 20h18L12 4Z"/><path d="M12 10v4.5M12 17.2h.01"/></svg>
+            <div><b>The build is not code-signed yet</b>, so Windows SmartScreen may say “unknown publisher”. Choose <b>More info → Run anyway</b>. Source and build scripts are in the repository if you would rather compile it yourself.</div>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="card source-card">
+            <h3>From source</h3>
+            <p>Python 3.11+, Windows 10/11.</p>
+            <pre>git clone https://github.com/amuejunankar/AmueKeyFlow
+cd AmueKeyFlow
+python -m pip install -r requirements.txt
+python main.py</pre>
+            <p style="margin-top:16px">Build the installer with <code>build/build.ps1 -Installer</code> once PyInstaller and Inno Setup 6 are installed.</p>
+            <a class="btn btn-ghost" href="https://github.com/amuejunankar/AmueKeyFlow" rel="noopener">Open the repository</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Good to know</span>
+        <h2>Questions people actually ask.</h2>
+      </div>
+      <div class="reveal">
+        <details>
+          <summary>Does it need administrator rights?</summary>
+          <p>No. A normal desktop process can hook the keyboard and inject input. Only administrator windows (UIPI) and secure sequences like Ctrl+Alt+Del are out of reach — run as administrator if you need coverage there.</p>
+        </details>
+        <details>
+          <summary>Does it work in games?</summary>
+          <p>Where the game accepts normal injected input, yes. Titles with kernel anti-cheat can block or flag user-mode hooks; use a profile with mappings disabled, or exit, for those.</p>
+        </details>
+        <details>
+          <summary>How do other apps hear the Voice FX?</summary>
+          <p>Install VB-Cable (free), pick <b>CABLE Input</b> as the output in Voice FX, then <b>CABLE Output</b> as the microphone in Discord, Zoom or your game. Amue KeyFlow detects the cable but never installs drivers.</p>
+        </details>
+        <details>
+          <summary>Does anything leave my computer?</summary>
+          <p>No. No accounts, no telemetry, no update pings. Settings and mappings live in a local SQLite file, recordings in your AppData folder, and crash reports are written next to the log only so you can attach one to a bug report.</p>
+        </details>
+        <details>
+          <summary>Can I go back to my normal keyboard instantly?</summary>
+          <p>Yes. Ctrl+Alt+Shift+F12 is an emergency stop that releases every held key and unhooks the engine. The tray menu and Settings have pause and full-stop too.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <div class="wrap">
+    <div class="cta reveal">
+      <div>
+        <h2>Stop fighting <span class="serif">your keyboard.</span></h2>
+        <p>Free to use, and yours to keep. Windows 10 &amp; 11, 64-bit.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v1.8.1/AmueKeyFlow-1.8.1-Setup.exe">
+          Download 1.8.1 <small>· 44 MB</small>
+        </a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#top"><img src="assets/app-icon.png" alt="" width="24" height="24" style="width:24px;height:24px"> Amue KeyFlow</a>
+    <div class="foot-links">
+      <a href="https://github.com/amuejunankar/AmueKeyFlow" rel="noopener">GitHub</a>
+      <a href="https://github.com/amuejunankar/AmueKeyFlow/releases" rel="noopener">Releases</a>
+      <a href="https://github.com/amuejunankar/AmueKeyFlow/blob/main/LICENSE" rel="noopener">Licence</a>
+      <span>© <span id="year">2026</span> Amue</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- header, progress, year ---------- */
+  var header = document.querySelector("header");
+  var progress = document.getElementById("progress");
+  function onScroll() {
+    header.classList.toggle("scrolled", window.scrollY > 8);
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.transform = "scaleX(" + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ")";
+  }
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  /* ---------- reveal on scroll ---------- */
+  var reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { entry.target.classList.add("in"); io.unobserve(entry.target); }
+      });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  /* ---------- page look toggle (ivory / graphite) ---------- */
+  var metaTheme = document.getElementById("metaTheme");
+  var toggle = document.getElementById("themeToggle");
+  var siteThemeBtn = document.getElementById("siteThemeBtn");
+  function applyLook(mode, save) {
+    root.dataset.theme = mode === "ink" ? "ink" : "paper";
+    var dark = mode === "ink";
+    toggle.setAttribute("aria-pressed", dark ? "true" : "false");
+    metaTheme.setAttribute("content", dark ? "#131314" : "#F1EADB");
+    siteThemeBtn.textContent = dark ? "Try this page in Daylight" : "Try this page in Graphite";
+    if (save) { try { localStorage.setItem("kf-site-look", dark ? "ink" : "paper"); } catch (e) {} }
+    if (currentTheme === "system") renderPreview();
+  }
+  var storedLook = "paper";
+  try { storedLook = localStorage.getItem("kf-site-look") || "paper"; } catch (e) {}
+  applyLook(storedLook, false);
+  function flipLook() { applyLook(root.dataset.theme === "ink" ? "paper" : "ink", true); }
+  toggle.addEventListener("click", flipLook);
+  siteThemeBtn.addEventListener("click", flipLook);
+
+  /* ---------- theme studio ---------- */
+  var THEMES = {
+    graphite: { label: "Graphite", kind: "Dark", bg: "#131314", rail: "#1E1F20", panel: "#1E1F20", surface: "#282A2C", text: "#E3E3E3", muted: "#9AA0A6" },
+    daylight: { label: "Daylight", kind: "Light", bg: "#F1EADB", rail: "#FBF7EC", panel: "#FBF7EC", surface: "#F5EEDF", text: "#2F2B24", muted: "#665E51" },
+    midnight: { label: "Midnight", kind: "Dark", bg: "#0F1424", rail: "#12182A", panel: "#151B2E", surface: "#1F273D", text: "#E9EEFF", muted: "#95A0C0" },
+    nord: { label: "Nord", kind: "Dark", bg: "#222831", rail: "#262D36", panel: "#293039", surface: "#313945", text: "#EDF0F5", muted: "#A6B0C0" },
+    sand: { label: "Sand", kind: "Light", bg: "#F1EADB", rail: "#F1EADB", panel: "#FBF7EC", surface: "#F5EEDF", text: "#2F2B24", muted: "#665E51" },
+    carbon: { label: "Carbon", kind: "Dark", bg: "#17181A", rail: "#1A1C1F", panel: "#1D1F22", surface: "#24272B", text: "#F3F4F5", muted: "#9AA0A6" },
+    ocean: { label: "Ocean", kind: "Dark", bg: "#0B1B22", rail: "#0E2029", panel: "#10242D", surface: "#17323D", text: "#E6F4F8", muted: "#8FB3BF" },
+    forest: { label: "Forest", kind: "Dark", bg: "#10160F", rail: "#131A12", panel: "#161E15", surface: "#1F2A1D", text: "#ECF3E8", muted: "#9DB199" },
+    plum: { label: "Plum", kind: "Dark", bg: "#17131C", rail: "#1A1521", panel: "#1E1826", surface: "#2A2238", text: "#F1EBFA", muted: "#B3A3C7" },
+    mint: { label: "Mint", kind: "Light", bg: "#F2F6F3", rail: "#E5EEE8", panel: "#FBF7EC", surface: "#E9F1EC", text: "#17241D", muted: "#64786B" },
+    blush: { label: "Blush", kind: "Light", bg: "#FBF3F4", rail: "#F5E6E9", panel: "#FBF7EC", surface: "#F7E9EC", text: "#2A1D20", muted: "#7E6A6E" }
+  };
+  var ACCENTS = {
+    violet: { label: "Violet", p: "#6C4BD8", s: "#8B6CEB" },
+    blue: { label: "Blue", p: "#4D7CFE", s: "#60A5FA" },
+    cyan: { label: "Cyan", p: "#2DD4BF", s: "#38BDF8" },
+    magenta: { label: "Magenta", p: "#D946EF", s: "#F472B6" },
+    amber: { label: "Amber", p: "#F59E0B", s: "#FBBF24" },
+    rose: { label: "Rose", p: "#F43F5E", s: "#FB7185" }
+  };
+  var preview = document.getElementById("preview");
+  var previewLabel = document.getElementById("previewLabel");
+  var currentTheme = "daylight";
+  var currentAccent = "violet";
+  var tiles = Array.prototype.slice.call(document.querySelectorAll(".theme-tile"));
+  var accents = Array.prototype.slice.call(document.querySelectorAll(".accent-btn"));
+
+  function renderPreview() {
+    var key = currentTheme;
+    if (key === "system") key = root.dataset.theme === "ink" ? "graphite" : "daylight";
+    var t = THEMES[key] || THEMES.daylight;
+    var a = ACCENTS[currentAccent] || ACCENTS.violet;
+    var isLight = t.kind === "Light";
+    var accent = isLight ? a.p : a.s;
+    var onAccent = currentAccent === "amber" ? "#2A1F00" : currentAccent === "cyan" ? (isLight ? "#06231F" : "#052026") : "#FFFFFF";
+    preview.style.setProperty("--p-bg", t.bg);
+    preview.style.setProperty("--p-rail", t.rail);
+    preview.style.setProperty("--p-panel", t.panel);
+    preview.style.setProperty("--p-surface", t.surface);
+    preview.style.setProperty("--p-text", t.text);
+    preview.style.setProperty("--p-muted", t.muted);
+    preview.style.setProperty("--p-accent", accent);
+    preview.style.setProperty("--p-accent2", a.s);
+    preview.style.setProperty("--p-on", onAccent);
+    var label = t.label;
+    var kind = t.kind;
+    if (currentTheme === "system") { label = "Follow Windows"; kind = isLight ? "Light" : "Dark"; }
+    previewLabel.textContent = label + " · " + kind + " · " + a.label + " accent";
+  }
+  function selectTheme(id) {
+    currentTheme = id;
+    tiles.forEach(function (tile) {
+      var on = tile.dataset.themeId === id;
+      tile.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    renderPreview();
+  }
+  function selectAccent(id) {
+    currentAccent = id;
+    accents.forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.dataset.accent === id ? "true" : "false");
+    });
+    renderPreview();
+  }
+  tiles.forEach(function (tile) { tile.addEventListener("click", function () { selectTheme(tile.dataset.themeId); }); });
+  accents.forEach(function (btn) { btn.addEventListener("click", function () { selectAccent(btn.dataset.accent); }); });
+  renderPreview();
+
+  /* ---------- remap lab ---------- */
+  var DEMO = {
+    CapsLock: { name: "CAPS LOCK", out: "HOME" },
+    F14: { name: "F14", out: "CTRL + C" },
+    F15: { name: "F15", out: "CTRL + V" },
+    F16: { name: "F16", out: "VOLUME UP" }
+  };
+  var KEY_NAMES = {
+    Space: "SPACE", Enter: "ENTER", Tab: "TAB", Backspace: "BACKSPACE", ShiftLeft: "LEFT SHIFT", ShiftRight: "RIGHT SHIFT",
+    ControlLeft: "LEFT CTRL", ControlRight: "RIGHT CTRL", AltLeft: "LEFT ALT", AltRight: "RIGHT ALT",
+    MetaLeft: "LEFT WIN", MetaRight: "RIGHT WIN", ArrowUp: "UP", ArrowDown: "DOWN", ArrowLeft: "LEFT", ArrowRight: "RIGHT",
+    Backquote: "`", Minus: "-", Equal: "=", BracketLeft: "[", BracketRight: "]", Backslash: "\\", Semicolon: ";",
+    Quote: "'", Comma: ",", Period: ".", Slash: "/", Insert: "INSERT", Delete: "DELETE", Home: "HOME", End: "END",
+    PageUp: "PAGE UP", PageDown: "PAGE DOWN", NumLock: "NUM LOCK", ScrollLock: "SCROLL LOCK", Pause: "PAUSE",
+    ContextMenu: "MENU", PrintScreen: "PRINT SCREEN"
+  };
+  function keyName(code) {
+    if (KEY_NAMES[code]) return KEY_NAMES[code];
+    if (/^Key[A-Z]$/.test(code)) return code.slice(3);
+    if (/^Digit[0-9]$/.test(code)) return code.slice(5);
+    if (/^F[0-9]{1,2}$/.test(code)) return code;
+    if (/^Numpad/.test(code)) return "NUM " + code.slice(6).toUpperCase();
+    return code.replace(/([a-z])([A-Z])/g, "$1 $2").toUpperCase();
+  }
+  var labStage = document.getElementById("labStage");
+  var labStateText = document.getElementById("labStateText");
+  var labKeys = document.getElementById("labKeys");
+  var labHint = document.getElementById("labHint");
+  var labResult = document.getElementById("labResult");
+  var labStop = document.getElementById("labStop");
+  var labLive = false;
+
+  function setLabKeys(trigger, output) {
+    labKeys.textContent = "";
+    var a = document.createElement("span");
+    a.className = "keycap";
+    a.textContent = trigger;
+    var arrow = document.createElement("span");
+    arrow.className = "arrow";
+    arrow.textContent = "→";
+    var b = document.createElement("span");
+    b.className = "keycap " + (output ? "out" : "pass");
+    b.textContent = output || trigger;
+    labKeys.appendChild(a);
+    labKeys.appendChild(arrow);
+    labKeys.appendChild(b);
+  }
+  function stopLab() {
+    if (!labLive) return;
+    labLive = false;
+    labStage.classList.remove("is-live");
+    labStage.setAttribute("aria-pressed", "false");
+    labStop.classList.remove("show");
+    labStateText.textContent = "Pad is off";
+    labHint.innerHTML = "Click here to <b>start the demo</b>, then press any key.";
+    window.removeEventListener("keydown", onLabKey, true);
+  }
+  function startLab() {
+    if (labLive) return;
+    labLive = true;
+    labStage.classList.add("is-live");
+    labStage.setAttribute("aria-pressed", "true");
+    labStop.classList.add("show");
+    labStateText.textContent = "Listening";
+    labHint.innerHTML = "Press any key now. Press <b>Esc</b> to stop.";
+    setLabKeys("?", null);
+    labResult.textContent = "Listening for a key…";
+    window.addEventListener("keydown", onLabKey, true);
+  }
+  function onLabKey(event) {
+    if (!labLive) return;
+    if (event.code === "Escape") { stopLab(); labResult.textContent = "Demo stopped. Your keys are yours again."; return; }
+    if (event.ctrlKey || event.altKey || event.metaKey) { return; }
+    event.preventDefault();
+    event.stopPropagation();
+    var code = event.code;
+    var map = DEMO[code];
+    var name = keyName(code);
+    if (map) {
+      setLabKeys(map.name, map.out);
+      labResult.innerHTML = "<b>" + map.name + "</b> would run <b>" + map.out + "</b> instead. The real key never reaches the app in front.";
+    } else {
+      setLabKeys(name, null);
+      labResult.innerHTML = "<b>" + name + "</b> has no mapping in this demo, so it passes through untouched.";
+    }
+  }
+  labStage.addEventListener("click", function () { if (labLive) { stopLab(); } else { startLab(); } });
+  labStop.addEventListener("click", function () { stopLab(); });
+  window.addEventListener("blur", stopLab);
+
+  /* ---------- tools rail ---------- */
+  var TOOL_INFO = {
+    timer: { name: "Floating Timer", cat: "Focus", desc: "A countdown that stays above other windows while you work. Start it from the page or pop out the floating timer.", tip: "Presets cover 1, 5, 10 and 25 minutes, or type any custom time." },
+    soundboard: { name: "Soundboard", cat: "Audio", desc: "Play your own sound clips while you work, straight from a pad of buttons.", tip: "Only uncompressed .wav files can be added." },
+    findmouse: { name: "Find My Mouse", cat: "Desktop", desc: "Dim the desktop and spotlight where the pointer is, so you can find it at a glance." },
+    performance: { name: "Performance", cat: "Monitor", desc: "Live CPU, memory, network and GPU activity graphs without opening another app." },
+    power: { name: "Power Plans", cat: "System", desc: "Switch what Windows optimises for — battery life, balanced or full performance.", tip: "Windows did not report any power plans on this machine? The tool tells you, instead of failing silently." },
+    dns: { name: "DNS Switcher", cat: "Network", desc: "Point a network adapter at a faster resolver, or go back to automatic." },
+    wifi: { name: "Wi-Fi", cat: "Network", desc: "Signal strength, link details and a sharing QR code for the connected network." },
+    bandwidth: { name: "Bandwidth Limiter", cat: "Network", desc: "Cap how much bandwidth one application can use." },
+    empty: { name: "Empty Folders", cat: "Disk", desc: "Find directories that contain nothing at all, then clear them out." },
+    duplicates: { name: "Duplicate Files", cat: "Disk", desc: "Find byte-identical files anywhere under a folder.", tip: "You can ignore files under a size you choose." },
+    screenshot: { name: "Quick Screenshot", cat: "Capture", isNew: true, desc: "Capture the screen and copy it to the clipboard, ready to paste." },
+    controller: { name: "Controller Tester", cat: "Devices", isNew: true, desc: "Live gamepad inputs, sticks and deadzones on one screen." },
+    latency: { name: "Keyboard Latency", cat: "Devices", isNew: true, desc: "Measure how long a keypress takes to reach the screen.", tip: "New in 1.8.1: the measuring area has a clean rounded frame with no dark corners." },
+    deadpixel: { name: "Dead Pixel Test", cat: "Display", isNew: true, desc: "Full-screen solid colours for checking a display." },
+    numpad: { name: "Virtual Numpad", cat: "Input", isNew: true, desc: "A floating keypad that types into the focused window." },
+    macropad: { name: "Macro Keyboard", cat: "Input", isNew: true, desc: "Custom floating buttons that type text or fire shortcuts." }
+  };
+  var toolBtns = Array.prototype.slice.call(document.querySelectorAll(".tool-btn"));
+  var toolCat = document.getElementById("toolCat");
+  var toolNew = document.getElementById("toolNew");
+  var toolName = document.getElementById("toolName");
+  var toolDesc = document.getElementById("toolDesc");
+  var toolWhere = document.getElementById("toolWhere");
+  var toolTip = document.getElementById("toolTip");
+  var toolDetail = document.getElementById("toolDetail");
+  function selectTool(id) {
+    var info = TOOL_INFO[id] || TOOL_INFO.timer;
+    toolBtns.forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.dataset.tool === id ? "true" : "false");
+    });
+    toolCat.textContent = info.cat;
+    toolNew.hidden = !info.isNew;
+    toolName.textContent = info.name;
+    toolDesc.textContent = info.desc;
+    toolWhere.textContent = "Tools → " + info.name;
+    if (info.tip) {
+      toolTip.innerHTML = "<b>Good to know:</b> " + info.tip;
+    } else {
+      toolTip.innerHTML = "<b>Good to know:</b> open it with Alt+7, or press Ctrl+K and type its name.";
+    }
+    toolDetail.style.animation = "none";
+    void toolDetail.offsetWidth;
+    toolDetail.style.animation = "pop .25s ease";
+  }
+  toolBtns.forEach(function (btn) { btn.addEventListener("click", function () { selectTool(btn.dataset.tool); }); });
+})();
+</script>
+</body>
+</html>
