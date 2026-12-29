@@ -2,7 +2,7 @@
 
 **Keyboard mapper, voice toolkit and desktop utilities for Windows 10/11 and Ubuntu Linux — a native Python/PySide6 desktop app.**
 
-Version **2.0.0** — formerly Amue KeyFlow, now with a calmer redesign, Image Compressor and Video Compressor.
+Version **2.0.1** — formerly Amue KeyFlow, now with a calmer redesign, Image Compressor and Video Compressor. Background tools are off by default until you turn them on from their tool pages.
 
 [**Download the latest installer**](https://github.com/amuejunankar/AmueKeyFlow/releases/latest) ·
 [Website](https://amuejunankar.github.io/AmueKeyFlow/) ·
@@ -128,7 +128,7 @@ import/export are all built in.
 ### From the executable
 
 Run `dist\Sidekick\Sidekick.exe` (after building, see below), or build the
-installer and run `installer\output\Sidekick-2.0.0-Setup.exe`.
+installer and run `installer\output\Sidekick-2.0.1-Setup.exe`.
 
 ### From source
 
@@ -139,9 +139,9 @@ python main.py
 
 ### On Ubuntu / Linux
 
-Use [Sidekick-2.0.0-Ubuntu-amd64.deb](https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.0/Sidekick-2.0.0-Ubuntu-amd64.deb)
+Use [Sidekick-2.0.1-Ubuntu-amd64.deb](https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.1/Sidekick-2.0.1-Ubuntu-amd64.deb)
 (Ubuntu 24.04 or newer, about 76 MB) or the portable
-[Sidekick-2.0.0-Linux-x86_64.tar.gz](https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.0/Sidekick-2.0.0-Linux-x86_64.tar.gz)
+[Sidekick-2.0.1-Linux-x86_64.tar.gz](https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.1/Sidekick-2.0.1-Linux-x86_64.tar.gz)
 (about 98 MB) from the
 [releases page](https://github.com/amuejunankar/AmueKeyFlow/releases), or run
 from source:
@@ -155,7 +155,7 @@ python3 main.py
 
 The `.deb` installs to `/opt/sidekick`, adds the `sidekick` command, a desktop
 entry and the app icon, and lists its system libraries as dependencies
-(`sudo apt install ./Sidekick-2.0.0-Ubuntu-amd64.deb`).
+(`sudo apt install ./Sidekick-2.0.1-Ubuntu-amd64.deb`).
 
 The app starts minimized only if you configured it to; otherwise the dashboard opens.
 Minimise to the tray with **Settings → Minimize to tray**; closing the window exits.
@@ -631,7 +631,7 @@ powershell -ExecutionPolicy Bypass -File build\build.ps1
 & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\amue_keyflow.iss
 ```
 
-Result: `installer\output\Sidekick-2.0.0-Setup.exe` (~50 MB; the audio engine adds
+Result: `installer\output\Sidekick-2.0.1-Setup.exe` (~50 MB; the audio engine adds
 about 12 MB). The script is compatible
 with Inno Setup 6.0.5 and newer and was compiled and install-tested here. The installer
 offers Start Menu and optional desktop shortcuts, an optional per-user startup entry,
@@ -647,7 +647,7 @@ Build outputs are not committed. After the two commands above you have:
 
 ```
 dist\Sidekick\Sidekick.exe                        portable build
-installer\output\Sidekick-2.0.0-Setup.exe          installer
+installer\output\Sidekick-2.0.1-Setup.exe          installer
 ```
 
 ### Build for Ubuntu / Linux
@@ -655,7 +655,7 @@ installer\output\Sidekick-2.0.0-Setup.exe          installer
 PyInstaller cannot cross-compile, so build the Linux files on Ubuntu (or let the
 **Ubuntu release** GitHub Actions workflow do it: copy `build/ubuntu-release.yml` to
 `.github/workflows/ubuntu-release.yml` in the GitHub repo (or paste it into a new
-workflow in the Actions tab), then run it or push a tag such as `v2.0.0`):
+workflow in the Actions tab), then run it or push a tag such as `v2.0.1`):
 
 ```bash
 bash build/build.sh
@@ -665,8 +665,8 @@ The script installs `requirements-dev.txt`, regenerates the icon, runs the tests
 with `build/amue_keyflow_linux.spec` and writes two release files:
 
 ```
-installer/output/Sidekick-2.0.0-Linux-x86_64.tar.gz   portable bundle (extract and run Sidekick)
-installer/output/Sidekick-2.0.0-Ubuntu-amd64.deb      Debian package (needs dpkg-deb)
+installer/output/Sidekick-2.0.1-Linux-x86_64.tar.gz   portable bundle (extract and run Sidekick)
+installer/output/Sidekick-2.0.1-Ubuntu-amd64.deb      Debian package (needs dpkg-deb)
 ```
 
 Build needs `python3-venv` and the Qt libraries (`libegl1`, `libxkbcommon-x11-0`,
@@ -778,7 +778,7 @@ protection. Physical key tests therefore need a human at the keyboard, as listed
 ## Ubuntu / Linux notes
 
 Sidekick builds and starts on Ubuntu 22.04 and newer (X11 and Wayland desktops with
-Qt 6 support). Linux packages are built from the same source as 2.0.0. What works and what does not:
+Qt 6 support). Linux packages are built from the same source as 2.0.1. What works and what does not:
 
 **Expected to work on Ubuntu**
 
