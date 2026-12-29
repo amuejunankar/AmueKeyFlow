@@ -66,18 +66,19 @@ import/export are all built in.
 - **Video Compressor** — lossless (CRF 0) or lossy H.264 MP4 output with a quality slider,
   optional resize, batch support and optional overwrite. It calls **ffmpeg**, found on
   `PATH` or through `SIDEKICK_FFMPEG`; install ffmpeg separately to use it.
-- **Works without opening the app** — while Sidekick runs in the tray: **Alt+Space**
-  opens a Spotlight popup (search Start Menu and Store apps such as Notepad and Calculator,
-  do maths like `12*8` or `20% of 50`, start a timer with `timer 5`, open tools, search the
-  web); **Print Screen** opens a small popup to pick **Region** or **Full screen** and copies
-  the screenshot to the clipboard with a short confirmation. The app switches off the
-  Windows Snipping Tool key so Print Screen belongs to Sidekick; one switch on the
-  Screenshot page hands the key back to Windows. A quick **mouse shake** or
-  **Ctrl+Alt+M** spotlights the pointer; the shake has Low, Medium and High sensitivity
-  and only counts moves inside one second; **right-click** a folder or file in Explorer for
-  *Clean empty folders with Sidekick* and *Find duplicate files with Sidekick*,
-  which opens the tool on that path (and a second launch hands the request to the running
-  instance).
+- **Works without opening the app** — background tools are **off by default** on a fresh
+  install. Turn one on from its tool page to use it while Sidekick runs in the tray:
+  **Alt+Space** opens a Spotlight popup (search Start Menu and Store apps such as Notepad
+  and Calculator, do maths like `12*8` or `20% of 50`, start a timer with `timer 5`, open
+  tools, search the web); **Print Screen** opens a small popup to pick **Region** or
+  **Full screen** and copies the screenshot to the clipboard with a short confirmation.
+  The Screenshot page has a separate switch to let Sidekick own Print Screen instead of
+  the Windows Snipping Tool. A quick **mouse shake** or **Ctrl+Alt+M** spotlights the
+  pointer; the shake has Low, Medium and High sensitivity and only counts moves inside one
+  second. Clipboard Manager also records only after you turn it on. **Right-click** a
+  folder or file in Explorer for *Clean empty folders with Sidekick* and *Find duplicate
+  files with Sidekick*, which opens the tool on that path (and a second launch hands the
+  request to the running instance).
 - **Native Windows window** — a real title bar with working minimise, maximise and close,
   remembered window size, and a caption bar that follows the active theme.
 - **Polished UI** — custom QSS theme, painted cards and chips, animated switches, bundled
@@ -276,14 +277,14 @@ record WAV files.
 ## Desktop tools
 
 The **Tools** page groups twenty-four utilities behind one sidebar entry, with a search
-box, shortcut badges and the open tool's name in the top bar. Nothing is installed
-and nothing runs until you open it.
+box, shortcut badges and the open tool's name in the top bar. Nothing is installed,
+and background tools stay off until you turn them on from their page.
 
 | Tool | What it does |
 |---|---|
 | Floating timer | Always-on-top countdown you can drag anywhere; click to pause. |
 | Soundboard | Your own `.wav` clips on reusable pads, played through `winsound` on Windows or `paplay`, `pw-play` or `aplay` on Linux. |
-| Find my mouse | Shake the mouse fast or press Ctrl+Alt+M (works anywhere) to spotlight the pointer; shake sensitivity (Low, Medium, High), style, duration and dimming are adjustable. Only moves inside one second count, so normal mouse use never triggers it. |
+| Find my mouse | Off by default; turn on **Enable Find My Mouse in the background**. Then shake the mouse fast or press Ctrl+Alt+M anywhere to spotlight the pointer; shake sensitivity (Low, Medium, High), style, duration and dimming are adjustable. Only moves inside one second count, so normal mouse use never triggers it. |
 | Performance | Live CPU, memory, network and GPU graphs, sampled once a second. On Linux CPU, memory and network come from `/proc`; the GPU graph is Windows-only. |
 | Power plans | Lists Windows power plans and switches between them. |
 | DNS switcher | One click for the system DNS, Cloudflare, Google, Quad9, OpenDNS or AdGuard; Windows asks for administrator approval once. |
@@ -293,14 +294,14 @@ and nothing runs until you open it.
 | Duplicate files | Matches files by size, then by hash, and can remove the extra copies; also in the Explorer right-click menu. |
 | Image compressor | Shrinks PNG, JPEG, WebP, BMP and TIFF images with lossless or lossy compression, optional output format and resize, and preview savings; batch folders. |
 | Video compressor | Shrinks videos to MP4 with lossless (CRF 0) or lossy H.264, optional resize, batch support and optional overwrite. Needs `ffmpeg` on `PATH` or `SIDEKICK_FFMPEG`. |
-| Quick screenshot | Press Print Screen anywhere and pick Region or Full screen; copied to the clipboard. Replaces the Windows Snipping Tool key by default; a switch on the page hands Print Screen back to Windows. |
+| Quick screenshot | Off by default; turn on **Enable Quick Screenshot shortcut in the background**. Then press Print Screen anywhere and pick Region or Full screen; copied to the clipboard. The **Replace the Windows Snipping Tool** switch is also off by default; turn it on to let Sidekick own Print Screen. |
 | Controller tester | Live gamepad sticks, buttons and deadzones. |
 | Keyboard latency | Measures how long a keypress takes to reach the screen. |
 | Dead pixel test | Full-screen solid colours for checking a display. |
 | Virtual numpad | A floating keypad that types into the focused window. |
 | Macro keyboard | Floating buttons that type text or fire shortcuts. |
-| App launcher | Spotlight popup on Alt+Space: Start Menu and Store apps, maths, timer, tools and web search, without opening the window. |
-| Clipboard manager | Records copied text and images in the background; click one to copy it back. |
+| App launcher | Off by default; turn on **Enable Spotlight shortcut in the background**. Then Alt+Space opens the Spotlight popup: Start Menu and Store apps, maths, timer, tools and web search, without opening the window. |
+| Clipboard manager | Off by default; turn on **Record copies in the background**. Then copied text and images are saved; click one to copy it back. |
 | Auto clicker | Repeats single or double clicks on a chosen interval; a key press stops it. |
 | System info | Windows edition, build, CPU, memory, graphics, display, network and battery. |
 | Network speed test | Download and upload speed against Cloudflare's test servers. |
@@ -316,13 +317,14 @@ saved Windows profile. GPU counters are read from Windows performance counters
 
 ### Global shortcuts
 
-These work in every app while Sidekick runs (including from the tray):
+These are off by default on a fresh install. Turn each one on from its tool page; after that
+they work in every app while Sidekick runs (including from the tray):
 
 | Shortcut | Action |
 |---|---|
-| Alt+Space (falls back to Ctrl+Space) | Spotlight popup: search apps, do maths (`2+2*5`, `sqrt(16)`, `20% of 50`), start a timer (`timer 5`, `timer 30s`), open tools, open a website or search the web |
-| Print Screen (falls back to Ctrl+Shift+S) | Screenshot popup: **Region** or **Full screen**; the capture goes to the clipboard with a short notice. At startup the app turns off the Windows Snipping Tool key (`HKCU\Control Panel\Keyboard\PrintScreenKeyForSnippingEnabled = 0`); the switch on the Screenshot page sets it back to `1`. If Print Screen still opens the Snipping Tool, sign out of Windows once |
-| Ctrl+Alt+M or a quick mouse shake | Find My Mouse: spotlight the pointer for a moment |
+| Alt+Space (falls back to Ctrl+Space) | Spotlight popup (App Launcher page switch): search apps, do maths (`2+2*5`, `sqrt(16)`, `20% of 50`), start a timer (`timer 5`, `timer 30s`), open tools, open a website or search the web |
+| Print Screen (falls back to Ctrl+Shift+S) | Screenshot popup (Quick Screenshot page switch): **Region** or **Full screen**; the capture goes to the clipboard with a short notice. If **Replace the Windows Snipping Tool** is also on, the app sets the Windows Print Screen key (`HKCU\Control Panel\Keyboard\PrintScreenKeyForSnippingEnabled = 0`) to Sidekick; when Quick Screenshot is off, it hands the key back to Windows. If Print Screen still opens the Snipping Tool, sign out of Windows once |
+| Ctrl+Alt+M or a quick mouse shake | Find My Mouse (Find My Mouse page switch): spotlight the pointer for a moment |
 
 The installer (and each frozen launch) writes per-user Explorer entries under
 `HKCU\Software\Classes` for folders, folder backgrounds and files:
@@ -597,7 +599,7 @@ amue-keyflow/
 │   ├── database/               database.py models.py migrations.py
 │   ├── services/               profiles, settings, startup, tray, activity, import/export
 │   └── resources/              Inter fonts, generated icon, icon licence
-├── tests/                      192 automated tests
+├── tests/                      196 automated tests
 ├── tools/                      make_icon.py, smoke_ui.py, engine_check.py
 ├── build/                      PyInstaller specs (Windows + Linux), version info, build.ps1, build.sh
 ├── packaging/linux/            .desktop entry for Ubuntu
@@ -699,7 +701,7 @@ for every variable, timestamping and the verification commands.
 
 ## Tests and verification status
 
-Automated (`python -m pytest -q`): **192 passed** — mapping resolution/suppression,
+Automated (`python -m pytest -q`): **196 passed** — mapping resolution/suppression,
 repeat policies, release/toggle/hold triggers, specific modifiers, emergency hotkey,
 conflict detection, profile lifecycle and persistence, settings persistence, migration
 version, import validation (malformed/oversized/duplicate/invalid outputs), export/import

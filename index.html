@@ -782,7 +782,7 @@
           <p>Settings puts startup, appearance, keyboard, shortcuts and diagnostics into tidy collapsible cards. Voice FX gathers listening, recording and presets on one page, with output routing and virtual-cable setup under Advanced audio settings. Command palette now jumps straight to Settings sections.</p>
         </article>
       </div>
-      <p class="footnote-line reveal">Everything from earlier releases is still here: low-level Windows remapping, per-app overrides, Profiles, Voice FX with 48 kHz WAV recording, Spotlight on Alt+Space, Print Screen capture, Find My Mouse anywhere, Explorer right-click tools, the built-in GitHub update checker, and all twenty-four tools. Text Expander, Volume Controller and Window Manager were removed in 1.9.2. Spotlight only opens Google in your browser when you pick a web search, and the mouse-shake watcher stays on this computer.</p>
+      <p class="footnote-line reveal">Everything from earlier releases is still here: low-level Windows remapping, per-app overrides, Profiles, Voice FX with 48 kHz WAV recording, Spotlight on Alt+Space, Print Screen capture, Find My Mouse anywhere, Explorer right-click tools, the built-in GitHub update checker, and all twenty-four tools. Text Expander, Volume Controller and Window Manager were removed in 1.9.2. Spotlight only opens Google in your browser when you pick a web search, and the mouse-shake watcher stays on this computer. Background tools are off on a fresh install: Spotlight, Quick Screenshot, Find My Mouse and Clipboard Manager stay quiet until you turn them on from their tool pages.</p>
     </div>
   </section>
 
@@ -962,7 +962,7 @@
       <div class="section-head reveal">
         <span class="eyebrow">Tools</span>
         <h2>Twenty-four desktop tools, and the best ones work from any app.</h2>
-        <p>Open Tools with Alt+6 or type Ctrl+K, or use the global shortcuts: Alt+Space for Spotlight, Print Screen for the screenshot popup, Ctrl+Alt+M or a mouse shake for Find My Mouse, and the Explorer right-click menu for folders. New in 2.0.0: Image Compressor and Video Compressor. Pick a tool to read what it does.</p>
+        <p>Open Tools with Alt+6 or type Ctrl+K. Background tools are off by default: turn one on in its page to use Alt+Space for Spotlight, Print Screen for the screenshot popup, Ctrl+Alt+M or a mouse shake for Find My Mouse, or background clipboard recording. Explorer right-click tools work for folders. New in 2.0.0: Image Compressor and Video Compressor. Pick a tool to read what it does.</p>
       </div>
       <div class="tools-grid">
         <div class="card tool-rail reveal">
@@ -1109,7 +1109,7 @@
         </details>
         <details>
           <summary>Do the Spotlight, screenshot and Find My Mouse shortcuts need the app open?</summary>
-          <p>No. They work in every app while Sidekick is running, including from the tray. Alt+Space opens Spotlight (apps, maths, timer, tools, web). Print Screen opens the screenshot popup with Region and Full screen. Ctrl+Alt+M or a quick mouse shake spotlights the pointer. Right-click a folder or file in Explorer for Clean empty folders and Find duplicate files: the tool opens on that path and starts scanning.</p>
+          <p>No, but each one is off by default. Turn on Enable Spotlight shortcut, Enable Quick Screenshot shortcut or Enable Find My Mouse in their tool pages first; then they work in every app while Sidekick is running, including from the tray. Alt+Space opens Spotlight (apps, maths, timer, tools, web). Print Screen opens the screenshot popup with Region and Full screen. Ctrl+Alt+M or a quick mouse shake spotlights the pointer. Right-click a folder or file in Explorer for Clean empty folders and Find duplicate files: the tool opens on that path and starts scanning.</p>
         </details>
         <details>
           <summary>Can I go back to my normal keyboard instantly?</summary>
@@ -1363,11 +1363,11 @@
 
   /* ---------- tools rail ---------- */
   var TOOL_INFO = {
-    launcher: { name: "App Launcher", cat: "Desktop", desc: "Press Alt+Space for the Spotlight popup: search apps (including Notepad and Calculator), do maths like 12*8 or 20% of 50, start a timer with timer 5, open tools or search the web.", tip: "Enter opens the first result; for maths, Enter copies the answer." },
-    screenshot: { name: "Quick Screenshot", cat: "Capture", desc: "Press Print Screen anywhere, pick Region or Full screen in a small popup, and the capture is copied to the clipboard with a short notice." },
-    findmouse: { name: "Find My Mouse", cat: "Desktop", desc: "Shake the mouse quickly or press Ctrl+Alt+M anywhere: the screen dims and a spotlight circles the pointer, then fades.", tip: "Choose Spotlight, Rings or Crosshair, the duration and the dimming here." },
+    launcher: { name: "App Launcher", cat: "Desktop", desc: "Off by default: turn on Enable Spotlight shortcut in the background to press Alt+Space for the Spotlight popup and search apps (including Notepad and Calculator), do maths like 12*8 or 20% of 50, start a timer with timer 5, open tools or search the web.", tip: "Enter opens the first result; for maths, Enter copies the answer." },
+    screenshot: { name: "Quick Screenshot", cat: "Capture", desc: "Off by default: turn on Enable Quick Screenshot shortcut in the background to press Print Screen anywhere, pick Region or Full screen in a small popup, and copy the capture to the clipboard with a short notice. The Print Screen replacement switch is also off by default." },
+    findmouse: { name: "Find My Mouse", cat: "Desktop", desc: "Off by default: turn on Enable Find My Mouse in the background, then shake the mouse quickly or press Ctrl+Alt+M anywhere. The screen dims and a spotlight circles the pointer, then fades.", tip: "Choose Spotlight, Rings or Crosshair, the duration and the dimming here." },
     timer: { name: "Floating Timer", cat: "Focus", desc: "A countdown that stays above other windows while you work. Start it from the page or pop out the floating timer.", tip: "Presets cover 1, 5, 10 and 25 minutes, or type any custom time." },
-    clipboard: { name: "Clipboard Manager", cat: "Desktop", desc: "Records copied text and images in the background while Sidekick runs, so you can copy any of them back with one click.", tip: "Text clips are kept between sessions; images stay until you close the app." },
+    clipboard: { name: "Clipboard Manager", cat: "Desktop", desc: "Off by default: turn on Record copies in the background so copied text and images are saved while Sidekick runs. Click any clip to copy it back.", tip: "Text clips are kept between sessions; images stay until you close the app." },
     soundboard: { name: "Soundboard", cat: "Audio", desc: "Play your own sound clips while you work, straight from a pad of buttons.", tip: "Only uncompressed .wav files can be added." },
     dns: { name: "DNS Switcher", cat: "Network", desc: "Point a network adapter at Cloudflare, Google, Quad9, OpenDNS or AdGuard, or go back to automatic.", tip: "Windows asks for administrator approval once when you apply a change." },
     wifi: { name: "Wi-Fi", cat: "Network", desc: "Signal strength, link details and a sharing QR code for the connected network." },
