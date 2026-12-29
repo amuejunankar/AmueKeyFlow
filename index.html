@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Amue KeyFlow — your keyboard, exactly the way you want it</title>
-<meta name="description" content="Amue KeyFlow is a native Windows keyboard remapper, macro runner and voice changer with twenty-two desktop tools for Windows and Ubuntu Linux. Built-in update checker, Lavender light palette, eleven hand-tuned themes, tray running, no account, no telemetry.">
+<title>Sidekick — your keyboard, exactly the way you want it</title>
+<meta name="description" content="Sidekick is a native Windows keyboard remapper, macro runner and voice changer with twenty-four desktop tools for Windows and Ubuntu Linux. Sidekick 2.0.0 brings a calm ivory and graphite redesign, Image and Video Compressor tools, eleven hand-tuned themes, tray running, no account and no telemetry.">
 <meta name="theme-color" content="#F1EADB" id="metaTheme">
 <link rel="icon" href="assets/app-icon.png">
 <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/fraunces-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-<meta property="og:title" content="Amue KeyFlow 1.9.2 — Print Screen fix, calmer Find My Mouse, cleaner Tools and Dashboard">
-<meta property="og:description" content="Remap keys, build macros, reshape your voice and get twenty-two desktop tools — now with a calmer mouse shake, Print Screen capture, an Alt+Space Spotlight popup and Explorer right-click tools. Runs on Windows 10/11 and Ubuntu Linux.">
+<meta property="og:title" content="Sidekick 2.0.0 — a calmer redesign, Image and Video Compressor">
+<meta property="og:description" content="Remap keys, build macros, reshape your voice and get twenty-four desktop tools — now with a calmer Sidekick redesign, Image Compressor and Video Compressor. Runs on Windows 10/11 and Ubuntu Linux.">
 <meta property="og:image" content="assets/dashboard.png">
 <meta property="og:type" content="website">
 <style>
@@ -360,8 +360,8 @@
   /* live preview mock */
   .preview-wrap { padding: 8px; border-radius: 22px; border: 1px solid var(--line-strong); background: var(--card); box-shadow: var(--shadow); }
   .preview {
-    --p-bg: #F6F5FC; --p-rail: #FBFAFE; --p-panel: #FFFFFF; --p-surface: #F4F2FB;
-    --p-text: #1C1930; --p-muted: #706C86; --p-accent: #6C4BD8; --p-accent2: #8B6CEB; --p-on: #FFFFFF;
+    --p-bg: #F6F4F0; --p-rail: #F6F4F0; --p-panel: #FFFDF9; --p-surface: #F1EEE9;
+    --p-text: #27242C; --p-muted: #6E6976; --p-accent: #6C4BD8; --p-accent2: #8B6CEB; --p-on: #FFFFFF;
     display: grid; grid-template-columns: 156px minmax(0, 1fr); overflow: hidden; border-radius: 14px;
     background: var(--p-bg); color: var(--p-text); min-height: 348px;
     transition: background .3s ease, color .3s ease;
@@ -643,7 +643,7 @@
   <div class="wrap nav">
     <a class="brand" href="#top">
       <img src="assets/app-icon.png" alt="" width="32" height="32">
-      Amue KeyFlow
+      Sidekick
     </a>
     <nav class="nav-links" aria-label="Sections">
       <a href="#new">What's new</a>
@@ -654,7 +654,7 @@
       <a href="#install">Install</a>
     </nav>
     <div class="nav-right">
-      <a class="ghost-link" href="https://github.com/amuejunankar/AmueKeyFlow" rel="noopener" aria-label="Amue KeyFlow on GitHub">
+      <a class="ghost-link" href="https://github.com/amuejunankar/AmueKeyFlow" rel="noopener" aria-label="Sidekick on GitHub">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
         GitHub
       </a>
@@ -662,7 +662,7 @@
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.3 4.3l1.6 1.6M18.1 18.1l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.3 19.7l1.6-1.6M18.1 5.9l1.6-1.6"/></svg>
         <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
       </button>
-      <a class="btn btn-primary" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v1.9.2/AmueKeyFlow-1.9.2-Setup.exe">Download</a>
+      <a class="btn btn-primary" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.0/Sidekick-2.0.0-Setup.exe">Download</a>
     </div>
   </div>
 </header>
@@ -673,20 +673,20 @@
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <span class="pill"><i aria-hidden="true"></i> Version 1.9.2 · Windows 10 &amp; 11 · Ubuntu Linux</span>
+          <span class="pill"><i aria-hidden="true"></i> Version 2.0.0 · Windows 10 &amp; 11 · Ubuntu Linux</span>
           <h1>Your keyboard,<br><span class="serif">exactly the way you want it.</span></h1>
           <p class="lead">
             Remap any key, chain shortcuts into macros, switch profiles per app, reshape your
-            microphone and reach twenty-two desktop tools — from one fast, native app for Windows
-            and Ubuntu Linux, with no account and no telemetry.
+            microphone and reach twenty-four desktop tools — now in a calmer Sidekick redesign
+            for Windows and Ubuntu Linux, with no account and no telemetry.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v1.9.2/AmueKeyFlow-1.9.2-Setup.exe">
+            <a class="btn btn-primary" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.0/Sidekick-2.0.0-Setup.exe">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
-              Download for Windows <small>· 44 MB</small>
+              Download for Windows <small>· 50 MB</small>
             </a>
-            <a class="btn btn-ghost" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v1.9.2/AmueKeyFlow-1.9.2-Ubuntu-amd64.deb">
-              Ubuntu .deb <small>· 67 MB</small>
+            <a class="btn btn-ghost" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.0/Sidekick-2.0.0-Ubuntu-amd64.deb">
+              Ubuntu .deb <small>· 76 MB</small>
             </a>
             <a class="btn btn-ghost" href="#features">See the features</a>
           </div>
@@ -700,24 +700,24 @@
         <div class="hero-visual">
           <span class="float-chip one" aria-hidden="true"><b>CAPS LOCK</b> → <b>HOME</b></span>
           <div class="shot-frame">
-            <img src="assets/dashboard.png" alt="Amue KeyFlow dashboard in the new soft Lavender palette" width="1360" height="860" fetchpriority="high">
+            <img src="assets/dashboard.png" alt="Sidekick dashboard in the calm new ivory theme" width="1360" height="860" fetchpriority="high">
           </div>
-          <span class="float-chip two" aria-hidden="true"><b>22</b> tools · <b>Ctrl K</b> to jump</span>
+          <span class="float-chip two" aria-hidden="true"><b>24</b> tools · <b>Ctrl K</b> to jump</span>
           <div class="shot-caption">
-            <span><strong>New in 1.9.2</strong> — Print Screen fix, calmer Find My Mouse, cleaner Tools</span>
-            <span>Lavender</span>
+            <span><strong>New in 2.0.0</strong> — Sidekick redesign, Image and Video Compressor</span>
+            <span>Ivory</span>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="ticker" aria-label="Amue KeyFlow at a glance">
+    <div class="ticker" aria-label="Sidekick at a glance">
       <div class="ticker-track">
         <ul>
           <li>Remap any key</li>
-          <li>25 desktop tools</li>
+          <li>24 desktop tools</li>
           <li>11 hand-tuned themes</li>
-          <li>Lavender light palette</li>
+          <li>Ivory light palette</li>
           <li>Voice FX</li>
           <li>Close to tray</li>
           <li>Works offline</li>
@@ -726,9 +726,9 @@
         </ul>
         <ul aria-hidden="true">
           <li>Remap any key</li>
-          <li>25 desktop tools</li>
+          <li>24 desktop tools</li>
           <li>11 hand-tuned themes</li>
-          <li>Lavender light palette</li>
+          <li>Ivory light palette</li>
           <li>Voice FX</li>
           <li>Close to tray</li>
           <li>Works offline</li>
@@ -742,7 +742,7 @@
   <div class="wrap stats-wrap">
     <div class="stats reveal">
       <div class="stat"><b>11</b><span>hand-tuned themes</span></div>
-      <div class="stat"><b>25</b><span>built-in desktop tools</span></div>
+      <div class="stat"><b>24</b><span>built-in desktop tools</span></div>
       <div class="stat"><b><em>6</em></b><span>accent colours</span></div>
       <div class="stat"><b>0</b><span>telemetry or accounts</span></div>
     </div>
@@ -752,37 +752,37 @@
   <section id="new">
     <div class="wrap">
       <div class="section-head reveal">
-        <span class="eyebrow">What's new in 1.9.2</span>
-        <h2>A calmer pointer and a cleaner Tools page.</h2>
-        <p>1.9.2 fixes Print Screen: the app now turns off the Windows Snipping Tool key, so Print Screen opens the Amue KeyFlow capture popup. A switch on the Screenshot page hands the key back to Windows. Find My Mouse is calmer: old mouse moves no longer add up, and a new Low, Medium or High setting decides how hard you shake. The Tools page has a search box, shortcut badges and the open tool's name in the top bar. The Dashboard keeps the useful cards and adds a Global shortcuts card. Text Expander, Volume Controller and Window Manager were removed, leaving twenty-two tools. The first Ubuntu Linux release files are attached to 1.9.2: the Ubuntu 24.04 .deb package (about 67 MB) and a portable .tar.gz (about 87 MB).</p>
+        <span class="eyebrow">What's new in 2.0.0</span>
+        <h2>A calmer Sidekick. And two new compressors.</h2>
+        <p>Sidekick 2.0.0 is the biggest visual change yet: a new name and logo, a calm ivory and graphite interface, Inter type everywhere and a clearer layout across Dashboard, Key Mapper, Key Tester, Voice FX, Profiles, Tools, Activity and Settings. Your existing profiles, mappings and settings are kept. Tools also gains an <b>Image Compressor</b> and a <b>Video Compressor</b>, each with lossless and lossy modes, batch support, optional resize and optional overwrite — twenty-four tools in all. The Video Compressor uses ffmpeg. Windows Setup and both Ubuntu Linux packages are attached to the 2.0.0 release.</p>
       </div>
       <div class="grid grid-4">
         <article class="card new-card reveal">
-          <span class="tag">Spotlight</span>
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></div>
-          <h3>Alt+Space, like Spotlight</h3>
-          <p>Search Start Menu apps and built-in Windows apps such as Notepad, Calculator and Settings. Type maths like <b>12*8</b>, <b>sqrt(16)</b> or <b>20% of 50</b> to see the answer and press Enter to copy it. Type <b>timer 5</b> to start a floating timer, or search the web.</p>
+          <span class="tag">New look</span>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 13.9 9l5.6 2-5.6 2L12 18.5 10.1 13 4.5 11l5.6-2L12 3.5Z"/><path d="M18.5 3.5v3M17 5h3M5.5 16.5v3M4 18h3"/></svg></div>
+          <h3>Sidekick, redesigned</h3>
+          <p>The old Amue KeyFlow is now <b>Sidekick</b>. One calm design system replaces the old mixes of boxes and glows: warm ivory in light mode, Graphite in the dark, Inter throughout, softer cards and clearer headings. The sidebar lists every page, including Key Tester and Activity.</p>
         </article>
         <article class="card new-card reveal">
-          <span class="tag">Screenshot</span>
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><circle cx="12" cy="13.5" r="3.2"/><path d="M8 7l1.5-2.5h5L16 7"/></svg></div>
-          <h3>Print Screen, then pick</h3>
-          <p>Press Print Screen in any app. A small popup offers <b>Region</b> or <b>Full screen</b>. Drag to select, release to copy. If the Windows Snipping Tool still takes Print Screen, Amue KeyFlow switches it off for you, and one switch on the Screenshot page gives the key back to Windows.</p>
+          <span class="tag">Video</span>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6.5" width="12" height="11" rx="2.5"/><path d="m15 10.5 6-3.5v10l-6-3.5"/></svg></div>
+          <h3>Video Compressor</h3>
+          <p>Shrink videos to MP4 with <b>lossless</b> (CRF 0) or <b>lossy</b> H.264 encoding, a quality slider, optional scale or max dimensions, batch support and optional overwrite. Compatible audio is copied in lossless mode; other tracks become high-bitrate AAC. It calls ffmpeg, so install ffmpeg and keep it on PATH, or point <code>SIDEKICK_FFMPEG</code> at it.</p>
         </article>
         <article class="card new-card reveal">
-          <span class="tag">Pointer</span>
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5 5 18l3.8-3.4 2.4 5.4 2.6-1.1-2.4-5.3H17L5 3.5Z"/><path d="M18.5 4.5c1.3 1.3 1.3 3.2 0 4.5M21 2c2.4 2.4 2.4 6.2 0 8.6" opacity=".55"/></svg></div>
-          <h3>Find My Mouse, anywhere</h3>
-          <p>Shake the mouse quickly left and right, or press Ctrl+Alt+M. The screen dims and a spotlight circles the pointer for a moment, then fades. Choose Spotlight, Rings or Crosshair, the duration and the dimming in the tool.</p>
+          <span class="tag">Images</span>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m4 16 4.5-4 3.5 3 2.5-2.5 5 4.5"/></svg></div>
+          <h3>Image Compressor</h3>
+          <p>Shrink PNG, JPEG, WebP, BMP and TIFF images with lossless or lossy compression. Preview the saving before writing, pick Auto, JPEG, WebP or PNG output, scale or fit to max dimensions, and batch a whole folder. A “_compressed” copy is saved unless overwrite is on.</p>
         </article>
         <article class="card new-card reveal">
-          <span class="tag">Explorer</span>
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5A2.5 2.5 0 0 1 6 5h3.4l2 2H18a2.5 2.5 0 0 1 2.5 2.5v7A2.5 2.5 0 0 1 18 19H6a2.5 2.5 0 0 1-2.5-2.5v-9Z"/><path d="M8.5 12.5h7M8.5 15.5h4.5"/></svg></div>
-          <h3>Right-click a folder or file</h3>
-          <p>Explorer gets <b>Clean empty folders with Amue KeyFlow</b>, <b>Find duplicate files with Amue KeyFlow</b> and <b>Find duplicate files here</b> for files. The tool opens on that path and starts scanning. DNS Switcher and Bandwidth Limiter ask Windows for administrator approval once when you apply a change.</p>
+          <span class="tag">Details</span>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18" cy="17" r="2.4"/></svg></div>
+          <h3>Cleaner Tools and Settings</h3>
+          <p>Settings puts startup, appearance, keyboard, shortcuts and diagnostics into tidy collapsible cards. Voice FX gathers listening, recording and presets on one page, with output routing and virtual-cable setup under Advanced audio settings. Command palette now jumps straight to Settings sections.</p>
         </article>
       </div>
-      <p class="footnote-line reveal">Everything from 1.9.0 is still here: Spotlight on Alt+Space, Print Screen capture, Find My Mouse anywhere, the Explorer right-click tools and DNS changes with approval. Everything from 1.8.2 is still here: the built-in update checker with the Dashboard card, in-app download and installer, the Lavender palette and all twenty-two tools. Text Expander, Volume Controller and Window Manager were removed in 1.9.2. The clipboard history now records copies in the background, and the Power Plans page shows its confirmation again. Spotlight only opens Google in your browser when you pick a web search, and the mouse-shake watcher stays on this computer.</p>
+      <p class="footnote-line reveal">Everything from earlier releases is still here: low-level Windows remapping, per-app overrides, Profiles, Voice FX with 48 kHz WAV recording, Spotlight on Alt+Space, Print Screen capture, Find My Mouse anywhere, Explorer right-click tools, the built-in GitHub update checker, and all twenty-four tools. Text Expander, Volume Controller and Window Manager were removed in 1.9.2. Spotlight only opens Google in your browser when you pick a web search, and the mouse-shake watcher stays on this computer.</p>
     </div>
   </section>
 
@@ -798,7 +798,7 @@
         <div>
           <div class="themes reveal" role="group" aria-label="Themes">
             <button class="theme-tile" type="button" data-theme-id="graphite" aria-pressed="false" style="--t-bg:#131314;--t-a:#1E1F20;--t-b:#282A2C;--t-c:#8B6CEB"><span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta"><b>Graphite</b><em>Dark</em></span></button>
-            <button class="theme-tile is-on" type="button" data-theme-id="daylight" aria-pressed="true" style="--t-bg:#F6F5FC;--t-a:#FFFFFF;--t-b:#F4F2FB;--t-c:#6C4BD8"><span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta"><b>Lavender</b><em>Light</em></span></button>
+            <button class="theme-tile is-on" type="button" data-theme-id="daylight" aria-pressed="true" style="--t-bg:#F6F4F0;--t-a:#FFFDF9;--t-b:#F1EEE9;--t-c:#6C4BD8"><span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta"><b>Ivory</b><em>Light</em></span></button>
             <button class="theme-tile" type="button" data-theme-id="midnight" aria-pressed="false" style="--t-bg:#0F1424;--t-a:#151B2E;--t-b:#1F273D;--t-c:#8B6CEB"><span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta"><b>Midnight</b><em>Dark</em></span></button>
             <button class="theme-tile" type="button" data-theme-id="nord" aria-pressed="false" style="--t-bg:#222831;--t-a:#293039;--t-b:#313945;--t-c:#81A1C1"><span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta"><b>Nord</b><em>Dark</em></span></button>
             <button class="theme-tile" type="button" data-theme-id="sand" aria-pressed="false" style="--t-bg:#F1EADB;--t-a:#FBF7EC;--t-b:#F5EEDF;--t-c:#B45309"><span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta"><b>Sand</b><em>Light</em></span></button>
@@ -824,13 +824,13 @@
           <div class="preview-wrap">
             <div class="preview" id="preview" aria-live="polite" aria-label="Theme preview">
               <div class="pv-rail" aria-hidden="true">
-                <div class="pv-brand"><span class="pv-logo">A</span> Amue KeyFlow</div>
+                <div class="pv-brand"><span class="pv-logo">S</span> Sidekick</div>
                 <div class="pv-nav is-on"><i></i>Dashboard</div>
                 <div class="pv-nav"><i></i>Key Mapper</div>
                 <div class="pv-nav"><i></i>Profiles</div>
                 <div class="pv-nav"><i></i>Voice FX</div>
                 <div class="pv-nav"><i></i>Tools</div>
-                <div class="pv-foot">Version 1.9.2</div>
+                <div class="pv-foot">Version 2.0.0</div>
               </div>
               <div class="pv-main" aria-hidden="true">
                 <div class="pv-head">
@@ -851,7 +851,7 @@
             </div>
           </div>
           <div class="preview-meta">
-            <span><i aria-hidden="true"></i><b id="previewLabel">Lavender · Light · Violet accent</b></span>
+            <span><i aria-hidden="true"></i><b id="previewLabel">Ivory · Light · Violet accent</b></span>
             <button class="btn btn-ghost" id="siteThemeBtn" type="button" style="min-height:38px;padding:0 14px;font-size:12.5px">Try this page in Graphite</button>
           </div>
         </div>
@@ -872,7 +872,7 @@
           <ul class="check-list">
             <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span><b>Any trigger.</b> Press, release, hold or latch.</span></li>
             <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span><b>Any output.</b> A key, a shortcut, typed text, a Windows action or a macro with waits.</span></li>
-            <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span><b>One keystroke away.</b> Ctrl+K lists every page, tool and action. Alt+7 opens Tools.</span></li>
+            <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span><b>One keystroke away.</b> Ctrl+K lists every page, tool and action. Alt+6 opens Tools.</span></li>
             <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span><b>Per-app layers.</b> Add a few extra keys only while one program is in front.</span></li>
           </ul>
         </div>
@@ -961,47 +961,49 @@
     <div class="wrap">
       <div class="section-head reveal">
         <span class="eyebrow">Tools</span>
-        <h2>Twenty-two desktop tools, and the best ones work from any app.</h2>
-        <p>Open Tools with Alt+7 or type Ctrl+K, or use the global shortcuts: Alt+Space for Spotlight, Print Screen for the screenshot popup, Ctrl+Alt+M or a mouse shake for Find My Mouse, and the Explorer right-click menu for folders. Pick a tool to read what it does.</p>
+        <h2>Twenty-four desktop tools, and the best ones work from any app.</h2>
+        <p>Open Tools with Alt+6 or type Ctrl+K, or use the global shortcuts: Alt+Space for Spotlight, Print Screen for the screenshot popup, Ctrl+Alt+M or a mouse shake for Find My Mouse, and the Explorer right-click menu for folders. New in 2.0.0: Image Compressor and Video Compressor. Pick a tool to read what it does.</p>
       </div>
       <div class="tools-grid">
         <div class="card tool-rail reveal">
           <div class="rail-title">Tools</div>
           <div class="tool-list" role="group" aria-label="Desktop tools">
-            <button class="tool-btn" type="button" data-tool="timer" aria-pressed="true"><span class="tool-no">01</span>Floating Timer</button>
-            <button class="tool-btn" type="button" data-tool="soundboard" aria-pressed="false"><span class="tool-no">02</span>Soundboard</button>
+            <button class="tool-btn" type="button" data-tool="launcher" aria-pressed="false"><span class="tool-no">01</span>App Launcher</button>
+            <button class="tool-btn" type="button" data-tool="screenshot" aria-pressed="false"><span class="tool-no">02</span>Quick Screenshot</button>
             <button class="tool-btn" type="button" data-tool="findmouse" aria-pressed="false"><span class="tool-no">03</span>Find My Mouse</button>
-            <button class="tool-btn" type="button" data-tool="performance" aria-pressed="false"><span class="tool-no">04</span>Performance</button>
-            <button class="tool-btn" type="button" data-tool="power" aria-pressed="false"><span class="tool-no">05</span>Power Plans</button>
-            <button class="tool-btn" type="button" data-tool="dns" aria-pressed="false"><span class="tool-no">06</span>DNS Switcher</button>
-            <button class="tool-btn" type="button" data-tool="wifi" aria-pressed="false"><span class="tool-no">07</span>Wi-Fi</button>
-            <button class="tool-btn" type="button" data-tool="bandwidth" aria-pressed="false"><span class="tool-no">08</span>Bandwidth Limiter</button>
-            <button class="tool-btn" type="button" data-tool="empty" aria-pressed="false"><span class="tool-no">09</span>Empty Folders</button>
-            <button class="tool-btn" type="button" data-tool="duplicates" aria-pressed="false"><span class="tool-no">10</span>Duplicate Files</button>
-            <button class="tool-btn" type="button" data-tool="screenshot" aria-pressed="false"><span class="tool-no">11</span>Quick Screenshot<span class="new">New</span></button>
-            <button class="tool-btn" type="button" data-tool="controller" aria-pressed="false"><span class="tool-no">12</span>Controller Tester<span class="new">New</span></button>
-            <button class="tool-btn" type="button" data-tool="latency" aria-pressed="false"><span class="tool-no">13</span>Keyboard Latency<span class="new">New</span></button>
-            <button class="tool-btn" type="button" data-tool="deadpixel" aria-pressed="false"><span class="tool-no">14</span>Dead Pixel Test<span class="new">New</span></button>
-            <button class="tool-btn" type="button" data-tool="numpad" aria-pressed="false"><span class="tool-no">15</span>Virtual Numpad<span class="new">New</span></button>
-            <button class="tool-btn" type="button" data-tool="macropad" aria-pressed="false"><span class="tool-no">16</span>Macro Keyboard<span class="new">New</span></button>
-            <button class="tool-btn" type="button" data-tool="launcher" aria-pressed="false"><span class="tool-no">17</span>App Launcher<span class="new">New</span></button>
-            <button class="tool-btn" type="button" data-tool="clipboard" aria-pressed="false"><span class="tool-no">18</span>Clipboard Manager<span class="new">New</span></button>
-            <button class="tool-btn" type="button" data-tool="autoclicker" aria-pressed="false"><span class="tool-no">19</span>Auto Clicker<span class="new">New</span></button>
-            <button class="tool-btn" type="button" data-tool="systeminfo" aria-pressed="false"><span class="tool-no">20</span>System Info<span class="new">New</span></button>
-            <button class="tool-btn" type="button" data-tool="speedtest" aria-pressed="false"><span class="tool-no">21</span>Network Speed Test<span class="new">New</span></button>
-            <button class="tool-btn" type="button" data-tool="focus" aria-pressed="false"><span class="tool-no">22</span>Focus Mode<span class="new">New</span></button>
+            <button class="tool-btn" type="button" data-tool="timer" aria-pressed="true"><span class="tool-no">04</span>Floating Timer</button>
+            <button class="tool-btn" type="button" data-tool="clipboard" aria-pressed="false"><span class="tool-no">05</span>Clipboard Manager</button>
+            <button class="tool-btn" type="button" data-tool="soundboard" aria-pressed="false"><span class="tool-no">06</span>Soundboard</button>
+            <button class="tool-btn" type="button" data-tool="dns" aria-pressed="false"><span class="tool-no">07</span>DNS Switcher</button>
+            <button class="tool-btn" type="button" data-tool="wifi" aria-pressed="false"><span class="tool-no">08</span>Wi-Fi</button>
+            <button class="tool-btn" type="button" data-tool="bandwidth" aria-pressed="false"><span class="tool-no">09</span>Bandwidth Limiter</button>
+            <button class="tool-btn" type="button" data-tool="speedtest" aria-pressed="false"><span class="tool-no">10</span>Network Speed Test</button>
+            <button class="tool-btn" type="button" data-tool="performance" aria-pressed="false"><span class="tool-no">11</span>Performance</button>
+            <button class="tool-btn" type="button" data-tool="systeminfo" aria-pressed="false"><span class="tool-no">12</span>System Info</button>
+            <button class="tool-btn" type="button" data-tool="empty" aria-pressed="false"><span class="tool-no">13</span>Empty Folders</button>
+            <button class="tool-btn" type="button" data-tool="duplicates" aria-pressed="false"><span class="tool-no">14</span>Duplicate Files</button>
+            <button class="tool-btn" type="button" data-tool="imagecompress" aria-pressed="false"><span class="tool-no">15</span>Image Compressor<span class="new">New</span></button>
+            <button class="tool-btn" type="button" data-tool="videocompress" aria-pressed="false"><span class="tool-no">16</span>Video Compressor<span class="new">New</span></button>
+            <button class="tool-btn" type="button" data-tool="power" aria-pressed="false"><span class="tool-no">17</span>Power Plans</button>
+            <button class="tool-btn" type="button" data-tool="focus" aria-pressed="false"><span class="tool-no">18</span>Focus Mode</button>
+            <button class="tool-btn" type="button" data-tool="controller" aria-pressed="false"><span class="tool-no">19</span>Controller Tester</button>
+            <button class="tool-btn" type="button" data-tool="latency" aria-pressed="false"><span class="tool-no">20</span>Keyboard Latency</button>
+            <button class="tool-btn" type="button" data-tool="deadpixel" aria-pressed="false"><span class="tool-no">21</span>Dead Pixel Test</button>
+            <button class="tool-btn" type="button" data-tool="numpad" aria-pressed="false"><span class="tool-no">22</span>Virtual Numpad</button>
+            <button class="tool-btn" type="button" data-tool="macropad" aria-pressed="false"><span class="tool-no">23</span>Macro Keyboard</button>
+            <button class="tool-btn" type="button" data-tool="autoclicker" aria-pressed="false"><span class="tool-no">24</span>Auto Clicker</button>
           </div>
         </div>
         <div class="card tool-detail reveal" id="toolDetail" aria-live="polite">
           <div class="tool-tags">
             <span class="tag" id="toolCat">Focus</span>
-            <span class="tag" id="toolNew" hidden>New in 1.8.1</span>
+            <span class="tag" id="toolNew" hidden>New in 2.0.0</span>
           </div>
           <h3 id="toolName">Floating Timer</h3>
           <p class="tool-desc" id="toolDesc">A countdown that stays above other windows while you work. Start it from the page or pop out the floating timer.</p>
           <div class="tool-facts">
             <div><span>Where</span><b id="toolWhere">Tools → Floating Timer</b></div>
-            <div><span>Open it</span><b>Alt+7, or Ctrl+K and type the name</b></div>
+            <div><span>Open it</span><b>Alt+6, or Ctrl+K and type the name</b></div>
           </div>
           <p class="tool-tip">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5.9 1.2.9 2V17h5.2v-1.1c0-.8.3-1.5.9-2A6 6 0 0 0 12 3Z"/><path d="M9.5 20.5h5"/></svg>
@@ -1017,18 +1019,20 @@
     <div class="wrap">
       <div class="section-head reveal">
         <span class="eyebrow">Screens</span>
-        <h2>Quiet, dense, and built for a keyboard.</h2>
-        <p>Lavender shows the new soft palette; Graphite shows the dark side. Both ship in 1.9.0 — try Ocean, Plum or Blush and they change everything, not just the background.</p>
+        <h2>Quiet, calm, and built for a keyboard.</h2>
+        <p>Ivory is the calm new default; Graphite shows the dark side. Both ship in 2.0.0 — try Ocean, Plum or Blush and they change everything, not just the background.</p>
       </div>
       <div class="gallery">
-        <figure class="reveal"><img src="assets/dashboard.png" alt="Dashboard in the Lavender theme with status banner, quick cards and actions" loading="lazy" width="1360" height="860"><figcaption><b>Dashboard</b><span>Lavender · light</span></figcaption></figure>
-        <figure class="reveal"><img src="assets/dashboard-update.png" alt="Dashboard with the update card showing a new version ready to download" loading="lazy" width="1360" height="860"><figcaption><b>Dashboard</b><span>Update ready to download</span></figcaption></figure>
-        <figure class="reveal"><img src="assets/tools-dark.png" alt="Tools page in the Graphite theme with the new card grid" loading="lazy" width="1360" height="860"><figcaption><b>Tools</b><span>Graphite · card grid</span></figcaption></figure>
-        <figure class="reveal"><img src="assets/mapping-editor.png" alt="New mapping editor with trigger recording and output options" loading="lazy" width="928" height="792"><figcaption><b>Mapping editor</b><span>Record, pick or script</span></figcaption></figure>
-        <figure class="reveal"><img src="assets/key-tester.png" alt="Key tester with a live keyboard diagram in the Lavender theme" loading="lazy" width="1360" height="860"><figcaption><b>Key Tester</b><span>See every key Windows sends</span></figcaption></figure>
-        <figure class="reveal"><img src="assets/voice-fx.png" alt="Voice FX page with preset tiles, sliders and live status in the Lavender theme" loading="lazy" width="1360" height="860"><figcaption><b>Voice FX</b><span>Presets, levels, recording</span></figcaption></figure>
-        <figure class="reveal"><img src="assets/settings.png" alt="Settings page with eleven live theme previews" loading="lazy" width="1360" height="860"><figcaption><b>Settings</b><span>Eleven live theme previews</span></figcaption></figure>
-        <figure class="reveal"><img src="assets/tools.png" alt="Tools page in the Lavender theme with twenty-two utilities" loading="lazy" width="1360" height="860"><figcaption><b>Tools</b><span>Lavender · twenty-two utilities</span></figcaption></figure>
+        <figure class="reveal"><img src="assets/dashboard.png" alt="Sidekick dashboard in the calm Ivory light theme with engine status, recent mappings and pinned tools" loading="lazy" width="1360" height="860"><figcaption><b>Dashboard</b><span>Ivory · light</span></figcaption></figure>
+        <figure class="reveal"><img src="assets/mapper.png" alt="Key Mapper with live shortcut rows in the Ivory theme" loading="lazy" width="1360" height="860"><figcaption><b>Key Mapper</b><span>Ivory · mappings</span></figcaption></figure>
+        <figure class="reveal"><img src="assets/tools.png" alt="Tools page in the Ivory theme showing the card grid with twenty-four utilities" loading="lazy" width="1366" height="768"><figcaption><b>Tools</b><span>Ivory · twenty-four tools</span></figcaption></figure>
+        <figure class="reveal"><img src="assets/video-compressor.png" alt="Video Compressor page with lossless and lossy modes, quality slider and resize options" loading="lazy" width="1366" height="768"><figcaption><b>Video Compressor</b><span>Lossless or lossy</span></figcaption></figure>
+        <figure class="reveal"><img src="assets/voice-fx.png" alt="Voice FX page with live listening, recording and presets" loading="lazy" width="1360" height="860"><figcaption><b>Voice FX</b><span>Presets, levels, recording</span></figcaption></figure>
+        <figure class="reveal"><img src="assets/key-tester.png" alt="Key Tester with the live keyboard diagram in the Ivory theme" loading="lazy" width="1360" height="860"><figcaption><b>Key Tester</b><span>See every key Windows sends</span></figcaption></figure>
+        <figure class="reveal"><img src="assets/mapping-editor.png" alt="New mapping editor with trigger recording and output options" loading="lazy" width="912" height="792"><figcaption><b>Mapping editor</b><span>Record, pick or script</span></figcaption></figure>
+        <figure class="reveal"><img src="assets/settings.png" alt="Settings page with General and the eleven live theme previews" loading="lazy" width="1366" height="768"><figcaption><b>Settings</b><span>Themes, shortcuts, diagnostics</span></figcaption></figure>
+        <figure class="reveal"><img src="assets/tools-dark.png" alt="Tools page in the Graphite dark theme" loading="lazy" width="1360" height="860"><figcaption><b>Tools</b><span>Graphite · dark</span></figcaption></figure>
+        <figure class="reveal"><img src="assets/dark-mapper.png" alt="Key Mapper in the Graphite dark theme" loading="lazy" width="1360" height="860"><figcaption><b>Key Mapper</b><span>Graphite · dark</span></figcaption></figure>
         <figure class="reveal"><img src="assets/dashboard-dark.png" alt="Dashboard in the Graphite dark theme" loading="lazy" width="1360" height="860"><figcaption><b>Dashboard</b><span>Graphite · dark</span></figcaption></figure>
       </div>
     </div>
@@ -1045,7 +1049,7 @@
       <div class="install-grid">
         <div class="steps reveal">
           <div class="step">
-            <div><h3>Download the installer</h3><p>Grab <a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v1.9.2/AmueKeyFlow-1.9.2-Setup.exe" style="color:var(--violet);font-weight:600">AmueKeyFlow-1.9.2-Setup.exe</a> (about 44 MB) for Windows from the release. On Ubuntu 24.04 (64-bit), get <a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v1.9.2/AmueKeyFlow-1.9.2-Ubuntu-amd64.deb" style="color:var(--violet);font-weight:600">AmueKeyFlow-1.9.2-Ubuntu-amd64.deb</a> (about 67 MB) or the portable <a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v1.9.2/AmueKeyFlow-1.9.2-Linux-x86_64.tar.gz" style="color:var(--violet);font-weight:600">.tar.gz</a> (about 87 MB), then run <code>sudo apt install ./AmueKeyFlow-1.9.2-Ubuntu-amd64.deb</code>. The Ubuntu build starts with the dashboard, profiles, themes, settings and cross-platform tools; key remapping, global shortcuts and the Windows-only tools stay off. Already have Amue KeyFlow? Open Settings → Updates and press Check now, or use the update card on the Dashboard.</p></div>
+            <div><h3>Download the installer</h3><p>Grab <a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.0/Sidekick-2.0.0-Setup.exe" style="color:var(--violet);font-weight:600">Sidekick-2.0.0-Setup.exe</a> (about 50 MB) for Windows from the release. On Ubuntu 24.04 (64-bit), get <a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.0/Sidekick-2.0.0-Ubuntu-amd64.deb" style="color:var(--violet);font-weight:600">Sidekick-2.0.0-Ubuntu-amd64.deb</a> (about 76 MB) or the portable <a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.0/Sidekick-2.0.0-Linux-x86_64.tar.gz" style="color:var(--violet);font-weight:600">.tar.gz</a> (about 98 MB), then run <code>sudo apt install ./Sidekick-2.0.0-Ubuntu-amd64.deb</code>. The Ubuntu build starts with the dashboard, profiles, themes, settings and cross-platform tools; key remapping, global shortcuts and the Windows-only tools stay off. Already have Sidekick? Open Settings → Updates and press Check now, or use the update card on the Dashboard.</p></div>
           </div>
           <div class="step">
             <div><h3>Run it</h3><p>It installs to <code>%LOCALAPPDATA%\Programs\AmueKeyFlow</code> and offers Start Menu and optional desktop shortcuts.</p></div>
@@ -1089,19 +1093,23 @@
         </details>
         <details>
           <summary>How do other apps hear the Voice FX?</summary>
-          <p>Install VB-Cable (free), pick <b>CABLE Input</b> as the output in Voice FX, then <b>CABLE Output</b> as the microphone in Discord, Zoom or your game. Amue KeyFlow detects the cable but never installs drivers.</p>
+          <p>Install VB-Cable (free), pick <b>CABLE Input</b> as the output in Voice FX, then <b>CABLE Output</b> as the microphone in Discord, Zoom or your game. Sidekick detects the cable but never installs drivers.</p>
         </details>
         <details>
           <summary>Does anything leave my computer?</summary>
           <p>No accounts and no telemetry. Settings and mappings live in a local SQLite file, recordings in your AppData folder, and crash reports are written next to the log only so you can attach one to a bug report. The update check contacts GitHub once at startup to read the latest version number; Settings → Updates turns it off. The Network Speed Test talks to Cloudflare only when you press Run Test. Spotlight and the mouse-shake watcher run on your computer; a web search opens Google in your browser only when you pick that result.</p>
         </details>
         <details open>
-          <summary>How do I update Amue KeyFlow?</summary>
+          <summary>How does the Video Compressor work?</summary>
+          <p>It calls <b>ffmpeg</b> to encode to MP4 (H.264). Lossless mode encodes with CRF 0 (every pixel kept); lossy mode uses the quality slider and AAC audio. You can also scale by percent or fit inside a maximum width and height, process a whole folder, and optionally overwrite the source. Install ffmpeg and put it on PATH, or set <code>SIDEKICK_FFMPEG</code> to its full path. The Image Compressor and all other tools work without ffmpeg.</p>
+        </details>
+        <details open>
+          <summary>How do I update Sidekick?</summary>
           <p>When a newer version is on GitHub, the Dashboard shows an update card with a <b>Download update</b> button. It saves the new installer to your Downloads folder and then offers <b>Run installer</b>; Setup closes the app for a moment and keeps your mappings, profiles and settings. You can also open <b>Settings → Updates</b> and press <b>Check now</b>, use <b>Check for updates</b> in the tray menu, or download the latest installer from this page. The automatic check can be switched off in Settings → Updates.</p>
         </details>
         <details>
           <summary>Do the Spotlight, screenshot and Find My Mouse shortcuts need the app open?</summary>
-          <p>No. They work in every app while Amue KeyFlow is running, including from the tray. Alt+Space opens Spotlight (apps, maths, timer, tools, web). Print Screen opens the screenshot popup with Region and Full screen. Ctrl+Alt+M or a quick mouse shake spotlights the pointer. Right-click a folder or file in Explorer for Clean empty folders and Find duplicate files: the tool opens on that path and starts scanning.</p>
+          <p>No. They work in every app while Sidekick is running, including from the tray. Alt+Space opens Spotlight (apps, maths, timer, tools, web). Print Screen opens the screenshot popup with Region and Full screen. Ctrl+Alt+M or a quick mouse shake spotlights the pointer. Right-click a folder or file in Explorer for Clean empty folders and Find duplicate files: the tool opens on that path and starts scanning.</p>
         </details>
         <details>
           <summary>Can I go back to my normal keyboard instantly?</summary>
@@ -1119,11 +1127,11 @@
         <p>Free to use, and yours to keep. Windows 10 &amp; 11 and Ubuntu Linux, 64-bit.</p>
       </div>
       <div class="cta-actions">
-        <a class="btn btn-primary" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v1.9.2/AmueKeyFlow-1.9.2-Setup.exe">
-          Download 1.9.2 <small>· 44 MB</small>
+        <a class="btn btn-primary" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.0/Sidekick-2.0.0-Setup.exe">
+          Download 2.0.0 <small>· 50 MB</small>
         </a>
-        <a class="btn btn-ghost" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v1.9.2/AmueKeyFlow-1.9.2-Ubuntu-amd64.deb">
-          Ubuntu .deb <small>· 67 MB</small>
+        <a class="btn btn-ghost" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.0/Sidekick-2.0.0-Ubuntu-amd64.deb">
+          Ubuntu .deb <small>· 76 MB</small>
         </a>
       </div>
     </div>
@@ -1132,7 +1140,7 @@
 
 <footer>
   <div class="wrap foot">
-    <a class="brand" href="#top"><img src="assets/app-icon.png" alt="" width="24" height="24" style="width:24px;height:24px"> Amue KeyFlow</a>
+    <a class="brand" href="#top"><img src="assets/app-icon.png" alt="" width="24" height="24" style="width:24px;height:24px"> Sidekick</a>
     <div class="foot-links">
       <a href="https://github.com/amuejunankar/AmueKeyFlow" rel="noopener">GitHub</a>
       <a href="https://github.com/amuejunankar/AmueKeyFlow/releases" rel="noopener">Releases</a>
@@ -1182,7 +1190,7 @@
     var dark = mode === "ink";
     toggle.setAttribute("aria-pressed", dark ? "true" : "false");
     metaTheme.setAttribute("content", dark ? "#131314" : "#F1EADB");
-    siteThemeBtn.textContent = dark ? "Try this page in Lavender" : "Try this page in Graphite";
+    siteThemeBtn.textContent = dark ? "Try this page in Ivory" : "Try this page in Graphite";
     if (save) { try { localStorage.setItem("kf-site-look", dark ? "ink" : "paper"); } catch (e) {} }
     if (currentTheme === "system") renderPreview();
   }
@@ -1196,7 +1204,7 @@
   /* ---------- theme studio ---------- */
   var THEMES = {
     graphite: { label: "Graphite", kind: "Dark", bg: "#111018", rail: "#14121E", panel: "#191724", surface: "#211E31", text: "#EDEBF7", muted: "#A09CB8" },
-    daylight: { label: "Lavender", kind: "Light", bg: "#F6F5FC", rail: "#FBFAFE", panel: "#FFFFFF", surface: "#F4F2FB", text: "#1C1930", muted: "#706C86" },
+    daylight: { label: "Ivory", kind: "Light", bg: "#F6F4F0", rail: "#F6F4F0", panel: "#FFFDF9", surface: "#F1EEE9", text: "#27242C", muted: "#6E6976" },
     midnight: { label: "Midnight", kind: "Dark", bg: "#0F1424", rail: "#12182A", panel: "#151B2E", surface: "#1F273D", text: "#E9EEFF", muted: "#95A0C0" },
     nord: { label: "Nord", kind: "Dark", bg: "#222831", rail: "#262D36", panel: "#293039", surface: "#313945", text: "#EDF0F5", muted: "#A6B0C0" },
     sand: { label: "Sand", kind: "Light", bg: "#F1EADB", rail: "#F1EADB", panel: "#FBF7EC", surface: "#F5EEDF", text: "#2F2B24", muted: "#665E51" },
@@ -1355,28 +1363,30 @@
 
   /* ---------- tools rail ---------- */
   var TOOL_INFO = {
+    launcher: { name: "App Launcher", cat: "Desktop", desc: "Press Alt+Space for the Spotlight popup: search apps (including Notepad and Calculator), do maths like 12*8 or 20% of 50, start a timer with timer 5, open tools or search the web.", tip: "Enter opens the first result; for maths, Enter copies the answer." },
+    screenshot: { name: "Quick Screenshot", cat: "Capture", desc: "Press Print Screen anywhere, pick Region or Full screen in a small popup, and the capture is copied to the clipboard with a short notice." },
+    findmouse: { name: "Find My Mouse", cat: "Desktop", desc: "Shake the mouse quickly or press Ctrl+Alt+M anywhere: the screen dims and a spotlight circles the pointer, then fades.", tip: "Choose Spotlight, Rings or Crosshair, the duration and the dimming here." },
     timer: { name: "Floating Timer", cat: "Focus", desc: "A countdown that stays above other windows while you work. Start it from the page or pop out the floating timer.", tip: "Presets cover 1, 5, 10 and 25 minutes, or type any custom time." },
+    clipboard: { name: "Clipboard Manager", cat: "Desktop", desc: "Records copied text and images in the background while Sidekick runs, so you can copy any of them back with one click.", tip: "Text clips are kept between sessions; images stay until you close the app." },
     soundboard: { name: "Soundboard", cat: "Audio", desc: "Play your own sound clips while you work, straight from a pad of buttons.", tip: "Only uncompressed .wav files can be added." },
-    findmouse: { name: "Find My Mouse", cat: "Desktop", isNew: true, desc: "Shake the mouse quickly or press Ctrl+Alt+M anywhere: the screen dims and a spotlight circles the pointer, then fades.", tip: "Choose Spotlight, Rings or Crosshair, the duration and the dimming here." },
-    performance: { name: "Performance", cat: "Monitor", desc: "Live CPU, memory, network and GPU activity graphs without opening another app." },
-    power: { name: "Power Plans", cat: "System", desc: "Switch what Windows optimises for — battery life, balanced or full performance.", tip: "Windows did not report any power plans on this machine? The tool tells you, instead of failing silently." },
     dns: { name: "DNS Switcher", cat: "Network", desc: "Point a network adapter at Cloudflare, Google, Quad9, OpenDNS or AdGuard, or go back to automatic.", tip: "Windows asks for administrator approval once when you apply a change." },
     wifi: { name: "Wi-Fi", cat: "Network", desc: "Signal strength, link details and a sharing QR code for the connected network." },
     bandwidth: { name: "Bandwidth Limiter", cat: "Network", desc: "Cap how much bandwidth one application can use." },
-    empty: { name: "Empty Folders", cat: "Disk", isNew: true, desc: "Find directories that contain nothing at all, then clear them out. Also in the Explorer right-click menu for any folder.", tip: "Right-click a folder in Explorer → Clean empty folders with Amue KeyFlow." },
-    duplicates: { name: "Duplicate Files", cat: "Disk", isNew: true, desc: "Find byte-identical files anywhere under a folder, and remove the extra copies. Also in the Explorer right-click menu for folders and files.", tip: "Right-click a folder or file in Explorer → Find duplicate files with Amue KeyFlow." },
-    screenshot: { name: "Quick Screenshot", cat: "Capture", isNew: true, desc: "Press Print Screen anywhere, pick Region or Full screen in a small popup, and the capture is copied to the clipboard with a short notice." },
-    controller: { name: "Controller Tester", cat: "Devices", isNew: true, desc: "Live gamepad inputs, sticks and deadzones on one screen." },
-    latency: { name: "Keyboard Latency", cat: "Devices", isNew: true, desc: "Measure how long a keypress takes to reach the screen.", tip: "New in 1.8.1: the measuring area has a clean rounded frame with no dark corners." },
-    deadpixel: { name: "Dead Pixel Test", cat: "Display", isNew: true, desc: "Full-screen solid colours for checking a display." },
-    numpad: { name: "Virtual Numpad", cat: "Input", isNew: true, desc: "A floating keypad that types into the focused window." },
-    macropad: { name: "Macro Keyboard", cat: "Input", isNew: true, desc: "Custom floating buttons that type text or fire shortcuts." },
-    launcher: { name: "App Launcher", cat: "Desktop", isNew: true, desc: "Press Alt+Space for the Spotlight popup: search apps (including Notepad and Calculator), do maths like 12*8 or 20% of 50, start a timer with timer 5, open tools or search the web.", tip: "Enter opens the first result; for maths, Enter copies the answer." },
-    clipboard: { name: "Clipboard Manager", cat: "Desktop", isNew: true, desc: "Records copied text and images in the background while Amue KeyFlow runs, so you can copy any of them back with one click.", tip: "Text clips are kept between sessions; images stay until you close the app." },
-    autoclicker: { name: "Auto Clicker", cat: "Automation", isNew: true, desc: "Repeats single or double clicks at the pointer on an interval you choose, and can stop when you press a key." },
-    systeminfo: { name: "System Info", cat: "System", isNew: true, desc: "Windows edition, build, CPU, memory, graphics, display, network addresses and battery on four tabs." },
-    speedtest: { name: "Network Speed Test", cat: "Network", isNew: true, desc: "Measures download and upload speed against Cloudflare's test servers, with a live gauge.", tip: "Download uses up to 25 MB and upload about 8 MB of data." },
-    focus: { name: "Focus Mode", cat: "Focus", isNew: true, desc: "Blocks distracting apps for 15 minutes up to two hours: they are closed again if they reopen during the session.", tip: "Save your work in those apps before you start. You can stop a session at any time." }
+    speedtest: { name: "Network Speed Test", cat: "Network", desc: "Measures download and upload speed against Cloudflare's test servers, with a live gauge.", tip: "Download uses up to 25 MB and upload about 8 MB of data." },
+    performance: { name: "Performance", cat: "Monitor", desc: "Live CPU, memory, network and GPU activity graphs without opening another app." },
+    systeminfo: { name: "System Info", cat: "System", desc: "Windows edition, build, CPU, memory, graphics, display, network addresses and battery on four tabs." },
+    empty: { name: "Empty Folders", cat: "Disk", desc: "Find directories that contain nothing at all, then clear them out. Also in the Explorer right-click menu for any folder.", tip: "Right-click a folder in Explorer → Clean empty folders with Sidekick." },
+    duplicates: { name: "Duplicate Files", cat: "Disk", desc: "Find byte-identical files anywhere under a folder, and remove the extra copies. Also in the Explorer right-click menu for folders and files.", tip: "Right-click a folder or file in Explorer → Find duplicate files with Sidekick." },
+    imagecompress: { name: "Image Compressor", cat: "Files", isNew: true, desc: "Shrink images in batches with lossless or lossy compression, optional format and resize, and a preview before writing.", tip: "Lossless keeps full quality; lossy lets you pick JPEG, WebP or PNG output and a quality level." },
+    videocompress: { name: "Video Compressor", cat: "Video", isNew: true, desc: "Compress videos to MP4 with lossless or lossy H.264 encoding, optional resize, batch support and optional overwrite.", tip: "Uses ffmpeg. If ffmpeg is not found, the page tells you to add it to PATH or set SIDEKICK_FFMPEG." },
+    power: { name: "Power Plans", cat: "System", desc: "Switch what Windows optimises for — battery life, balanced or full performance.", tip: "Windows did not report any power plans on this machine? The tool tells you, instead of failing silently." },
+    focus: { name: "Focus Mode", cat: "Focus", desc: "Blocks distracting apps for 15 minutes up to two hours: they are closed again if they reopen during the session.", tip: "Save your work in those apps before you start. You can stop a session at any time." },
+    controller: { name: "Controller Tester", cat: "Devices", desc: "Live gamepad inputs, sticks and deadzones on one screen." },
+    latency: { name: "Keyboard Latency", cat: "Devices", desc: "Measure how long a keypress takes to reach the screen." },
+    deadpixel: { name: "Dead Pixel Test", cat: "Display", desc: "Full-screen solid colours for checking a display." },
+    numpad: { name: "Virtual Numpad", cat: "Input", desc: "A floating keypad that types into the focused window." },
+    macropad: { name: "Macro Keyboard", cat: "Input", desc: "Custom floating buttons that type text or fire shortcuts." },
+    autoclicker: { name: "Auto Clicker", cat: "Automation", desc: "Repeats single or double clicks at the pointer on an interval you choose, and can stop when you press a key." }
   };
   var toolBtns = Array.prototype.slice.call(document.querySelectorAll(".tool-btn"));
   var toolCat = document.getElementById("toolCat");
@@ -1399,7 +1409,7 @@
     if (info.tip) {
       toolTip.innerHTML = "<b>Good to know:</b> " + info.tip;
     } else {
-      toolTip.innerHTML = "<b>Good to know:</b> open it with Alt+7, or press Ctrl+K and type its name.";
+      toolTip.innerHTML = "<b>Good to know:</b> open it with Alt+6, or press Ctrl+K and type its name.";
     }
     toolDetail.style.animation = "none";
     void toolDetail.offsetWidth;

@@ -1,12 +1,14 @@
-# AMUE KEYFLOW
+# SIDEKICK
 
-**Keyboard mapper & shortcut automation for Windows 10/11 and Ubuntu Linux — a native Python/PySide6 desktop app.**
+**Keyboard mapper, voice toolkit and desktop utilities for Windows 10/11 and Ubuntu Linux — a native Python/PySide6 desktop app.**
+
+Version **2.0.0** — formerly Amue KeyFlow, now with a calmer redesign, Image Compressor and Video Compressor.
 
 [**Download the latest installer**](https://github.com/amuejunankar/AmueKeyFlow/releases/latest) ·
 [Website](https://amuejunankar.github.io/AmueKeyFlow/) ·
 [All releases](https://github.com/amuejunankar/AmueKeyFlow/releases)
 
-On Windows, Amue KeyFlow intercepts physical keys with a low-level keyboard hook, lets
+On Windows, Sidekick intercepts physical keys with a low-level keyboard hook, lets
 you build mappings entirely through the GUI, and replays the result with `SendInput`.
 On Ubuntu/Linux the app starts with its dashboard, profiles, themes, settings and
 the cross-platform tools; key interception, global shortcuts and the Windows-only
@@ -16,7 +18,7 @@ There are **no hardcoded mappings**. Every mapping is created, edited, enabled,
 disabled and deleted by you. Profiles, activity logging, startup integration and
 import/export are all built in.
 
-![Amue KeyFlow](app/resources/icons/amue_keyflow.png)
+![Sidekick](app/resources/icons/sidekick.png)
 
 ## Screens
 
@@ -52,28 +54,34 @@ import/export are all built in.
 - **Safety first** — emergency disable hotkey (`CTRL + ALT + SHIFT + F12`), pause, full
   engine stop, hook watchdog with automatic recovery, key-state cleanup, and automatic
   database backups.
-- **Twenty-two desktop tools** — a floating timer, soundboard, find-my-mouse spotlight,
+- **Twenty-four desktop tools** — a floating timer, soundboard, find-my-mouse spotlight,
   live performance graphs, power-plan, DNS and Wi-Fi tools, a bandwidth limiter, disk
-  cleaners, screenshot, controller tester, keyboard latency, dead pixel test, numpad and
-  macro keyboard, plus an app launcher, clipboard manager, auto clicker, system info,
-  network speed test and focus mode. All of them live on one searchable Tools page and
-  need no extra download.
-- **Works without opening the app** — while Amue KeyFlow runs in the tray: **Alt+Space**
+  cleaners, an Image Compressor, a Video Compressor, screenshot, controller tester,
+  keyboard latency, dead pixel test, numpad and macro keyboard, plus an app launcher,
+  clipboard manager, auto clicker, system info, network speed test and focus mode. All
+  of them live on one searchable Tools page.
+- **Image Compressor** — lossless or lossy batch compression for PNG, JPEG, WebP, BMP and
+  TIFF with a preview before writing, format choice and optional resize. Needs no extra
+  tools.
+- **Video Compressor** — lossless (CRF 0) or lossy H.264 MP4 output with a quality slider,
+  optional resize, batch support and optional overwrite. It calls **ffmpeg**, found on
+  `PATH` or through `SIDEKICK_FFMPEG`; install ffmpeg separately to use it.
+- **Works without opening the app** — while Sidekick runs in the tray: **Alt+Space**
   opens a Spotlight popup (search Start Menu and Store apps such as Notepad and Calculator,
   do maths like `12*8` or `20% of 50`, start a timer with `timer 5`, open tools, search the
   web); **Print Screen** opens a small popup to pick **Region** or **Full screen** and copies
   the screenshot to the clipboard with a short confirmation. The app switches off the
-  Windows Snipping Tool key so Print Screen belongs to KeyFlow; one switch on the
+  Windows Snipping Tool key so Print Screen belongs to Sidekick; one switch on the
   Screenshot page hands the key back to Windows. A quick **mouse shake** or
   **Ctrl+Alt+M** spotlights the pointer; the shake has Low, Medium and High sensitivity
   and only counts moves inside one second; **right-click** a folder or file in Explorer for
-  *Clean empty folders with Amue KeyFlow* and *Find duplicate files with Amue KeyFlow*,
+  *Clean empty folders with Sidekick* and *Find duplicate files with Sidekick*,
   which opens the tool on that path (and a second launch hands the request to the running
   instance).
 - **Native Windows window** — a real title bar with working minimise, maximise and close,
   remembered window size, and a caption bar that follows the active theme.
 - **Polished UI** — custom QSS theme, painted cards and chips, animated switches, bundled
-  Inter body and Plus Jakarta Sans display type, **eleven themes** with live previews (Graphite, Daylight,
+  Inter body and Plus Jakarta Sans display type, **eleven themes** with live previews (Graphite, Ivory,
   Midnight, Ocean, Carbon, Forest, Plum, Nord, Sand, Mint, Blush) plus follow-Windows, and
   six accent colours.
 - **Navigation built for speed** — a grouped sidebar that collapses to an icon rail, a
@@ -106,7 +114,8 @@ import/export are all built in.
 |---|---|
 | OS | Windows 10 or Windows 11 (64-bit); Ubuntu 24.04 or newer (64-bit) for the released `.deb` (build from source on Ubuntu 22.04 or newer) |
 | Runtime for source | Python 3.11+ (developed and built with 3.11.9) |
-| Dependencies | `PySide6`, `numpy`, `sounddevice`, `pedalboard` (see `requirements.txt`) |
+| Dependencies | `PySide6`, `numpy`, `sounddevice`, `pedalboard`, `Pillow` (see `requirements.txt`) |
+| Optional | `ffmpeg` on `PATH` (or `SIDEKICK_FFMPEG`) for the Video Compressor |
 | Windows build | PyInstaller 6.6+ and Inno Setup 6 |
 | Ubuntu build | PyInstaller 6.6+, `dpkg-deb` (for the `.deb` file) |
 | End users | nothing — the EXE is self-contained; on Ubuntu the `.deb` lists its libraries |
@@ -117,8 +126,8 @@ import/export are all built in.
 
 ### From the executable
 
-Run `dist\AmueKeyFlow\AmueKeyFlow.exe` (after building, see below), or build the
-installer and run `installer\output\AmueKeyFlow-1.9.2-Setup.exe`.
+Run `dist\Sidekick\Sidekick.exe` (after building, see below), or build the
+installer and run `installer\output\Sidekick-2.0.0-Setup.exe`.
 
 ### From source
 
@@ -129,10 +138,10 @@ python main.py
 
 ### On Ubuntu / Linux
 
-Use [AmueKeyFlow-1.9.2-Ubuntu-amd64.deb](https://github.com/amuejunankar/AmueKeyFlow/releases/download/v1.9.2/AmueKeyFlow-1.9.2-Ubuntu-amd64.deb)
-(Ubuntu 24.04 or newer, about 67 MB) or the portable
-[AmueKeyFlow-1.9.2-Linux-x86_64.tar.gz](https://github.com/amuejunankar/AmueKeyFlow/releases/download/v1.9.2/AmueKeyFlow-1.9.2-Linux-x86_64.tar.gz)
-(about 87 MB) from the
+Use [Sidekick-2.0.0-Ubuntu-amd64.deb](https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.0/Sidekick-2.0.0-Ubuntu-amd64.deb)
+(Ubuntu 24.04 or newer, about 76 MB) or the portable
+[Sidekick-2.0.0-Linux-x86_64.tar.gz](https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.0/Sidekick-2.0.0-Linux-x86_64.tar.gz)
+(about 98 MB) from the
 [releases page](https://github.com/amuejunankar/AmueKeyFlow/releases), or run
 from source:
 
@@ -143,9 +152,9 @@ pip install -r requirements.txt
 python3 main.py
 ```
 
-The `.deb` installs to `/opt/amuekeyflow`, adds the `amuekeyflow` command, a desktop
+The `.deb` installs to `/opt/sidekick`, adds the `sidekick` command, a desktop
 entry and the app icon, and lists its system libraries as dependencies
-(`sudo apt install ./AmueKeyFlow-1.9.2-Ubuntu-amd64.deb`).
+(`sudo apt install ./Sidekick-2.0.0-Ubuntu-amd64.deb`).
 
 The app starts minimized only if you configured it to; otherwise the dashboard opens.
 Minimise to the tray with **Settings → Minimize to tray**; closing the window exits.
@@ -241,8 +250,8 @@ model, which this app does not include.
 **Other apps (Discord, Zoom, games) need a virtual microphone.** Windows gives applications
 the audio of a *device*; a normal program cannot insert itself as one. Install
 [VB-Cable](https://vb-audio.com/Cable/) (free, needs a reboot), choose **CABLE Input** as
-the output in Amue KeyFlow, then choose **CABLE Output** as the microphone in the other
-app. Amue KeyFlow detects the cable, never installs drivers itself (the installer needs
+the output in Sidekick, then choose **CABLE Output** as the microphone in the other
+app. Sidekick detects the cable, never installs drivers itself (the installer needs
 no administrator rights), and works without it: you can still monitor in headphones and
 record WAV files.
 
@@ -266,7 +275,7 @@ record WAV files.
 
 ## Desktop tools
 
-The **Tools** page groups twenty-two utilities behind one sidebar entry, with a search
+The **Tools** page groups twenty-four utilities behind one sidebar entry, with a search
 box, shortcut badges and the open tool's name in the top bar. Nothing is installed
 and nothing runs until you open it.
 
@@ -282,6 +291,8 @@ and nothing runs until you open it.
 | Bandwidth limiter | Throttles one executable with a Windows QoS policy; Windows asks for administrator approval once. |
 | Empty folders | Scans a folder tree and deletes the empty directories it finds; also in the Explorer right-click menu. |
 | Duplicate files | Matches files by size, then by hash, and can remove the extra copies; also in the Explorer right-click menu. |
+| Image compressor | Shrinks PNG, JPEG, WebP, BMP and TIFF images with lossless or lossy compression, optional output format and resize, and preview savings; batch folders. |
+| Video compressor | Shrinks videos to MP4 with lossless (CRF 0) or lossy H.264, optional resize, batch support and optional overwrite. Needs `ffmpeg` on `PATH` or `SIDEKICK_FFMPEG`. |
 | Quick screenshot | Press Print Screen anywhere and pick Region or Full screen; copied to the clipboard. Replaces the Windows Snipping Tool key by default; a switch on the page hands Print Screen back to Windows. |
 | Controller tester | Live gamepad sticks, buttons and deadzones. |
 | Keyboard latency | Measures how long a keypress takes to reach the screen. |
@@ -305,7 +316,7 @@ saved Windows profile. GPU counters are read from Windows performance counters
 
 ### Global shortcuts
 
-These work in every app while Amue KeyFlow runs (including from the tray):
+These work in every app while Sidekick runs (including from the tray):
 
 | Shortcut | Action |
 |---|---|
@@ -316,12 +327,12 @@ These work in every app while Amue KeyFlow runs (including from the tray):
 The installer (and each frozen launch) writes per-user Explorer entries under
 `HKCU\Software\Classes` for folders, folder backgrounds and files:
 
-* Clean empty folders with Amue KeyFlow
-* Find duplicate files with Amue KeyFlow
+* Clean empty folders with Sidekick
+* Find duplicate files with Sidekick
 * Find duplicate files here (for a file; scans its folder)
 
-Each entry runs `AmueKeyFlow.exe --tool <empty|duplicates> --path "<path>"`. If Amue
-KeyFlow is already running, the second process sends the request over a local socket
+Each entry runs `Sidekick.exe --tool <empty|duplicates> --path "<path>"`. If Sidekick
+is already running, the second process sends the request over a local socket
 (`AmueKeyFlow-control`) and exits, so the tool opens in the existing window and starts
 scanning that path. The uninstaller removes these entries.
 
@@ -343,7 +354,7 @@ the foreground (for example a *Browsing* profile for `chrome.exe`).
 
 1. **Profiles → app-rules icon** on a profile (the small window button next to the other
    profile actions).
-2. The app you were using just before switching to Amue KeyFlow is **preselected** — click
+2. The app you were using just before switching to Sidekick is **preselected** — click
    **Add app**. You can also pick another running app from the list or type an `.exe` name.
 3. Repeat for any other apps; remove a rule with its trash button.
 
@@ -352,7 +363,7 @@ Details:
 - A rule stores only the executable name (`chrome.exe`); nothing is read from the app.
 - One executable belongs to exactly one profile — adding it elsewhere is rejected with the
   owning profile named.
-- Apps without a rule leave the current profile alone; Amue KeyFlow never switches back to
+- Apps without a rule leave the current profile alone; Sidekick never switches back to
   a “default” on its own.
 - Switching is skipped while a dialog (editor, recorder, settings) is open, so it can never
   interrupt what you are doing.
@@ -392,7 +403,8 @@ How it behaves:
 ## Startup and tray
 
 - **Start with Windows** writes `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`
-  with `"…\AmueKeyFlow.exe" --autostart`. It is off by default, verified after writing,
+  (value name `AmueKeyFlow` for upgrade compatibility) with `"…\Sidekick.exe" --autostart`.
+  It is off by default, verified after writing,
   and updated in place instead of creating duplicates.
 - **Start minimized to tray** applies to both manual launches and the autostart entry.
 - Tray icon colour reflects state: green (active), amber (paused/disabled), red
@@ -450,7 +462,7 @@ The page only shows the options most people change:
 window always exits), log mapping activity. **Caffeine** (keep the screen awake) is on the dashboard and in the
 tray menu rather than in Settings.
 
-**Appearance** — eleven themes with clickable live previews (Graphite, Daylight, Midnight,
+**Appearance** — eleven themes with clickable live previews (Graphite, Ivory, Midnight,
 Ocean, Carbon, Forest, Plum, Nord, Sand, Mint, Blush) or follow-Windows, six accent colours
 (violet, blue, cyan, magenta, amber, rose), applied immediately and persisted.
 
@@ -470,7 +482,7 @@ Exports are versioned JSON:
 
 ```json
 {
-  "app": "Amue KeyFlow",
+  "app": "Sidekick",
   "schema": "amue-keyflow-config",
   "version": 1,
   "exported_at": "2026-01-01T12:00:00+00:00",
@@ -585,7 +597,7 @@ amue-keyflow/
 │   ├── database/               database.py models.py migrations.py
 │   ├── services/               profiles, settings, startup, tray, activity, import/export
 │   └── resources/              Inter fonts, generated icon, icon licence
-├── tests/                      161 automated tests
+├── tests/                      192 automated tests
 ├── tools/                      make_icon.py, smoke_ui.py, engine_check.py
 ├── build/                      PyInstaller specs (Windows + Linux), version info, build.ps1, build.sh
 ├── packaging/linux/            .desktop entry for Ubuntu
@@ -604,7 +616,7 @@ python -m pytest -q
 python -m PyInstaller --noconfirm --clean build/amue_keyflow.spec
 ```
 
-Output: `dist\AmueKeyFlow\AmueKeyFlow.exe` (windowed, custom icon, bundled fonts and
+Output: `dist\Sidekick\Sidekick.exe` (windowed, custom icon, bundled fonts and
 resources, no console window). Or simply:
 
 ```powershell
@@ -617,14 +629,14 @@ powershell -ExecutionPolicy Bypass -File build\build.ps1
 & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\amue_keyflow.iss
 ```
 
-Result: `installer\output\AmueKeyFlow-1.9.2-Setup.exe` (~44 MB; the audio engine adds
+Result: `installer\output\Sidekick-2.0.0-Setup.exe` (~50 MB; the audio engine adds
 about 12 MB). The script is compatible
 with Inno Setup 6.0.5 and newer and was compiled and install-tested here. The installer
 offers Start Menu and optional desktop shortcuts, an optional per-user startup entry,
 and an option to launch the app after installation. See `installer/README.md`.
 
 The installer always uses the per-user location
-`%LOCALAPPDATA%\Programs\AmueKeyFlow` (no administrator rights), so a newer version
+`%LOCALAPPDATA%\Programs\Sidekick` (no administrator rights), so a newer version
 replaces the installed one in place. An older copy at `C:\Program Files\AmueKeyFlow`
 from an earlier elevated install is removed first, and `%APPDATA%\AmueKeyFlow` — profiles,
 mappings, app rules and settings — is never touched by an install or uninstall.
@@ -632,8 +644,8 @@ mappings, app rules and settings — is never touched by an install or uninstall
 Build outputs are not committed. After the two commands above you have:
 
 ```
-dist\AmueKeyFlow\AmueKeyFlow.exe                     portable build
-installer\output\AmueKeyFlow-1.9.2-Setup.exe        installer
+dist\Sidekick\Sidekick.exe                        portable build
+installer\output\Sidekick-2.0.0-Setup.exe          installer
 ```
 
 ### Build for Ubuntu / Linux
@@ -641,7 +653,7 @@ installer\output\AmueKeyFlow-1.9.2-Setup.exe        installer
 PyInstaller cannot cross-compile, so build the Linux files on Ubuntu (or let the
 **Ubuntu release** GitHub Actions workflow do it: copy `build/ubuntu-release.yml` to
 `.github/workflows/ubuntu-release.yml` in the GitHub repo (or paste it into a new
-workflow in the Actions tab), then run it or push a tag such as `v1.9.2`):
+workflow in the Actions tab), then run it or push a tag such as `v2.0.0`):
 
 ```bash
 bash build/build.sh
@@ -651,8 +663,8 @@ The script installs `requirements-dev.txt`, regenerates the icon, runs the tests
 with `build/amue_keyflow_linux.spec` and writes two release files:
 
 ```
-installer/output/AmueKeyFlow-1.9.2-Linux-x86_64.tar.gz   portable bundle (extract and run AmueKeyFlow)
-installer/output/AmueKeyFlow-1.9.2-Ubuntu-amd64.deb      Debian package (needs dpkg-deb)
+installer/output/Sidekick-2.0.0-Linux-x86_64.tar.gz   portable bundle (extract and run Sidekick)
+installer/output/Sidekick-2.0.0-Ubuntu-amd64.deb      Debian package (needs dpkg-deb)
 ```
 
 Build needs `python3-venv` and the Qt libraries (`libegl1`, `libxkbcommon-x11-0`,
@@ -673,7 +685,7 @@ powershell -ExecutionPolicy Bypass -File build\build.ps1 -Installer
 ```
 
 Set `KEYFLOW_SIGN_THUMBPRINT` instead to sign with a certificate already installed in
-`Cert:\CurrentUser\My`. The build signs and verifies `AmueKeyFlow.exe`, then passes the
+`Cert:\CurrentUser\My`. The build signs and verifies `Sidekick.exe`, then passes the
 sign tool to ISCC, so Setup, its uninstaller and Setup's temporary self-copies are all
 signed inside the compile — signing the Setup file afterwards by hand would leave those
 copies unsigned. A `.pfx` that does not exist, a thumbprint that is not installed or a
@@ -687,7 +699,7 @@ for every variable, timestamping and the verification commands.
 
 ## Tests and verification status
 
-Automated (`python -m pytest -q`): **161 passed** — mapping resolution/suppression,
+Automated (`python -m pytest -q`): **192 passed** — mapping resolution/suppression,
 repeat policies, release/toggle/hold triggers, specific modifiers, emergency hotkey,
 conflict detection, profile lifecycle and persistence, settings persistence, migration
 version, import validation (malformed/oversized/duplicate/invalid outputs), export/import
@@ -697,7 +709,9 @@ recording, per-app override layering and scoping (an override beats the profile 
 app and nowhere else), the version 2 → 3 database migration, override import/export, and the
     guarantee that audio devices are never re-enumerated under a live stream (which used to abort
     it and silence recordings), plus the Tools suite (QR Reed-Solomon and format bits, Wi-Fi
-    escaping, empty/duplicate file scanning and deletion, size formatting, soundboard library).
+    escaping, empty/duplicate file scanning and deletion, size formatting, soundboard library,
+    image compression, and video compression commands, lossless/lossy modes, batching and real
+    ffmpeg encoding when available).
 
 UI smoke test (`python tools/smoke_ui.py`): builds the controller, every page, the editor,
 dark/light themes and exports for all screens; rendered screenshots were inspected and
@@ -738,11 +752,11 @@ protection. Physical key tests therefore need a human at the keyboard, as listed
 
 - **Elevated windows** — a non-elevated hook does not see input destined for
   administrator windows (UIPI), and `SendInput` from a medium-integrity process is blocked
-  from injecting into elevated processes. Run Amue KeyFlow as administrator if you need
+  from injecting into elevated processes. Run Sidekick as administrator if you need
   coverage there; the app reports injection failures instead of failing silently.
 - **Secure sequences** — `Ctrl+Alt+Del`, the secure desktop, UAC prompts and some
   anti-cheat/protected applications cannot be intercepted or injected by user-mode
-  software. Amue KeyFlow never attempts to bypass Windows security.
+  software. Sidekick never attempts to bypass Windows security.
 - **Keys Windows does not deliver** — some vendor keys, laptop `Fn` combinations and
   media keys handled by firmware never reach the hook. `F13`–`F24` only work if your
   keyboard or OS actually emits them.
@@ -761,8 +775,8 @@ protection. Physical key tests therefore need a human at the keyboard, as listed
 
 ## Ubuntu / Linux notes
 
-Amue KeyFlow builds and starts on Ubuntu 22.04 and newer (X11 and Wayland desktops with
-Qt 6 support). The first Linux release is **1.9.2**. What works and what does not:
+Sidekick builds and starts on Ubuntu 22.04 and newer (X11 and Wayland desktops with
+Qt 6 support). Linux packages are built from the same source as 2.0.0. What works and what does not:
 
 **Expected to work on Ubuntu**
 
@@ -771,8 +785,9 @@ Qt 6 support). The first Linux release is **1.9.2**. What works and what does no
 - Tools that use Qt, files or the network: Floating Timer, Find My Mouse spotlight (the
   shake and the button on the page), Soundboard (`paplay`, `pw-play` or `aplay`),
   Performance (CPU, memory and network from `/proc`; no GPU graph), Empty Folders,
-  Duplicate Files, Quick Screenshot (the page buttons), Dead Pixel Test, Virtual Numpad,
-  Macro Keyboard, App Launcher, Clipboard Manager, System Info, Network Speed Test.
+  Duplicate Files, Image Compressor, Video Compressor (when `ffmpeg` is installed), Quick
+  Screenshot (the page buttons), Dead Pixel Test, Virtual Numpad, Macro Keyboard, App
+  Launcher, Clipboard Manager, System Info, Network Speed Test.
 - Start with Linux: writes `~/.config/autostart/amue-keyflow.desktop` (XDG autostart).
 - Data lives in `~/.amue-keyflow/` (`AMUE_KEYFLOW_DATA_DIR` overrides it).
 
@@ -799,7 +814,7 @@ on the releases page.
 |---|---|
 | Status is "Engine stopped" | Settings → Keyboard engine on, or Settings → Resume engine. Check the log for hook errors. |
 | Mapping exists but nothing happens | Confirm the mapping and profile are enabled, mappings are globally enabled and not paused; check Activity for errors. |
-| Output blocked in one app | That window is probably elevated; run Amue KeyFlow as administrator. |
+| Output blocked in one app | That window is probably elevated; run Sidekick as administrator. |
 | A key no longer works normally | Tray → Disable mappings, or press `CTRL+ALT+SHIFT+F12`; Settings → Restore normal keyboard stops the hook completely. |
 | Startup entry missing | Settings → General → Start with Windows; the registry value is `HKCU\…\Run\AmueKeyFlow`. |
 | High CPU | The engine is event-driven; idle CPU is near zero. A stuck auto-repeat mapping can be paused via the tray. |
