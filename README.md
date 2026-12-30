@@ -2,7 +2,7 @@
 
 **Keyboard mapper, voice toolkit and desktop utilities for Windows 10/11 and Ubuntu Linux — a native Python/PySide6 desktop app.**
 
-Version **2.0.5** — the app is now **Sidekick by Amue**, with the new name in the window title, sidebar, installer, shortcuts, updates and website. The Image Compressor now opens HEIC and HEIF photos along with dozens of other formats, and tool pages and main pages have cleaner spacing. Everything from 2.0.5 is included: more image formats, the new logo, the calm redesign, Image Compressor and Video Compressor. Background tools are off by default until you turn them on from their tool pages.
+Version **3.0.0** — Sidekick has a whole new look inspired by Material You: colourful cards, big round controls, soft shapes and eleven themes with their own colours and corners. The YouTube Downloader also keeps your video when YouTube refuses the subtitles. Everything from earlier releases is included. Background tools are off by default until you turn them on from their tool pages.
 
 [**Download the latest installer**](https://github.com/amuejunankar/AmueKeyFlow/releases/latest) ·
 [Website](https://amuejunankar.github.io/AmueKeyFlow/) ·
@@ -18,19 +18,29 @@ There are **no hardcoded mappings**. Every mapping is created, edited, enabled,
 disabled and deleted by you. Profiles, activity logging, startup integration and
 import/export are all built in.
 
-![Sidekick](app/resources/icons/sidekick.png)
+![Sidekick](assets/app-icon.png)
 
 ## Screens
 
-![Dashboard](docs/dashboard.png)
+Eleven themes, each with its own colours, icon shape and corners:
 
-![Mapping editor](docs/mapping-editor.png)
+![The Dashboard in all eleven themes](assets/themes.png)
 
-![Settings](docs/settings.png)
+**Alt+Space** opens the App Launcher in any app:
 
-![Voice FX](docs/voice-fx.png)
+![App Launcher with pinned apps, recent items and things to try](assets/launcher.png)
 
-![Tools](docs/tools.png)
+The two main themes, **Daylight** (light) and **Night** (dark), side by side. The pictures
+show sample data.
+
+| | Daylight | Night |
+|---|---|---|
+| **Dashboard** | ![Dashboard in Daylight](assets/dashboard.png) | ![Dashboard in Night](assets/dashboard-dark.png) |
+| **Key Mapper** | ![Key Mapper in Daylight](assets/mapper.png) | ![Key Mapper in Night](assets/mapper-dark.png) |
+| **Mapping editor** | ![Mapping editor in Daylight](assets/mapping-editor.png) | ![Mapping editor in Night](assets/mapping-editor-dark.png) |
+| **Tools** | ![Tools in Daylight](assets/tools.png) | ![Tools in Night](assets/tools-dark.png) |
+| **Voice FX** | ![Voice FX in Daylight](assets/voice-fx.png) | ![Voice FX in Night](assets/voice-fx-dark.png) |
+| **Settings** | ![Settings in Daylight](assets/settings.png) | ![Settings in Night](assets/settings-dark.png) |
 
 ---
 
@@ -54,26 +64,30 @@ import/export are all built in.
 - **Safety first** — emergency disable hotkey (`CTRL + ALT + SHIFT + F12`), pause, full
   engine stop, hook watchdog with automatic recovery, key-state cleanup, and automatic
   database backups.
-- **Twenty-four desktop tools** — a floating timer, soundboard, find-my-mouse spotlight,
-  live performance graphs, power-plan, DNS and Wi-Fi tools, a bandwidth limiter, disk
-  cleaners, an Image Compressor, a Video Compressor, screenshot, controller tester,
-  keyboard latency, dead pixel test, numpad and macro keyboard, plus an app launcher,
-  clipboard manager, auto clicker, system info, network speed test and focus mode. All
-  of them live on one searchable Tools page.
-- **Image Compressor** — lossless or lossy batch compression for PNG, JPEG, WebP, BMP and
-  TIFF with a preview before writing, format choice and optional resize. Needs no extra
-  tools.
-- **Video Compressor** — lossless (CRF 0) or lossy H.264 MP4 output with a quality slider,
-  optional resize, batch support and optional overwrite. It calls **ffmpeg**, found on
-  `PATH` or through `SIDEKICK_FFMPEG`; install ffmpeg separately to use it.
+- **Twenty-five desktop tools** — in six groups (Everyday, Files, Network, System, Input,
+  Tests) on one searchable Tools page. Pin up to four of them to the Dashboard.
+- **YouTube Downloader** — paste a link and save the video (up to 4K) as MP4, or only its
+  sound as MP3, M4A, Opus or WAV. Subtitles, whole playlists (pick the videos you want)
+  and cutting out one part work too. **Set up** downloads its helpers once (yt-dlp, Deno and ffmpeg, about 107 MB) and
+  checks each file. Only save videos that are yours or that you are allowed to download.
+- **Image Compressor** — drop images or folders (PNG, JPEG, WebP, BMP, TIFF, HEIC, HEIF and
+  many more), choose *Keep quality* or *Smaller file*, an output format and an optional new
+  size. **Check the saving first** shows the result without writing a file, and a saved
+  picture is never bigger than the original. Needs no extra tools.
+- **Video Compressor** — drop videos or folders and get MP4 (H.264) files, with *Keep
+  quality* (every frame exact, often a bigger file) or *Smaller file* (quality slider) and
+  an optional smaller size. It needs **ffmpeg**: press **Get ffmpeg**, or use your own
+  from `PATH` or `SIDEKICK_FFMPEG`.
 - **Works without opening the app** — background tools are **off by default** on a fresh
-  install. Turn one on from its tool page to use it while Sidekick runs in the tray:
-  **Alt+Space** opens a Spotlight popup (search Start Menu and Store apps such as Notepad
-  and Calculator, do maths like `12*8` or `20% of 50`, start a timer with `timer 5`, open
-  tools, search the web); **Print Screen** opens a small popup to pick **Region** or
-  **Full screen** and copies the screenshot to the clipboard with a short confirmation.
-  The Screenshot page has a separate switch to let Sidekick own Print Screen instead of
-  the Windows Snipping Tool. A quick **mouse shake** or **Ctrl+Alt+M** spotlights the
+  install. Turn one on from the Dashboard or its tool page to use it while Sidekick runs in the tray:
+  **Alt+Space** opens the App Launcher in any app. It shows your favourites, the last
+  opened apps and tools you can start, finds Start Menu and Store apps, does maths like
+  `12*8` or `20% of 50`, starts a timer with `timer 5` and searches the web. A click
+  outside closes it, and on the App Launcher page you can change its look, hide apps and
+  give any tool, action or app its own shortcut. **Print Screen** opens a small popup to
+  pick **Region** or **Full screen** and copies the screenshot to the clipboard with a
+  short confirmation. The Screenshot & Record page has a separate switch to let Sidekick
+  own Print Screen instead of the Windows Snipping Tool. A quick **mouse shake** or **Ctrl+Alt+M** spotlights the
   pointer; the shake has Low, Medium and High sensitivity and only counts moves inside one
   second. Clipboard Manager also records only after you turn it on. **Right-click** a
   folder or file in Explorer for *Clean empty folders with Sidekick* and *Find duplicate
@@ -81,11 +95,13 @@ import/export are all built in.
   request to the running instance).
 - **Native Windows window** — a real title bar with working minimise, maximise and close,
   remembered window size, and a caption bar that follows the active theme.
-- **Polished UI** — custom QSS theme, painted cards and chips, animated switches, bundled
-  Inter body and Plus Jakarta Sans display type, **eleven themes** with live previews (Graphite, Ivory,
-  Midnight, Ocean, Carbon, Forest, Plum, Nord, Sand, Mint, Blush) plus follow-Windows, and
-  six accent colours.
-- **Navigation built for speed** — a grouped sidebar that collapses to an icon rail, a
+- **A Material You look** — every page and tool uses the same coloured cards, pill buttons,
+  round switches and shaped icons, with a navigation rail beside the workspace. Text is set
+  in Sidekick Sans, made from Google Sans Flex, with Material Symbols for icons.
+  **Eleven themes** with live previews (Night, Daylight, Midnight, Nord, Sand, Carbon,
+  Ocean, Forest, Plum, Mint, Blush), each with its own colours, icon shape and corners, plus
+  follow-Windows, six accent colours to mix in and a *Reduce motion* switch.
+- **Navigation built for speed** — a sidebar that collapses to an icon rail, a
   **Ctrl+K quick jump** across pages, tools, mappings and actions, and `Alt+1…8` page
   shortcuts, so nothing is more than two keystrokes away.
 - **Built-in updates** — the app reads the latest public GitHub release once at startup
@@ -97,15 +113,19 @@ import/export are all built in.
   switch for the automatic check, and links to the website and every release; the tray
   menu and Ctrl+K have **Check for updates** too. The only hosts contacted are
   `api.github.com` / `github.com` (release JSON and installer) and Cloudflare for the
-  Network Speed Test (only when you press Run Test).
+  Network Speed Test (only when you press Start test). The YouTube Downloader contacts
+  YouTube for the links you paste, and GitHub and PyPI when you press Set up.
 - **Caffeine** — one switch keeps the display and the computer awake while it is on, so
   long recordings, calls and downloads never get interrupted by the screensaver or sleep.
-  It lives on the dashboard and in the tray menu, and the choice survives a restart.
+  It lives on the Dashboard (*Keep screen awake*), on the Power Plans page and in the tray
+  menu, and the choice survives a restart.
 - **System tray** — the icon stays while the app runs and the tray menu exposes
   enable/disable, pause/resume, profile switching, Caffeine, settings and exit.
 - **Per-user startup** — `HKCU\…\Run` entry, no administrator rights, no duplicates,
   optional "start minimized to tray".
-- **Offline by design** — no telemetry, no network calls, SQLite storage.
+- **Offline by design** — no account, no telemetry and SQLite storage. The update check and
+  the tools you start yourself (Network Speed Test, the DNS speed test, web search, the YouTube Downloader) are the
+  only things that use the internet.
 
 ---
 
@@ -113,52 +133,35 @@ import/export are all built in.
 
 | | |
 |---|---|
-| OS | Windows 10 or Windows 11 (64-bit); Ubuntu 24.04 or newer (64-bit) for the released `.deb` (build from source on Ubuntu 22.04 or newer) |
-| Runtime for source | Python 3.11+ (developed and built with 3.11.9) |
-| Dependencies | `PySide6`, `numpy`, `sounddevice`, `pedalboard`, `Pillow` (see `requirements.txt`) |
-| Optional | `ffmpeg` on `PATH` (or `SIDEKICK_FFMPEG`) for the Video Compressor |
-| Windows build | PyInstaller 6.6+ and Inno Setup 6 |
-| Ubuntu build | PyInstaller 6.6+, `dpkg-deb` (for the `.deb` file) |
+| OS | Windows 10 or Windows 11 (64-bit); Ubuntu 24.04 or newer (64-bit) for the released `.deb` |
+| Optional | `ffmpeg` for the Video Compressor: the app can download it, or uses the one on `PATH` or `SIDEKICK_FFMPEG` |
 | End users | nothing — the EXE is self-contained; on Ubuntu the `.deb` lists its libraries |
 
 ---
 
 ## Quick start
 
-### From the executable
+### On Windows
 
-Run `dist\Sidekick\Sidekick.exe` (after building, see below), or build the
-installer and run `installer\output\Sidekick-2.0.5-Setup.exe`.
-
-### From source
-
-```powershell
-python -m pip install -r requirements.txt
-python main.py
-```
+Download [Sidekick-3.0.0-Setup.exe](https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.0.0/Sidekick-3.0.0-Setup.exe) and run it. It needs no
+administrator rights. The installer is not code-signed yet, so Windows may say “unknown
+publisher”: choose **More info → Run anyway**.
 
 ### On Ubuntu / Linux
 
-Use [Sidekick-2.0.5-Ubuntu-amd64.deb](https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.5/Sidekick-2.0.5-Ubuntu-amd64.deb)
+Use [Sidekick-3.0.0-Ubuntu-amd64.deb](https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.0.0/Sidekick-3.0.0-Ubuntu-amd64.deb)
 (Ubuntu 24.04 or newer, about 76 MB) or the portable
-[Sidekick-2.0.5-Linux-x86_64.tar.gz](https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.5/Sidekick-2.0.5-Linux-x86_64.tar.gz)
-(about 100 MB) from the
-[releases page](https://github.com/amuejunankar/AmueKeyFlow/releases), or run
-from source:
-
-```bash
-sudo apt install python3-venv libegl1 libxkbcommon-x11-0 libxcb-cursor0 libpulse0 libasound2t64 libatomic1
-python3 -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt
-python3 main.py
-```
+[Sidekick-3.0.0-Linux-x86_64.tar.gz](https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.0.0/Sidekick-3.0.0-Linux-x86_64.tar.gz)
+(about 99 MB) from the
+[releases page](https://github.com/amuejunankar/AmueKeyFlow/releases).
 
 The `.deb` installs to `/opt/sidekick`, adds the `sidekick` command, a desktop
 entry and the app icon, and lists its system libraries as dependencies
-(`sudo apt install ./Sidekick-2.0.5-Ubuntu-amd64.deb`).
+(`sudo apt install ./Sidekick-3.0.0-Ubuntu-amd64.deb`).
 
 The app starts minimized only if you configured it to; otherwise the dashboard opens.
-Minimise to the tray with **Settings → Minimize to tray**; closing the window exits.
+**Settings → General** decides whether minimising and closing the window keep Sidekick in
+the tray; **Exit** in the tray menu always quits.
 
 > The keyboard hook is per-session and does **not** require administrator rights for
 > normal desktop applications. Elevated windows are covered in
@@ -168,11 +171,11 @@ Minimise to the tray with **Settings → Minimize to tray**; closing the window 
 
 ## Create your first mapping
 
-1. **Key Mapper → Add New Mapping**
-2. **When I press** — click **Record key** and press a combination (e.g. `ALT + SHIFT + B`),
-   or use the manual modifier checkboxes and searchable key list (letters, digits,
+1. **Key Mapper → New mapping** (or `Ctrl+N`)
+2. **When I press** — click **Capture trigger** and press a combination (e.g. `ALT + SHIFT + B`),
+   or click **Set manually** for modifier checkboxes and a searchable key list (letters, digits,
    `F1`–`F24`, navigation, numpad, media and system keys).
-3. **Then perform** — choose one of the output types below, or click **Record** in that
+3. **Then perform** — choose one of the output types below, or click **Record output** in that
    section and press the key or shortcut you want to send (no manual picking needed):
    - **Key** — a single key (`PAGE UP`, `F13`, `MEDIA PLAY/PAUSE`, …)
    - **Shortcut** — optional modifiers + any key (`CTRL + C`, `WIN + D`, `PAGE UP` with no
@@ -212,21 +215,23 @@ completable chords. Recording requires at least one non-modifier key.
 
 ## Key Tester
 
-![Key Tester](docs/key-tester.png)
+| Daylight | Night |
+|---|---|
+| ![Key Tester in Daylight](assets/key-tester.png) | ![Key Tester in Night](assets/key-tester-dark.png) |
 
 The **Key Tester** page draws a full 104-key diagram and lights up each key while it is
-held. One card shows the last key's virtual-key code, scan code and extended flag;
-another shows which mapping in the active profile the pressed chord triggers, with its
+held. **Last key** shows its virtual-key code, scan code and extended flag;
+**What it does** shows which mapping in the active profile the pressed chord triggers, with its
 name, output and trigger mode, so a mapping can be verified without leaving the page.
 
-- The mapping panel resolves chords exactly like the engine (including left/right
+- **What it does** resolves chords exactly like the engine (including left/right
   modifier variants) and tells you when the engine is off, paused, disabled or
   emergency-stopped, so an unfired mapping is never mistaken for a broken one.
 - Keys are only observed — they still reach the foreground application while you test.
 - The tester uses its own non-intercepting hook, so it keeps working when mappings are
   paused, disabled or emergency-stopped.
 - Keys that are not on a standard keyboard (media, browser, OEM, IME and vendor keys,
-  `F13`–`F24`) are listed under the diagram with their virtual-key and scan codes. The
+  `F13`–`F24`) are listed under **Special keys** with their virtual-key and scan codes. The
   name Windows reports is shown when there is one, otherwise the raw codes are.
 - It reports what the Windows low-level keyboard hook receives. Keys delivered by a
   vendor driver or a non-keyboard device stack never reach that hook, so no tester built
@@ -276,36 +281,65 @@ record WAV files.
 
 ## Desktop tools
 
-The **Tools** page groups twenty-four utilities behind one sidebar entry, with a search
-box, shortcut badges and the open tool's name in the top bar. Nothing is installed,
-and background tools stay off until you turn them on from their page.
+The **Tools** page groups twenty-five utilities behind one sidebar entry, with a search
+box and one filter per group. Background tools stay off until you turn them on. Only the
+YouTube Downloader and the Video Compressor need helper programs, and Sidekick gets those
+when you press the button.
+
+**Everyday**
 
 | Tool | What it does |
 |---|---|
-| Floating timer | Always-on-top countdown you can drag anywhere; click to pause. |
-| Soundboard | Your own `.wav` clips on reusable pads, played through `winsound` on Windows or `paplay`, `pw-play` or `aplay` on Linux. |
-| Find my mouse | Off by default; turn on **Enable Find My Mouse in the background**. Then shake the mouse fast or press Ctrl+Alt+M anywhere to spotlight the pointer; shake sensitivity (Low, Medium, High), style, duration and dimming are adjustable. Only moves inside one second count, so normal mouse use never triggers it. |
-| Performance | Live CPU, memory, network and GPU graphs, sampled once a second. On Linux CPU, memory and network come from `/proc`; the GPU graph is Windows-only. |
-| Power plans | Lists Windows power plans and switches between them. |
-| DNS switcher | One click for the system DNS, Cloudflare, Google, Quad9, OpenDNS or AdGuard; Windows asks for administrator approval once. |
-| Wi-Fi | Signal strength, band, channel, link speed and a QR code for the password. |
-| Bandwidth limiter | Throttles one executable with a Windows QoS policy; Windows asks for administrator approval once. |
-| Empty folders | Scans a folder tree and deletes the empty directories it finds; also in the Explorer right-click menu. |
-| Duplicate files | Matches files by size, then by hash, and can remove the extra copies; also in the Explorer right-click menu. |
-| Image compressor | Shrinks PNG, JPEG, WebP, BMP and TIFF images with lossless or lossy compression, optional output format and resize, and preview savings; batch folders. |
-| Video compressor | Shrinks videos to MP4 with lossless (CRF 0) or lossy H.264, optional resize, batch support and optional overwrite. Needs `ffmpeg` on `PATH` or `SIDEKICK_FFMPEG`. |
-| Quick screenshot | Off by default; turn on **Enable Quick Screenshot shortcut in the background**. Then press Print Screen anywhere and pick Region or Full screen; copied to the clipboard. The **Replace the Windows Snipping Tool** switch is also off by default; turn it on to let Sidekick own Print Screen. |
-| Controller tester | Live gamepad sticks, buttons and deadzones. |
-| Keyboard latency | Measures how long a keypress takes to reach the screen. |
-| Dead pixel test | Full-screen solid colours for checking a display. |
-| Virtual numpad | A floating keypad that types into the focused window. |
-| Macro keyboard | Floating buttons that type text or fire shortcuts. |
-| App launcher | Off by default; turn on **Enable Spotlight shortcut in the background**. Then Alt+Space opens the Spotlight popup: Start Menu and Store apps, maths, timer, tools and web search, without opening the window. |
-| Clipboard manager | Off by default; turn on **Record copies in the background**. Then copied text and images are saved; click one to copy it back. |
-| Auto clicker | Repeats single or double clicks on a chosen interval; a key press stops it. |
-| System info | Windows edition, build, CPU, memory, graphics, display, network and battery. |
-| Network speed test | Download and upload speed against Cloudflare's test servers. |
-| Focus mode | Closes chosen distracting apps again if they reopen during a timed session. |
+| App Launcher | A spotlight-style launcher with its own look. Its global switch (off by default) opens it with Alt+Space in any app: favourites, recent apps, tools, forms such as `12*8`, `timer 10` and web search. The Apps section hides the Start Menu items you never need, and the Shortcuts section gives any tool, action or app its own keys. The Look section changes the grid or list, size, place, colours and opacity. A click outside closes it. |
+| Screenshot & Record | Takes a region, the front window or the full screen; the region view can also copy one pixel's colour. Mark up the picture, pin it above other windows or save it. Record a region or the full screen as MP4 or GIF, with a countdown, quality, frames a second, your voice, computer sound and the pointer. The last captures appear as a small gallery. The global Print Screen shortcut is off by default, and so is **Take over Print Screen**. |
+| Clipboard Manager | Off by default; turn on **Remember what I copy**. Keeps the last 30 texts (saved on this computer) and the last 12 images (until you close Sidekick), with search. Copied passwords are saved too, so turn it off before you copy one. Pin clips to keep them, delete single ones, open links and save pictures. |
+| Find My Mouse | Off by default. Shake the mouse or press Ctrl+Alt+M in any app to dim the screen and light up the pointer. Shake sensitivity (Low, Medium, High), style, duration and dimming are adjustable. Size and ring colour too. |
+| Floating Timer | A countdown with presets from 1 to 45 minutes or your own length, plus a small window that stays above other windows. Click it to pause. Also a stopwatch with laps, a work-and-breaks timer and an alarm sound. |
+| Focus Mode | Closes the apps you choose for 15 minutes to 2 hours, and closes them again if they reopen. You can add any `.exe`, or use it as a timer only. Stop it at any time. It asks apps to close first, can add five minutes, and shows your focus time for today and the last 7 days. |
+| Soundboard | Plays your own MP3, WAV, OGG, FLAC, M4A or AIFF files from a board of buttons or the keys 1 to 9, with a volume slider. Drop files in, rename them, and stop the sound with one click. |
+
+**Files**
+
+| Tool | What it does |
+|---|---|
+| YouTube Downloader | Saves a video as MP4 in the quality you choose, or only its sound. Subtitles, whole playlists (up to 500 videos, and you tick the ones you want) and one part of a video work too. Downloads wait in a list with progress, **Cancel** and **Try again**. Press **Set up** once to get its helpers, and **Update downloader** if YouTube changes something. Only save videos that are yours or that you are allowed to download. |
+| Image Compressor | Makes many images smaller at once: *Keep quality* or *Smaller file*, save as Automatic, JPEG, WebP or PNG, optional resize, and **Check the saving first**. A result is never bigger than the original: when a setting would grow the file, Sidekick keeps the best smaller copy or the original. New files get `_compressed` in their name unless **Replace the originals** is on. Opens HEIC and HEIF too, and is in the Explorer right-click menu. You can keep the photo details and choose another output folder. |
+| Video Compressor | Makes videos smaller and saves them as MP4 (H.264), with a quality slider and an optional smaller size. *Keep quality* keeps every frame exact, so that file often gets bigger. Can remove the sound, keep only a part and save to another folder. Needs ffmpeg: press **Get ffmpeg** once. |
+| Duplicate Files | Finds files with exactly the same content. You choose which copy to keep; the ticked copies move to the **Recycle Bin**, and one copy always stays. Also in the Explorer right-click menu. Can look only at pictures, videos, music, documents or archives. |
+| Empty Folders | Lists folders with nothing inside and deletes the ticked ones after you confirm. A folder that got a file since the scan is left alone. Also in the Explorer right-click menu. Can also find empty files; those go to the Recycle Bin. |
+
+**Network**
+
+| Tool | What it does |
+|---|---|
+| Network Speed Test | Measures download and upload speed against Cloudflare's servers in about ten seconds. Uses up to 33 MB of data. Shows ping and jitter, and keeps your earlier results. |
+| Wi-Fi | Shows signal strength and connection details, and makes a QR code that lets a phone join. The code is made on this computer. It fills in saved networks, saves the QR picture and lists networks near you. |
+| DNS Switcher | Switches an adapter to automatic, Cloudflare, Google, Quad9, OpenDNS or AdGuard. **Test speed** times a lookup with each one. You can type your own servers and clear remembered addresses. |
+| Bandwidth Limiter | Limits how fast **one app can upload**. Windows can only limit what a program sends, so **downloads are not limited**. A limit stays until you remove it or restart Windows. Choose the app from those that are running. |
+
+**System**
+
+| Tool | What it does |
+|---|---|
+| Performance | Live CPU, memory, network (download and upload) and GPU graphs for the last minute. On Linux, CPU, memory and network come from `/proc`; the GPU graph is Windows-only. Also shows the busiest apps, with a way to close one, and free storage. |
+| System Info | Windows, hardware, memory, network and battery details on one page, with **Copy all**. The copy includes your user name, computer name and addresses. Also shows storage, uptime and the maker of the computer, and saves it all as a file. |
+| Power Plans | Switches the Windows power plan, and has the switch that keeps the computer awake. Also sets screen and sleep times, and can sleep, shut down, restart or lock later. |
+
+**Input**
+
+| Tool | What it does |
+|---|---|
+| Macro Keyboard | A floating pad of your own buttons. A button can type text, press a shortcut or press a single key, or do several of these in order. It can also wait or open something between steps, and save your keys to a file. |
+| Virtual Numpad | A floating number pad with Calculator, Phone and Compact layouts. It types into the app you are using. An Arrows layout and three key sizes are included. |
+| Auto Clicker | Repeats left, right or middle clicks, single or double, with an optional click limit. It starts after a three-second countdown, stops with Esc (or any key), and never clicks Sidekick itself. It can vary the time, click a fixed spot, and start or stop with F6 while its page is open. |
+
+**Tests**
+
+| Tool | What it does |
+|---|---|
+| Controller Tester | Shows the buttons, triggers and sticks of an Xbox-compatible controller, checks for stick drift and tests vibration. A full check shows what you have not tried yet. |
+| Keyboard Latency | Times a key press from the moment it reaches Sidekick until the picture is drawn, with average, fastest and slowest. The delay in the keyboard, cable and screen is not included. Also shows the typical time and how much it varies, and copies the results. |
+| Dead Pixel Test | Fills the screen with ten solid colours, one after the other, to spot bad pixels. Colours can change by themselves, and a small flashing square can wake up a stuck pixel. |
 
 Text Expander, Volume Controller and Window Manager were removed in 1.9.2. Version 1.9.1
 and older still have them on the releases page.
@@ -313,7 +347,7 @@ and older still have them on the releases page.
 DNS and QoS changes need administrator rights, so the app asks Windows for approval (UAC)
 once when you apply them; cancelling changes nothing. Wi-Fi password readout uses the
 saved Windows profile. GPU counters are read from Windows performance counters
-(English Windows) and report "Unavailable" when the driver exposes none.
+(English Windows); the page says so when your graphics card reports none.
 
 ### Global shortcuts
 
@@ -322,8 +356,8 @@ they work in every app while Sidekick runs (including from the tray):
 
 | Shortcut | Action |
 |---|---|
-| Alt+Space (falls back to Ctrl+Space) | Spotlight popup (App Launcher page switch): search apps, do maths (`2+2*5`, `sqrt(16)`, `20% of 50`), start a timer (`timer 5`, `timer 30s`), open tools, open a website or search the web |
-| Print Screen (falls back to Ctrl+Shift+S) | Screenshot popup (Quick Screenshot page switch): **Region** or **Full screen**; the capture goes to the clipboard with a short notice. If **Replace the Windows Snipping Tool** is also on, the app sets the Windows Print Screen key (`HKCU\Control Panel\Keyboard\PrintScreenKeyForSnippingEnabled = 0`) to Sidekick; when Quick Screenshot is off, it hands the key back to Windows. If Print Screen still opens the Snipping Tool, sign out of Windows once |
+| Alt+Space (falls back to Ctrl+Space) | App Launcher (App Launcher page switch): search apps and files, do maths (`2+2*5`, `sqrt(16)`, `20% of 50`), start a timer (`timer 5`, `timer 30s`), open tools, open a website or search the web. A click outside closes it. Each tool, action and app can also get its own shortcut on the App Launcher page |
+| Print Screen (falls back to Ctrl+Shift+S) | Screenshot popup (Screenshot & Record page switch): **Region** or **Full screen**; the capture goes to the clipboard with a short notice. If **Take over Print Screen** is also on, the app sets the Windows Print Screen key (`HKCU\Control Panel\Keyboard\PrintScreenKeyForSnippingEnabled = 0`) to Sidekick; when Screenshot & Record is off, it hands the key back to Windows. If Print Screen still opens the Snipping Tool, sign out of Windows once |
 | Ctrl+Alt+M or a quick mouse shake | Find My Mouse (Find My Mouse page switch): spotlight the pointer for a moment |
 
 The installer (and each frozen launch) writes per-user Explorer entries under
@@ -332,11 +366,13 @@ The installer (and each frozen launch) writes per-user Explorer entries under
 * Clean empty folders with Sidekick
 * Find duplicate files with Sidekick
 * Find duplicate files here (for a file; scans its folder)
+* Compress images in this folder with Sidekick
+* Compress this image with Sidekick (for an image)
 
-Each entry runs `Sidekick.exe --tool <empty|duplicates> --path "<path>"`. If Sidekick
+Each entry runs `Sidekick.exe --tool <empty|duplicates|imagecompress> --path "<path>"`. If Sidekick
 is already running, the second process sends the request over a local socket
-(`AmueKeyFlow-control`) and exits, so the tool opens in the existing window and starts
-scanning that path. The uninstaller removes these entries.
+(`AmueKeyFlow-control`) and exits, so the tool opens in the existing window with
+that path (the folder tools start scanning right away). The uninstaller removes these entries.
 
 ---
 
@@ -354,8 +390,8 @@ scanning that path. The uninstaller removes these entries.
 Assign applications to a profile so it activates automatically when one of them comes to
 the foreground (for example a *Browsing* profile for `chrome.exe`).
 
-1. **Profiles → app-rules icon** on a profile (the small window button next to the other
-   profile actions).
+1. **Profiles → App rules** on a profile (the small window button next to its **More**
+   menu).
 2. The app you were using just before switching to Sidekick is **preselected** — click
    **Add app**. You can also pick another running app from the list or type an `.exe` name.
 3. Repeat for any other apps; remove a rule with its trash button.
@@ -369,7 +405,7 @@ Details:
   a “default” on its own.
 - Switching is skipped while a dialog (editor, recorder, settings) is open, so it can never
   interrupt what you are doing.
-- Turn the whole behaviour off with **Auto-switch by app** on the Profiles page.
+- Turn the whole behaviour off with **Switch profiles automatically for app rules** on the Profiles page.
 - Rules are included in profile/all exports and restored on import when the executable is
   not already claimed.
 
@@ -379,7 +415,7 @@ A profile switch gives an app a whole different mapping set. An **app override**
 lighter: it keeps the active profile and layers a few extra mappings on top while one app
 is in front.
 
-1. **Key Mapper → scope list** (top left) → **Add app override…**, then pick the app that
+1. **Key Mapper → scope list** (first box above the mappings) → **Add app override…**, then pick the app that
    is already running or type its `.exe` name.
 2. The page now shows that app's mappings; add them exactly like a profile mapping.
 3. Switch back to `Profile · <name>` at any time. Every override is in the same list.
@@ -394,7 +430,7 @@ How it behaves:
   switches profiles.
 - Duplicate keys inside one override are flagged like profile duplicates; an override
   repeating a profile key is intended and never flagged.
-- **Apply this app's mappings** turns the whole override off without deleting it; the
+- **Use this app override** turns the whole override off without deleting it; the
   trash button removes it together with its mappings.
 - The live override is shown in the sidebar while it is active.
 - Overrides travel with **Export all** (version 2 files) and imports; version 1 files still
@@ -420,9 +456,9 @@ How it behaves:
 
 ### Caffeine — keep the screen awake
 
-The dashboard has a **Caffeine** card under the engine panel, and the tray menu has the
-same **Keep screen awake** entry (a check mark shows the current state). Both drive the
-same Windows power request (`SetThreadExecutionState` with `ES_SYSTEM_REQUIRED |
+The Dashboard has a **Keep screen awake** switch under **Running in the background**, the
+Power Plans page has the same switch, and so does the tray menu (a check mark shows the
+current state). All of them drive the same Windows power request (`SetThreadExecutionState` with `ES_SYSTEM_REQUIRED |
 ES_DISPLAY_REQUIRED | ES_CONTINUOUS`), so the display and the system stay awake while it
 is on and normal power management returns the moment it is switched off.
 
@@ -460,13 +496,13 @@ limitations.
 
 The page only shows the options most people change:
 
-**General** — start with Windows, start minimized to tray, minimize to tray (closing the
-window always exits), log mapping activity. **Caffeine** (keep the screen awake) is on the dashboard and in the
+**General** — start with Windows, start minimized to tray, minimize to tray, close to tray, log
+mapping activity. **Keep screen awake** is on the Dashboard, the Power Plans page and in the
 tray menu rather than in Settings.
 
-**Appearance** — eleven themes with clickable live previews (Graphite, Ivory, Midnight,
-Ocean, Carbon, Forest, Plum, Nord, Sand, Mint, Blush) or follow-Windows, six accent colours
-(violet, blue, cyan, magenta, amber, rose), applied immediately and persisted.
+**Appearance** — eleven themes with clickable live previews (Night, Daylight, Midnight,
+Nord, Sand, Carbon, Ocean, Forest, Plum, Mint, Blush) or follow-Windows, six accent colours
+(blue, violet, teal, pink, amber, red) and *Reduce motion*, applied immediately and saved.
 
 **Keyboard** — keyboard engine on/off, emergency stop hotkey.
 
@@ -563,193 +599,6 @@ migrations without losing data.
 
 ---
 
-## Project structure
-
-```
-amue-keyflow/
-├── main.py                     entry point
-├── requirements.txt
-├── README.md / LICENSE
-├── app/
-│   ├── application.py          bootstrap, AppController, import/export commands
-│   ├── constants.py            paths, defaults, accents, actions
-│   ├── ui/
-│   │   ├── main_window.py      frameless shell, native resize, page routing
-│   │   ├── sidebar.py topbar.py base_page.py
-│   │   ├── dashboard.py key_mapper.py mapping_editor.py
-│   │   ├── profiles.py activity.py settings.py voice_fx.py
-│   │   ├── theme.py icons.py
-│   │   └── components/         cards, chips, buttons, toggle, dialogs, rows, empty state
-│   ├── audio/
-│   │   ├── presets.py          preset table + pedalboard chain
-│   │   ├── processor.py        streaming overlap-add + soft limiter
-│   │   ├── voice_engine.py     microphone/output streams, meters, recording
-│   │   ├── devices.py          device discovery, host-API ranking, cable check
-│   │   └── recorder.py         WAV writer thread
-│   ├── engine/
-│   │   ├── keyboard_hook.py    WH_KEYBOARD_LL on a message-loop thread
-│   │   ├── keyboard_simulator.py SendInput, text, media actions, key parking
-│   │   ├── mapping_processor.py pure resolution/suppression/repeat logic
-│   │   ├── engine.py           hook + worker + delays + hold/toggle + watchdog
-│   │   ├── key_recorder.py     physical chord capture
-│   │   ├── conflict_detector.py
-│   │   ├── safety_manager.py
-│   │   ├── keycodes.py         VK tables, chord parsing/formatting
-│   │   └── output_spec.py      output/macro validation + descriptions
-│   ├── database/               database.py models.py migrations.py
-│   ├── services/               profiles, settings, startup, tray, activity, import/export
-│   └── resources/              Inter fonts, generated icon, icon licence
-├── tests/                      196 automated tests
-├── tools/                      make_icon.py, smoke_ui.py, engine_check.py
-├── build/                      PyInstaller specs (Windows + Linux), version info, build.ps1, build.sh
-├── packaging/linux/            .desktop entry for Ubuntu
-├── build/ubuntu-release.yml    GitHub Actions workflow for the Linux release files
-└── installer/                  Inno Setup script + instructions, output/
-```
-
----
-
-## Build the executable
-
-```powershell
-python -m pip install -r requirements-dev.txt
-python tools/make_icon.py
-python -m pytest -q
-python -m PyInstaller --noconfirm --clean build/amue_keyflow.spec
-```
-
-Output: `dist\Sidekick\Sidekick.exe` (windowed, custom icon, bundled fonts and
-resources, no console window). Or simply:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File build\build.ps1
-```
-
-### Build the installer
-
-```powershell
-& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\amue_keyflow.iss
-```
-
-Result: `installer\output\Sidekick-2.0.5-Setup.exe` (~51 MB; the audio engine adds
-about 12 MB). The script is compatible
-with Inno Setup 6.0.5 and newer and was compiled and install-tested here. The installer
-offers Start Menu and optional desktop shortcuts, an optional per-user startup entry,
-and an option to launch the app after installation. See `installer/README.md`.
-
-The installer always uses the per-user location
-`%LOCALAPPDATA%\Programs\Sidekick` (no administrator rights), so a newer version
-replaces the installed one in place. An older copy at `C:\Program Files\AmueKeyFlow`
-from an earlier elevated install is removed first, and `%APPDATA%\AmueKeyFlow` — profiles,
-mappings, app rules and settings — is never touched by an install or uninstall.
-
-Build outputs are not committed. After the two commands above you have:
-
-```
-dist\Sidekick\Sidekick.exe                        portable build
-installer\output\Sidekick-2.0.5-Setup.exe          installer
-```
-
-### Build for Ubuntu / Linux
-
-PyInstaller cannot cross-compile, so build the Linux files on Ubuntu (or let the
-**Ubuntu release** GitHub Actions workflow do it: copy `build/ubuntu-release.yml` to
-`.github/workflows/ubuntu-release.yml` in the GitHub repo (or paste it into a new
-workflow in the Actions tab), then run it or push a tag such as `v2.0.5`):
-
-```bash
-bash build/build.sh
-```
-
-The script installs `requirements-dev.txt`, regenerates the icon, runs the tests, builds
-with `build/amue_keyflow_linux.spec` and writes two release files:
-
-```
-installer/output/Sidekick-2.0.5-Linux-x86_64.tar.gz   portable bundle (extract and run Sidekick)
-installer/output/Sidekick-2.0.5-Ubuntu-amd64.deb      Debian package (needs dpkg-deb)
-```
-
-Build needs `python3-venv` and the Qt libraries (`libegl1`, `libxkbcommon-x11-0`,
-`libxcb-cursor0`). The workflow uploads both files as artifacts and, when the secret
-`PUBLIC_RELEASE_TOKEN` is set, attaches them to the matching release on
-`amuejunankar/AmueKeyFlow`.
-
-### Code signing
-
-The executable and the Setup file can be Authenticode-signed so downloads show the
-publisher instead of "unknown publisher". The certificate is supplied only through
-environment variables; no key material is stored in the repository:
-
-```powershell
-$env:KEYFLOW_SIGN_PFX = "C:\keys\amue-keyflow.pfx"
-$env:KEYFLOW_SIGN_PFX_PASSWORD = "<certificate password>"
-powershell -ExecutionPolicy Bypass -File build\build.ps1 -Installer
-```
-
-Set `KEYFLOW_SIGN_THUMBPRINT` instead to sign with a certificate already installed in
-`Cert:\CurrentUser\My`. The build signs and verifies `Sidekick.exe`, then passes the
-sign tool to ISCC, so Setup, its uninstaller and Setup's temporary self-copies are all
-signed inside the compile — signing the Setup file afterwards by hand would leave those
-copies unsigned. A `.pfx` that does not exist, a thumbprint that is not installed or a
-certificate without a private key stops the build instead of producing an unsigned file.
-
-With no `KEYFLOW_SIGN_*` variable set the build is unsigned, exactly as before, and a
-plain `ISCC.exe installer\amue_keyflow.iss` stays unsigned too. See `signing\README.md`
-for every variable, timestamping and the verification commands.
-
----
-
-## Tests and verification status
-
-Automated (`python -m pytest -q`): **196 passed** — mapping resolution/suppression,
-repeat policies, release/toggle/hold triggers, specific modifiers, emergency hotkey,
-conflict detection, profile lifecycle and persistence, settings persistence, migration
-version, import validation (malformed/oversized/duplicate/invalid outputs), export/import
-round-trips, activity logging, chord formatting, voice preset parameters and clamping,
-virtual-cable detection, streaming processor level/continuity, WAV header patching while
-recording, per-app override layering and scoping (an override beats the profile chord in its
-app and nowhere else), the version 2 → 3 database migration, override import/export, and the
-    guarantee that audio devices are never re-enumerated under a live stream (which used to abort
-    it and silence recordings), plus the Tools suite (QR Reed-Solomon and format bits, Wi-Fi
-    escaping, empty/duplicate file scanning and deletion, size formatting, soundboard library,
-    image compression, and video compression commands, lossless/lossy modes, batching and real
-    ffmpeg encoding when available).
-
-UI smoke test (`python tools/smoke_ui.py`): builds the controller, every page, the editor,
-dark/light themes and exports for all screens; rendered screenshots were inspected and
-layout/icon defects found there were fixed.
-
-Live engine check (`python tools/engine_check.py`, run on Windows): hook installs and
-reports running; `SendInput` key and Unicode-text output arrive in the focused window;
-injected events do not re-trigger mappings; emergency stop stops the hook and releases
-input.
-
-### Manual acceptance checklist
-
-| # | Test | Status |
-|---|---|---|
-| 1 | `F14 → CTRL + C` then press F14 | Injection verified; physical F14 press must be checked on your keyboard (F13–F24 may not exist on laptop keyboards) |
-| 2 | `F15 → CTRL + V` | Same as above |
-| 3 | `ALT + SHIFT + B → PAGE UP`, original suppressed | Resolution/suppression unit-tested; confirm the physical chord on your keyboard |
-| 4 | Disable a mapping, original key works | Unit-tested (disabled mappings pass through); toggle in the UI to confirm |
-| 5 | Restart the app, mappings remain | Automated persistence tests; reopen the app to confirm |
-| 6 | Restart Windows with startup enabled | Registry integration implemented and verified; requires a real logoff/reboot |
-| 7 | Close window → tray, mappings still work | Implemented; verify on your desktop session |
-| 8 | Switch profiles, only active mappings fire | Profile-scoped mapping tests pass; engine reload is instant |
-| 9 | Duplicate inputs show a conflict warning | Detector unit-tested and shown in the mapper/editor; confirm the dialog |
-| 10 | Exit restores normal keyboard | Engine stop + key release verified by `engine_check`; confirm after exiting |
-| 11 | Multiple modifiers | Unit-tested (CTRL+SHIFT, specific left/right modifiers) |
-| 12 | Emergency disable and recovery | Hook stop verified; press `CTRL+ALT+SHIFT+F12` to confirm, then Settings → Resume engine |
-| 13 | Voice FX preset audibly changes your voice | Offline path verified: every preset runs the real chain, is level-matched within ~1 dB and the packaged EXE opens the microphone and the effect chain (see `tools/audio_check.py`). Whether Child/Elderly *sound* convincing must be judged by ear |
-| 14 | Virtual microphone in Discord/Zoom | Not testable here (no VB-Cable installed). The page detects it, fills in CABLE Input automatically and explains the CABLE Output step |
-| 15 | EXE on a clean Windows machine | The PyInstaller bundle and the compiled installer were installed, launched and uninstalled successfully on this machine (Python is bundled, not required). A pristine VM was not available here, so this exact item remains a manual check |
-
-Synthetic input cannot be used to prove physical-trigger behaviour: injected events are
-(some of course) tagged and deliberately ignored by the hook — that is the recursion
-protection. Physical key tests therefore need a human at the keyboard, as listed above.
-
----
-
 ## Windows limitations
 
 - **Elevated windows** — a non-elevated hook does not see input destined for
@@ -778,7 +627,7 @@ protection. Physical key tests therefore need a human at the keyboard, as listed
 ## Ubuntu / Linux notes
 
 Sidekick builds and starts on Ubuntu 22.04 and newer (X11 and Wayland desktops with
-Qt 6 support). Linux packages are built from the same source as 2.0.5. What works and what does not:
+Qt 6 support). Linux packages are built from the same source as 3.0.0. What works and what does not:
 
 **Expected to work on Ubuntu**
 
@@ -787,8 +636,8 @@ Qt 6 support). Linux packages are built from the same source as 2.0.5. What work
 - Tools that use Qt, files or the network: Floating Timer, Find My Mouse spotlight (the
   shake and the button on the page), Soundboard (`paplay`, `pw-play` or `aplay`),
   Performance (CPU, memory and network from `/proc`; no GPU graph), Empty Folders,
-  Duplicate Files, Image Compressor, Video Compressor (when `ffmpeg` is installed), Quick
-  Screenshot (the page buttons), Dead Pixel Test, Virtual Numpad, Macro Keyboard, App
+  Duplicate Files, Image Compressor, Video Compressor (when `ffmpeg` is installed),
+  Screenshot & Record (the page buttons), Dead Pixel Test, Virtual Numpad, Macro Keyboard, App
   Launcher, Clipboard Manager, System Info, Network Speed Test.
 - Start with Linux: writes `~/.config/autostart/amue-keyflow.desktop` (XDG autostart).
 - Data lives in `~/.amue-keyflow/` (`AMUE_KEYFLOW_DATA_DIR` overrides it).
@@ -797,15 +646,14 @@ Qt 6 support). Linux packages are built from the same source as 2.0.5. What work
 
 - Keyboard interception (`WH_KEYBOARD_LL`) and injection (`SendInput`), so mappings and
   the key tester do not run on Linux; the engine reports that it is stopped.
-- Global shortcuts (Alt+Space Spotlight, Print Screen popup, Ctrl+Alt+M), the Explorer
+- Global shortcuts (Alt+Space App Launcher, Print Screen popup, Ctrl+Alt+M), the Explorer
   right-click menu, and the Snipping Tool switch on the Screenshot page.
 - DNS Switcher, Bandwidth Limiter, Wi-Fi, Power Plans, Caffeine, per-app profile rules,
   the Focus Mode app blocking and the Controller Tester need Windows commands or registry
   values; their pages show a message instead of changing anything.
 
-The Ubuntu build was not run on a real Ubuntu desktop while this version was made. The
-workflow `build/ubuntu-release.yml` builds it on `ubuntu-22.04` and starts the
-bundle once under `xvfb`. Treat the first Linux release as a preview and report problems
+The Ubuntu build was not run on a real Ubuntu desktop while this version was made.
+Treat the first Linux release as a preview and report problems
 on the releases page.
 
 ---
@@ -832,5 +680,6 @@ Proprietary — © 2026 Amue, all rights reserved. See `LICENSE`.
 - You may download and use the official, unmodified installer on your own computer.
 - You may **not** copy, modify, redistribute, repackage or ship the app, its source or
   any part of it without written permission from Amue.
-- Bundled Inter and Plus Jakarta Sans fonts: SIL Open Font License 1.1
-  (`app/resources/fonts/OFL.txt`, `app/resources/fonts/OFL-PlusJakartaSans.txt`).
+- Bundled Sidekick Sans and Sidekick Display fonts: made from Google Sans Flex, with a few
+  arrows from Inter. Both are under the SIL Open Font License 1.1.
+- Bundled Sidekick Icons font: a subset of Material Symbols, Apache License 2.0.
