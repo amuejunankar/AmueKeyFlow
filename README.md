@@ -142,7 +142,7 @@ python main.py
 Use [Sidekick-2.0.5-Ubuntu-amd64.deb](https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.5/Sidekick-2.0.5-Ubuntu-amd64.deb)
 (Ubuntu 24.04 or newer, about 76 MB) or the portable
 [Sidekick-2.0.5-Linux-x86_64.tar.gz](https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.5/Sidekick-2.0.5-Linux-x86_64.tar.gz)
-(about 98 MB) from the
+(about 100 MB) from the
 [releases page](https://github.com/amuejunankar/AmueKeyFlow/releases), or run
 from source:
 
@@ -631,7 +631,7 @@ powershell -ExecutionPolicy Bypass -File build\build.ps1
 & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\amue_keyflow.iss
 ```
 
-Result: `installer\output\Sidekick-2.0.5-Setup.exe` (~50 MB; the audio engine adds
+Result: `installer\output\Sidekick-2.0.5-Setup.exe` (~51 MB; the audio engine adds
 about 12 MB). The script is compatible
 with Inno Setup 6.0.5 and newer and was compiled and install-tested here. The installer
 offers Start Menu and optional desktop shortcuts, an optional per-user startup entry,
