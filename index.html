@@ -4,13 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sidekick by Amue — your keyboard, exactly the way you want it</title>
-<meta name="description" content="Sidekick by Amue is a native Windows keyboard remapper, macro runner and voice changer with twenty-four desktop tools for Windows and Ubuntu Linux. Version 2.0.5 brings the Sidekick by Amue name, HEIC and HEIF photo support in the Image Compressor, cleaner spacing across every page, and everything from 2.0.4: many more image formats, the new logo, the calm ivory and graphite redesign, Image and Video Compressor tools, eleven hand-tuned themes and tray running.">
-<meta name="theme-color" content="#F1EADB" id="metaTheme">
+<!-- release:description:start -->
+<meta name="description" content="Sidekick by Amue is a native Windows keyboard remapper, macro runner and voice changer with twenty-five desktop tools for Windows and Ubuntu Linux. Version 2.1.0: Sidekick has a new YouTube Downloader, a more colourful design in light and dark, and useful new features in nearly every tool.">
+<!-- release:description:end -->
+<meta name="theme-color" content="#F1F4F9" id="metaTheme">
 <link rel="icon" href="assets/app-icon.png">
 <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/fraunces-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-<meta property="og:title" content="Sidekick by Amue 2.0.5 — new name and HEIC images">
-<meta property="og:description" content="Remap keys, build macros, reshape your voice and get twenty-four desktop tools — now with a calmer Sidekick redesign, Image Compressor and Video Compressor. Runs on Windows 10/11 and Ubuntu Linux.">
+<!-- release:ogtitle:start -->
+<meta property="og:title" content="Sidekick by Amue 2.1.0 — A YouTube Downloader, a fresh look and more in every tool">
+<!-- release:ogtitle:end -->
+<meta property="og:description" content="Remap keys, build macros, reshape your voice and get twenty-five desktop tools — in a clear light and dark design. Runs on Windows 10/11 and Ubuntu Linux.">
 <meta property="og:image" content="assets/dashboard.png">
 <meta property="og:type" content="website">
 <style>
@@ -43,25 +47,25 @@
     src: url("assets/fonts/fraunces-italic-latin.woff2") format("woff2");
   }
   :root {
-    --bg: #F1EADB;
-    --bg-glow-1: rgba(108, 75, 216, 0.16);
-    --bg-glow-2: rgba(45, 212, 191, 0.13);
-    --bg-glow-3: rgba(217, 70, 239, 0.08);
-    --card: #FBF7EC;
-    --card-2: #F5EEDF;
-    --ink: #2F2B24;
-    --muted: #665E51;
-    --faint: #6F675A;
-    --line: rgba(58, 47, 26, 0.14);
-    --line-strong: rgba(58, 47, 26, 0.26);
-    --violet: #6C4BD8;
-    --violet-2: #8B6CEB;
-    --violet-soft: rgba(108, 75, 216, 0.12);
-    --on-violet: #FCF8EF;
-    --cyan: #0E9BB8;
-    --nav-bg: rgba(241, 234, 219, 0.82);
-    --shadow: 0 34px 74px -34px rgba(58, 47, 26, 0.42);
-    --shadow-soft: 0 20px 44px -26px rgba(58, 47, 26, 0.34);
+    --bg: #F1F4F9;
+    --bg-glow-1: rgba(15, 98, 254, 0.13);
+    --bg-glow-2: rgba(34, 199, 255, 0.13);
+    --bg-glow-3: rgba(15, 98, 254, 0.06);
+    --card: #FFFFFF;
+    --card-2: #EBF0F8;
+    --ink: #0B1026;
+    --muted: #55607A;
+    --faint: #616C86;
+    --line: rgba(11, 21, 51, 0.10);
+    --line-strong: rgba(11, 21, 51, 0.20);
+    --accent: #0F62FE;
+    --accent-2: #4C8DFF;
+    --accent-text: #0F62FE;
+    --accent-soft: rgba(15, 98, 254, 0.10);
+    --cyan: #22C7FF;
+    --nav-bg: rgba(241, 244, 249, 0.84);
+    --shadow: 0 34px 74px -34px rgba(11, 21, 51, 0.40);
+    --shadow-soft: 0 20px 44px -28px rgba(11, 21, 51, 0.30);
     --radius: 22px;
     --max: 1200px;
     --font: "Plus Jakarta Sans", "Segoe UI Variable Display", "Segoe UI", Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -70,23 +74,23 @@
     color-scheme: light;
   }
   html[data-theme="ink"] {
-    --bg: #131314;
-    --bg-glow-1: rgba(139, 108, 235, 0.22);
-    --bg-glow-2: rgba(56, 189, 248, 0.10);
-    --bg-glow-3: rgba(217, 70, 239, 0.08);
-    --card: #1E1F20;
-    --card-2: #282A2C;
-    --ink: #ECE9E2;
-    --muted: #A8A398;
-    --faint: #8A8579;
+    --bg: #0D121D;
+    --bg-glow-1: rgba(15, 98, 254, 0.24);
+    --bg-glow-2: rgba(34, 199, 255, 0.10);
+    --bg-glow-3: rgba(15, 98, 254, 0.10);
+    --card: #151B29;
+    --card-2: #1B2334;
+    --ink: #ECF1FB;
+    --muted: #9AA6BE;
+    --faint: #8793AC;
     --line: rgba(255, 255, 255, 0.09);
     --line-strong: rgba(255, 255, 255, 0.2);
-    --violet: #8B6CEB;
-    --violet-2: #B9A2FF;
-    --violet-soft: rgba(139, 108, 235, 0.16);
-    --on-violet: #FFFFFF;
-    --cyan: #38BDF8;
-    --nav-bg: rgba(19, 19, 20, 0.8);
+    --accent: #0F62FE;
+    --accent-2: #4C8DFF;
+    --accent-text: #7DB2FF;
+    --accent-soft: rgba(76, 141, 255, 0.16);
+    --cyan: #22C7FF;
+    --nav-bg: rgba(13, 18, 29, 0.82);
     --shadow: 0 40px 84px -36px rgba(0, 0, 0, 0.92);
     --shadow-soft: 0 22px 48px -26px rgba(0, 0, 0, 0.72);
     color-scheme: dark;
@@ -115,16 +119,16 @@
       radial-gradient(900px 620px at 50% 112%, var(--bg-glow-3), transparent 70%);
     z-index: -1;
   }
-  ::selection { background: var(--violet); color: #fff; }
+  ::selection { background: var(--accent); color: #fff; }
   a { color: inherit; text-decoration: none; }
   img { max-width: 100%; height: auto; display: block; }
   code, pre { font-family: var(--mono); font-size: 0.88em; }
   code { overflow-wrap: anywhere; }
-  :focus-visible { outline: 2px solid var(--violet-2); outline-offset: 3px; border-radius: 6px; }
+  :focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; border-radius: 6px; }
   .progress {
     position: fixed; top: 0; left: 0; width: 100%; height: 2px; z-index: 120;
     transform: scaleX(0); transform-origin: 0 50%;
-    background: linear-gradient(90deg, var(--violet), var(--violet-2) 55%, var(--cyan));
+    background: linear-gradient(90deg, var(--accent), var(--accent-2) 55%, var(--cyan));
   }
   .wrap { width: min(var(--max), calc(100% - 44px)); margin-inline: auto; }
 
@@ -132,12 +136,12 @@
   .eyebrow {
     display: inline-flex; align-items: center; gap: 9px;
     font-size: 12px; font-weight: 750; letter-spacing: 0.12em; text-transform: uppercase;
-    color: var(--violet);
+    color: var(--accent-text);
   }
   .eyebrow::before {
     content: ""; width: 7px; height: 7px; border-radius: 50%;
-    background: linear-gradient(135deg, var(--violet), var(--cyan));
-    box-shadow: 0 0 0 4px var(--violet-soft);
+    background: linear-gradient(135deg, var(--accent), var(--cyan));
+    box-shadow: 0 0 0 4px var(--accent-soft);
   }
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 9px;
@@ -149,12 +153,12 @@
   .btn:hover { transform: translateY(-2px); }
   .btn-primary {
     color: #fff;
-    background: linear-gradient(135deg, #6C4BD8, #8B6CEB 60%, #A88BFA);
-    box-shadow: 0 14px 34px -12px rgba(108, 75, 216, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    background: linear-gradient(135deg, #0F62FE, #2F78FF);
+    box-shadow: 0 14px 34px -12px rgba(15, 98, 254, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.3);
   }
-  .btn-primary:hover { box-shadow: 0 20px 44px -14px rgba(108, 75, 216, 1), inset 0 1px 0 rgba(255, 255, 255, 0.38); }
+  .btn-primary:hover { box-shadow: 0 20px 44px -14px rgba(15, 98, 254, 1), inset 0 1px 0 rgba(255, 255, 255, 0.38); }
   .btn-ghost { border-color: var(--line-strong); background: var(--card); color: var(--ink); box-shadow: var(--shadow-soft); }
-  .btn-ghost:hover { border-color: var(--violet-2); }
+  .btn-ghost:hover { border-color: var(--accent-2); }
   .btn small { font-weight: 500; opacity: .78; font-size: 12.5px; }
   kbd {
     font-family: var(--mono); font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em;
@@ -164,8 +168,8 @@
   .tag {
     display: inline-flex; align-items: center; gap: 6px;
     font-size: 11px; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase;
-    color: var(--violet); background: var(--violet-soft);
-    border: 1px solid color-mix(in srgb, var(--violet) 32%, transparent);
+    color: var(--accent-text); background: var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
     border-radius: 999px; padding: 4px 10px;
   }
   .card {
@@ -182,9 +186,9 @@
   .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
   .icon {
     width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center;
-    background: linear-gradient(150deg, color-mix(in srgb, var(--violet) 26%, transparent), color-mix(in srgb, var(--cyan) 16%, transparent));
-    border: 1px solid color-mix(in srgb, var(--violet) 34%, transparent);
-    color: var(--violet-2);
+    background: linear-gradient(150deg, color-mix(in srgb, var(--accent) 26%, transparent), color-mix(in srgb, var(--cyan) 16%, transparent));
+    border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
+    color: var(--accent-text);
   }
   .icon svg { width: 20px; height: 20px; }
 
@@ -200,13 +204,13 @@
   .nav { display: flex; align-items: center; gap: 22px; height: 76px; }
   .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -0.025em; font-size: 16.5px; }
   .brand .by { font-weight: 600; font-size: 13px; letter-spacing: 0; opacity: 0.62; margin-left: -5px; }
-  .brand img { width: 32px; height: 32px; border-radius: 10px; box-shadow: 0 8px 20px -8px rgba(108, 75, 216, 0.9); }
+  .brand img { width: 32px; height: 32px; border-radius: 10px; box-shadow: 0 8px 20px -8px rgba(15, 98, 254, 0.9); }
   .nav-links { display: flex; gap: 2px; margin-left: 4px; }
   .nav-links a {
     color: var(--muted); font-size: 14px; font-weight: 560; padding: 8px 12px; border-radius: 10px;
     transition: color .16s ease, background .16s ease;
   }
-  .nav-links a:hover { color: var(--ink); background: var(--violet-soft); }
+  .nav-links a:hover { color: var(--ink); background: var(--accent-soft); }
   .nav-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
   .nav-right .ghost-link { color: var(--muted); font-size: 14px; font-weight: 560; display: inline-flex; align-items: center; gap: 7px; padding: 8px 10px; border-radius: 10px; }
   .nav-right .ghost-link:hover { color: var(--ink); }
@@ -215,7 +219,7 @@
     background: var(--card); border: 1px solid var(--line-strong); color: var(--ink); cursor: pointer;
     transition: border-color .18s ease, transform .18s ease, background .18s ease;
   }
-  .icon-btn:hover { border-color: var(--violet-2); transform: translateY(-1px); }
+  .icon-btn:hover { border-color: var(--accent-2); transform: translateY(-1px); }
   .icon-btn svg { width: 18px; height: 18px; }
   .icon-btn .moon { display: none; }
   html[data-theme="ink"] .icon-btn .sun { display: none; }
@@ -246,7 +250,7 @@
     display: inline-block; margin-top: 6px;
     font-family: var(--serif); font-style: italic; font-weight: 500;
     letter-spacing: -0.025em; line-height: 1.02;
-    background: linear-gradient(100deg, var(--violet) 0%, var(--violet-2) 46%, #4D7CFE 100%);
+    background: linear-gradient(100deg, var(--accent-text) 0%, var(--accent-2) 60%, var(--cyan) 130%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
     padding-right: 0.08em;
   }
@@ -257,7 +261,7 @@
     display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600; color: var(--muted);
     padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); background: color-mix(in srgb, var(--card) 60%, transparent);
   }
-  .hero-meta svg { width: 13px; height: 13px; color: var(--violet); }
+  .hero-meta svg { width: 13px; height: 13px; color: var(--accent-text); }
   .hero-visual { position: relative; padding: 10px 0; }
   .hero-visual::before {
     content: ""; position: absolute; inset: -30px -20px -10px -20px; z-index: -1;
@@ -268,7 +272,7 @@
   }
   .shot-frame {
     border-radius: 20px; border: 1px solid var(--line-strong); background: var(--card);
-    padding: 8px; box-shadow: var(--shadow), 0 0 100px -36px rgba(108, 75, 216, 0.7);
+    padding: 8px; box-shadow: var(--shadow), 0 0 100px -36px rgba(15, 98, 254, 0.7);
     transform: perspective(1500px) rotateY(-5deg) rotateX(1.5deg);
     transform-origin: center left;
     transition: transform .55s cubic-bezier(.2, .8, .2, 1);
@@ -284,7 +288,7 @@
     animation: bob 6.5s ease-in-out infinite;
   }
   .float-chip b { color: var(--ink); font-weight: 700; }
-  .float-chip svg { width: 14px; height: 14px; color: var(--violet); }
+  .float-chip svg { width: 14px; height: 14px; color: var(--accent-text); }
   .float-chip.one { top: -16px; right: -6px; }
   .float-chip.two { bottom: 48px; left: -26px; animation-delay: -3s; }
   @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
@@ -295,7 +299,7 @@
   .ticker:hover .ticker-track { animation-play-state: paused; }
   .ticker ul { display: flex; align-items: center; list-style: none; margin: 0; padding: 0 30px 0 0; gap: 30px; }
   .ticker li { display: inline-flex; align-items: center; gap: 30px; white-space: nowrap; font-size: 14px; font-weight: 650; letter-spacing: -0.01em; color: var(--muted); }
-  .ticker li::after { content: "✦"; color: var(--violet-2); font-size: 12px; }
+  .ticker li::after { content: "✦"; color: var(--accent-text); font-size: 12px; }
   @keyframes slide { to { transform: translateX(-50%); } }
 
   /* ---- stats ---- */
@@ -307,7 +311,7 @@
   .stat { padding: 26px 28px; border-right: 1px solid var(--line); }
   .stat:last-child { border-right: none; }
   .stat b { display: block; font-size: clamp(30px, 3vw, 40px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; }
-  .stat b em { font-style: normal; color: var(--violet); }
+  .stat b em { font-style: normal; color: var(--accent-text); }
   .stat span { color: var(--muted); font-size: 13px; }
 
   section { padding: 86px 0 0; }
@@ -324,7 +328,7 @@
   .swatches { display: flex; gap: 6px; margin-top: 16px; }
   .swatches i { width: 26px; height: 26px; border-radius: 9px; display: block; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12); }
   .footnote-line { margin-top: 18px; color: var(--faint); font-size: 13.5px; }
-  .footnote-line a { color: var(--violet); font-weight: 600; }
+  .footnote-line a { color: var(--accent-text); font-weight: 600; }
 
   /* ---- theme studio ---- */
   .studio { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); gap: 22px; align-items: start; }
@@ -336,9 +340,9 @@
     transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
   }
   .theme-tile:hover { transform: translateY(-3px); border-color: var(--line-strong); }
-  .theme-tile[aria-pressed="true"] { border-color: var(--violet); box-shadow: 0 0 0 3px var(--violet-soft), var(--shadow-soft); }
-  .theme-tile .swatch { height: 70px; display: flex; align-items: flex-end; padding: 10px; gap: 6px; background: var(--t-bg); }
-  .theme-tile .swatch i { width: 15px; height: 15px; border-radius: 5px; display: block; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16); }
+  .theme-tile[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow-soft); }
+  .theme-tile .swatch { height: 70px; display: flex; align-items: flex-end; padding: 10px; gap: 6px; background: linear-gradient(90deg, var(--t-rail) 22px, transparent 22px), var(--t-bg); padding-left: 32px; }
+  .theme-tile .swatch i { width: 15px; height: 15px; border-radius: 5px; display: block; box-shadow: inset 0 0 0 1px rgba(127, 140, 170, 0.4); }
   .theme-tile .swatch i:nth-child(1) { background: var(--t-a); }
   .theme-tile .swatch i:nth-child(2) { background: var(--t-b); }
   .theme-tile .swatch i:nth-child(3) { background: var(--t-c); }
@@ -347,7 +351,7 @@
   .theme-tile .meta em { font-style: normal; font-size: 10px; font-weight: 700; color: var(--faint); text-transform: uppercase; letter-spacing: 0.08em; }
   .theme-tile[aria-pressed="true"]::after {
     content: "✓"; position: absolute; top: 8px; right: 8px; width: 20px; height: 20px; display: grid; place-items: center;
-    border-radius: 50%; background: var(--violet); color: #fff; font-size: 11px; font-weight: 800;
+    border-radius: 50%; background: var(--accent); color: #fff; font-size: 11px; font-weight: 800;
   }
   .accent-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; color: var(--muted); font-size: 13px; font-weight: 600; }
   .accent-btn {
@@ -355,26 +359,27 @@
     box-shadow: 0 0 0 1px var(--line-strong); transition: transform .15s ease, box-shadow .15s ease;
   }
   .accent-btn:hover { transform: scale(1.12); }
-  .accent-btn[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--violet); }
+  .accent-btn[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
   .studio-right { position: sticky; top: 96px; }
 
   /* live preview mock */
   .preview-wrap { padding: 8px; border-radius: 22px; border: 1px solid var(--line-strong); background: var(--card); box-shadow: var(--shadow); }
   .preview {
-    --p-bg: #F6F4F0; --p-rail: #F6F4F0; --p-panel: #FFFDF9; --p-surface: #F1EEE9;
-    --p-text: #27242C; --p-muted: #6E6976; --p-accent: #6C4BD8; --p-accent2: #8B6CEB; --p-on: #FFFFFF;
+    --p-bg: #F1F4F9; --p-rail: #0A1024; --p-panel: #FFFFFF; --p-surface: #EBF0F8;
+    --p-text: #0B1026; --p-muted: #55607A; --p-rail-text: #F2F5FC; --p-rail-muted: #9BA7C4;
+    --p-accent: #0F62FE; --p-accent2: #4C8DFF; --p-on: #FFFFFF;
     display: grid; grid-template-columns: 156px minmax(0, 1fr); overflow: hidden; border-radius: 14px;
     background: var(--p-bg); color: var(--p-text); min-height: 348px;
     transition: background .3s ease, color .3s ease;
   }
-  .pv-rail { background: var(--p-rail); border-right: 1px solid color-mix(in srgb, var(--p-text) 12%, transparent); padding: 14px 10px; display: flex; flex-direction: column; gap: 3px; transition: background .3s ease; }
+  .pv-rail { background: var(--p-rail); color: var(--p-rail-text); border-right: 1px solid color-mix(in srgb, var(--p-text) 12%, transparent); padding: 14px 10px; display: flex; flex-direction: column; gap: 3px; transition: background .3s ease; }
   .pv-brand { display: flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 800; letter-spacing: -0.02em; padding: 2px 4px 12px; }
   .pv-logo { width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center; background: var(--p-accent); color: var(--p-on); font-size: 10px; font-weight: 800; }
-  .pv-nav { display: flex; align-items: center; gap: 7px; font-size: 10.5px; font-weight: 600; color: var(--p-muted); padding: 6px 8px; border-radius: 8px; }
+  .pv-nav { display: flex; align-items: center; gap: 7px; font-size: 10.5px; font-weight: 600; color: var(--p-rail-muted); padding: 6px 8px; border-radius: 8px; }
   .pv-nav i { width: 6px; height: 6px; border-radius: 2px; background: currentColor; opacity: .6; }
-  .pv-nav.is-on { background: color-mix(in srgb, var(--p-accent) 16%, transparent); color: var(--p-accent); font-weight: 750; }
-  .pv-nav.is-on i { opacity: 1; }
-  .pv-foot { margin-top: auto; font-size: 9px; color: var(--p-muted); padding: 8px 8px 0; }
+  .pv-nav.is-on { background: color-mix(in srgb, var(--p-rail-text) 14%, transparent); color: var(--p-rail-text); font-weight: 750; }
+  .pv-nav.is-on i { opacity: 1; background: var(--p-accent2); }
+  .pv-foot { margin-top: auto; font-size: 9px; color: var(--p-rail-muted); padding: 8px 8px 0; }
   .pv-main { padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
   .pv-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .pv-head b { display: block; font-size: 16px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; }
@@ -401,7 +406,7 @@
   .preview-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px; padding: 0 6px; font-size: 12.5px; color: var(--muted); }
   .preview-meta b { color: var(--ink); font-weight: 700; }
   .preview-meta span { display: inline-flex; align-items: center; gap: 6px; }
-  .preview-meta i { width: 9px; height: 9px; border-radius: 50%; background: var(--violet); display: inline-block; }
+  .preview-meta i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); display: inline-block; }
 
   /* ---- remap lab ---- */
   .lab-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 34px; align-items: start; }
@@ -411,7 +416,7 @@
   .check-list li b { color: var(--ink); font-weight: 650; }
   .check-list .tick {
     flex: none; width: 22px; height: 22px; margin-top: 2px; border-radius: 7px; display: grid; place-items: center;
-    background: var(--violet-soft); color: var(--violet); border: 1px solid color-mix(in srgb, var(--violet) 30%, transparent);
+    background: var(--accent-soft); color: var(--accent-text); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
   }
   .check-list .tick svg { width: 12px; height: 12px; }
   .lab-card { padding: 22px; }
@@ -425,15 +430,15 @@
     font: inherit; text-align: center; cursor: pointer;
     transition: border-color .18s ease, background .18s ease;
   }
-  .lab-stage:hover { border-color: var(--violet-2); }
-  .lab-stage.is-live { border-style: solid; border-color: var(--violet); background: var(--violet-soft); }
+  .lab-stage:hover { border-color: var(--accent-2); }
+  .lab-stage.is-live { border-style: solid; border-color: var(--accent); background: var(--accent-soft); }
   .lab-stage .hint { font-size: 14px; }
   .lab-stage .hint b { color: var(--ink); font-weight: 700; }
   .lab-stage .sub { font-size: 12.5px; color: var(--faint); }
   .lab-state { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
   .lab-state i { width: 8px; height: 8px; border-radius: 50%; background: var(--faint); }
-  .is-live .lab-state { color: var(--violet); }
-  .is-live .lab-state i { background: var(--violet); box-shadow: 0 0 0 4px var(--violet-soft); animation: pulse 1.2s ease-in-out infinite; }
+  .is-live .lab-state { color: var(--accent-text); }
+  .is-live .lab-state i { background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); animation: pulse 1.2s ease-in-out infinite; }
   @keyframes pulse { 50% { box-shadow: 0 0 0 9px transparent; } }
   .keys { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
   .keycap {
@@ -442,15 +447,15 @@
     font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: 0.03em; color: var(--ink);
     box-shadow: var(--shadow-soft); animation: pop .22s cubic-bezier(.2, .9, .3, 1.3);
   }
-  .keycap.out { background: var(--violet); border-color: var(--violet); color: #fff; border-bottom-color: color-mix(in srgb, var(--violet) 70%, #000); }
+  .keycap.out { background: var(--accent); border-color: var(--accent); color: #fff; border-bottom-color: color-mix(in srgb, var(--accent) 70%, #000); }
   .keycap.pass { background: var(--card-2); color: var(--muted); border-bottom-color: var(--line-strong); animation: none; box-shadow: none; }
-  .keys .arrow { font-size: 20px; color: var(--violet); font-weight: 700; }
+  .keys .arrow { font-size: 20px; color: var(--accent-text); font-weight: 700; }
   @keyframes pop { from { transform: scale(.86); opacity: .4; } to { transform: scale(1); opacity: 1; } }
   .lab-result { font-size: 14px; color: var(--muted); }
   .lab-result b { color: var(--ink); font-weight: 700; }
   .lab-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 16px; font-size: 12.5px; color: var(--faint); }
   .lab-legend kbd { font-size: 10.5px; padding: 2px 6px; }
-  .lab-legend .sep { color: var(--violet-2); }
+  .lab-legend .sep { color: var(--accent-text); }
   .lab-stop { display: none; margin-top: 14px; }
   .lab-stop.show { display: inline-flex; min-height: 40px; padding: 0 16px; font-size: 13px; }
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
@@ -461,35 +466,35 @@
   .bento .span4 { grid-column: span 4; }
   .bento .span6 { grid-column: span 6; }
   .bento .engine-demo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; }
-  .bento .engine-demo .arrow { color: var(--violet); font-weight: 700; }
+  .bento .engine-demo .arrow { color: var(--accent-text); font-weight: 700; }
   .wide-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; padding: 30px; overflow: hidden;
     background:
-      radial-gradient(420px 200px at 100% 0%, var(--violet-soft), transparent 70%),
+      radial-gradient(420px 200px at 100% 0%, var(--accent-soft), transparent 70%),
       var(--card);
   }
   .wide-card h3 { margin-top: 12px; font-size: 22px; }
   .wide-card p { max-width: 62ch; }
   .wide-stats { display: grid; grid-template-columns: repeat(3, auto); gap: 10px; }
   .wide-stats div { padding: 12px 16px; border-radius: 14px; background: var(--card-2); border: 1px solid var(--line); text-align: center; }
-  .wide-stats b { display: block; font-size: 22px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; color: var(--violet); }
+  .wide-stats b { display: block; font-size: 22px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; color: var(--accent-text); }
   .wide-stats span { font-size: 11.5px; color: var(--muted); font-weight: 600; white-space: nowrap; }
 
   /* ---- tools rail ---- */
   .tools-grid { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 18px; align-items: start; }
   .tool-rail { padding: 14px 12px; }
-  .rail-title { font-size: 11px; font-weight: 750; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); padding: 6px 10px 10px; }
   .tool-list { display: grid; gap: 2px; }
+  .rail-group { grid-column: 1 / -1; padding: 10px 12px 4px; font-size: 12px; font-weight: 700; color: var(--faint); }
   .tool-btn {
     display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 12px; border-radius: 11px;
     border: 1px solid transparent; background: transparent; color: var(--muted); font: inherit; font-size: 13.5px; font-weight: 600;
     text-align: left; cursor: pointer; transition: background .15s ease, color .15s ease, border-color .15s ease;
   }
-  .tool-btn:hover { background: var(--violet-soft); color: var(--ink); }
-  .tool-btn[aria-pressed="true"] { background: var(--violet); color: #fff; border-color: var(--violet); font-weight: 700; box-shadow: 0 8px 20px -10px rgba(108, 75, 216, 0.8); }
+  .tool-btn:hover { background: var(--accent-soft); color: var(--ink); }
+  .tool-btn[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 700; box-shadow: 0 8px 20px -10px rgba(15, 98, 254, 0.8); }
   .tool-btn .tool-no { font-family: var(--mono); font-size: 10px; opacity: .55; width: 18px; flex: none; }
-  .tool-btn .new { margin-left: auto; font-size: 9px; font-weight: 800; letter-spacing: 0.08em; padding: 2px 7px; border-radius: 999px; background: color-mix(in srgb, var(--violet) 14%, transparent); color: var(--violet); }
+  .tool-btn .new { margin-left: auto; font-size: 9px; font-weight: 800; letter-spacing: 0.08em; padding: 2px 7px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent-text); }
   .tool-btn[aria-pressed="true"] .new { background: rgba(255, 255, 255, 0.22); color: #fff; }
-  .tool-detail { padding: 30px; min-height: 100%; display: flex; flex-direction: column; }
+  .tool-detail { position: sticky; top: 96px; padding: 30px; display: flex; flex-direction: column; }
   .tool-tags { display: flex; flex-wrap: wrap; gap: 8px; }
   .tool-detail h3 { margin: 16px 0 8px; font-size: clamp(24px, 3vw, 34px); letter-spacing: -0.035em; font-weight: 800; }
   .tool-detail p.tool-desc { margin: 0; color: var(--muted); font-size: 16.5px; max-width: 56ch; }
@@ -497,11 +502,15 @@
   .tool-facts div { padding: 14px 16px; border-radius: 14px; background: var(--card-2); border: 1px solid var(--line); }
   .tool-facts span { display: block; font-size: 10.5px; font-weight: 750; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); margin-bottom: 3px; }
   .tool-facts b { font-size: 13.5px; font-weight: 650; color: var(--ink); }
-  .tool-tip { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0 0; padding: 14px 16px; border-radius: 14px; background: var(--violet-soft); border: 1px dashed color-mix(in srgb, var(--violet) 34%, transparent); color: var(--muted); font-size: 13.5px; }
-  .tool-tip svg { flex: none; width: 16px; height: 16px; margin-top: 2px; color: var(--violet); }
+  .tool-tip { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0 0; padding: 14px 16px; border-radius: 14px; background: var(--accent-soft); border: 1px dashed color-mix(in srgb, var(--accent) 34%, transparent); color: var(--muted); font-size: 13.5px; }
+  .tool-detail p.tool-tip, .lab-card p.lab-result { margin-top: 14px; }
+  .tool-tip svg { flex: none; width: 16px; height: 16px; margin-top: 2px; color: var(--accent-text); }
   .tool-tip b { color: var(--ink); font-weight: 650; }
 
   /* ---- screens ---- */
+  .shot-switch { display: inline-flex; gap: 4px; margin-top: 22px; padding: 4px; border-radius: 13px; background: var(--card-2); border: 1px solid var(--line); }
+  .shot-switch button { min-height: 38px; padding: 0 18px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); font: inherit; font-size: 14px; font-weight: 650; cursor: pointer; }
+  .shot-switch button[aria-pressed="true"] { background: var(--accent); color: #fff; }
   .gallery { columns: 2; column-gap: 18px; }
   .gallery figure {
     break-inside: avoid; margin: 0 0 18px; border: 1px solid var(--line); border-radius: var(--radius);
@@ -524,7 +533,7 @@
   .step::before {
     counter-increment: step; content: counter(step);
     width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
-    font-size: 14px; font-weight: 800; background: var(--violet-soft); border: 1px solid color-mix(in srgb, var(--violet) 34%, transparent); color: var(--violet);
+    font-size: 14px; font-weight: 800; background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent); color: var(--accent-text);
   }
   .step h3 { margin: 5px 0 4px; font-size: 16px; letter-spacing: -0.015em; }
   .step p { margin: 0; color: var(--muted); font-size: 14px; }
@@ -543,7 +552,7 @@
   details { border-bottom: 1px solid var(--line); padding: 20px 2px; }
   details summary { cursor: pointer; font-weight: 650; font-size: 16px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
   details summary::-webkit-details-marker { display: none; }
-  details summary::after { content: "+"; color: var(--violet); font-size: 22px; line-height: 1; font-weight: 500; }
+  details summary::after { content: "+"; color: var(--accent-text); font-size: 22px; line-height: 1; font-weight: 500; }
   details[open] summary::after { content: "–"; }
   details p { color: var(--muted); font-size: 14.5px; margin: 12px 0 0; max-width: 80ch; }
 
@@ -552,7 +561,7 @@
     margin-top: 86px;
     border-radius: 30px; border: 1px solid var(--line-strong);
     background:
-      radial-gradient(620px 260px at 14% 0%, var(--violet-soft), transparent 70%),
+      radial-gradient(620px 260px at 14% 0%, var(--accent-soft), transparent 70%),
       radial-gradient(540px 280px at 92% 110%, color-mix(in srgb, var(--cyan) 14%, transparent), transparent 70%),
       var(--card);
     box-shadow: var(--shadow);
@@ -567,7 +576,7 @@
   }
   .cta > * { position: relative; }
   .cta h2 { margin: 0; font-size: clamp(30px, 3.8vw, 48px); letter-spacing: -0.04em; line-height: 1.04; font-weight: 800; }
-  .cta h2 .serif { font-family: var(--serif); font-style: italic; font-weight: 500; color: var(--violet); }
+  .cta h2 .serif { font-family: var(--serif); font-style: italic; font-weight: 500; color: var(--accent-text); }
   .cta p { color: var(--muted); margin: 14px 0 0; font-size: 16px; }
   .cta-actions { display: flex; flex-direction: column; gap: 10px; align-items: stretch; }
   .cta .btn { min-height: 54px; padding: 0 26px; font-size: 15.5px; }
@@ -659,11 +668,11 @@
         <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
         GitHub
       </a>
-      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch between ivory and dark look" aria-pressed="false" title="Switch look">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch between light and dark look" aria-pressed="false" title="Switch look">
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.3 4.3l1.6 1.6M18.1 18.1l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.3 19.7l1.6-1.6M18.1 5.9l1.6-1.6"/></svg>
         <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
       </button>
-      <a class="btn btn-primary" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.5/Sidekick-2.0.5-Setup.exe">Download</a>
+      <a class="btn btn-primary" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.1.0/Sidekick-2.1.0-Setup.exe">Download</a>
     </div>
   </div>
 </header>
@@ -674,19 +683,19 @@
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <span class="pill"><i aria-hidden="true"></i> Version 2.0.5 · Windows 10 &amp; 11 · Ubuntu Linux</span>
+          <span class="pill"><i aria-hidden="true"></i> Version 2.1.0 · Windows 10 &amp; 11 · Ubuntu Linux</span>
           <h1>Your keyboard,<br><span class="serif">exactly the way you want it.</span></h1>
           <p class="lead">
             Remap any key, chain shortcuts into macros, switch profiles per app, reshape your
-            microphone and reach twenty-four desktop tools — now in a calmer Sidekick redesign
+            microphone and reach twenty-five desktop tools — in one clear app
             for Windows and Ubuntu Linux, with no account and no telemetry.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.5/Sidekick-2.0.5-Setup.exe">
+            <a class="btn btn-primary" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.1.0/Sidekick-2.1.0-Setup.exe">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
               Download for Windows <small>· 51 MB</small>
             </a>
-            <a class="btn btn-ghost" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.5/Sidekick-2.0.5-Ubuntu-amd64.deb">
+            <a class="btn btn-ghost" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.1.0/Sidekick-2.1.0-Ubuntu-amd64.deb">
               Ubuntu .deb <small>· 76 MB</small>
             </a>
             <a class="btn btn-ghost" href="#features">See the features</a>
@@ -701,12 +710,14 @@
         <div class="hero-visual">
           <span class="float-chip one" aria-hidden="true"><b>CAPS LOCK</b> → <b>HOME</b></span>
           <div class="shot-frame">
-            <img src="assets/dashboard.png" alt="Sidekick dashboard in the calm new ivory theme" width="1360" height="860" fetchpriority="high">
+            <img src="assets/dashboard.png" data-shot="dashboard" alt="Sidekick Dashboard: the power button shows that mappings are on, above the mapping list and pinned tools" width="1360" height="860" fetchpriority="high">
           </div>
-          <span class="float-chip two" aria-hidden="true"><b>24</b> tools · <b>Ctrl K</b> to jump</span>
+          <span class="float-chip two" aria-hidden="true"><b>25</b> tools · <b>Ctrl K</b> to jump</span>
           <div class="shot-caption">
-            <span><strong>New in 2.0.5</strong> — Sidekick by Amue name and HEIC images</span>
-            <span>Ivory</span>
+            <!-- release:caption:start -->
+<span><strong>New in 2.1.0</strong> — YouTube Downloader, New look and Files and everyday tools</span>
+<!-- release:caption:end -->
+            <span id="heroLook">Daylight</span>
           </div>
         </div>
       </div>
@@ -716,9 +727,9 @@
       <div class="ticker-track">
         <ul>
           <li>Remap any key</li>
-          <li>24 desktop tools</li>
+          <li>25 desktop tools</li>
           <li>11 hand-tuned themes</li>
-          <li>Ivory light palette</li>
+          <li>Light and dark</li>
           <li>Voice FX</li>
           <li>Close to tray</li>
           <li>Works offline</li>
@@ -727,9 +738,9 @@
         </ul>
         <ul aria-hidden="true">
           <li>Remap any key</li>
-          <li>24 desktop tools</li>
+          <li>25 desktop tools</li>
           <li>11 hand-tuned themes</li>
-          <li>Ivory light palette</li>
+          <li>Light and dark</li>
           <li>Voice FX</li>
           <li>Close to tray</li>
           <li>Works offline</li>
@@ -743,7 +754,7 @@
   <div class="wrap stats-wrap">
     <div class="stats reveal">
       <div class="stat"><b>11</b><span>hand-tuned themes</span></div>
-      <div class="stat"><b>24</b><span>built-in desktop tools</span></div>
+      <div class="stat"><b>25</b><span>built-in desktop tools</span></div>
       <div class="stat"><b><em>6</em></b><span>accent colours</span></div>
       <div class="stat"><b>0</b><span>telemetry or accounts</span></div>
     </div>
@@ -752,38 +763,32 @@
   <!-- ============ WHAT'S NEW ============ -->
   <section id="new">
     <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">What's new in 2.0.5</span>
-        <h2>A new name: Sidekick by Amue.</h2>
-        <p>Sidekick is now Sidekick by Amue. The new name shows in the window title, sidebar, Windows installer, shortcuts, updates and on this website. This release also adds HEIC and HEIF photos to the Image Compressor, along with dozens of other image formats, and gives tool pages and main pages cleaner spacing. Everything from 2.0.4, 2.0.3, 2.0.2, 2.0.1 and 2.0.0 is included: many more image formats, the new Sidekick logo, the calm ivory and graphite redesign, two crash fixes, background tools off until you turn them on, and the <b>Image Compressor</b> and <b>Video Compressor</b> in Tools — twenty-four tools in all. Your existing profiles, mappings and settings are kept. Windows Setup, the Windows zip and both Ubuntu Linux packages are attached to the 2.0.5 release.</p>
-      </div>
-      <div class="grid grid-4">
-        <article class="card new-card reveal">
-          <span class="tag">New name</span>
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 13.9 9l5.6 2-5.6 2L12 18.5 10.1 13 4.5 11l5.6-2L12 3.5Z"/><path d="M18.5 3.5v3M17 5h3M5.5 16.5v3M4 18h3"/></svg></div>
-          <h3>Sidekick by Amue</h3>
-          <p>Sidekick is now <b>Sidekick by Amue</b>. The new name shows in the title bar, the sidebar lockup, the Windows installer and its shortcuts, the update card and this website. Your install folder stays in the same place, so upgrades carry on in place and your profiles, mappings and settings are kept.</p>
-        </article>
-        <article class="card new-card reveal">
-          <span class="tag">Video</span>
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6.5" width="12" height="11" rx="2.5"/><path d="m15 10.5 6-3.5v10l-6-3.5"/></svg></div>
-          <h3>Video Compressor</h3>
-          <p>Shrink videos to MP4 with <b>lossless</b> (CRF 0) or <b>lossy</b> H.264 encoding, a quality slider, optional scale or max dimensions, batch support and optional overwrite. Compatible audio is copied in lossless mode; other tracks become high-bitrate AAC. It calls ffmpeg, so install ffmpeg and keep it on PATH, or point <code>SIDEKICK_FFMPEG</code> at it.</p>
-        </article>
-        <article class="card new-card reveal">
-          <span class="tag">Images</span>
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m4 16 4.5-4 3.5 3 2.5-2.5 5 4.5"/></svg></div>
-          <h3>Image Compressor</h3>
-          <p>Shrink PNG, JPEG, WebP, BMP and TIFF images with lossless or lossy compression. Preview the saving before writing, pick Auto, JPEG, WebP or PNG output, scale or fit to max dimensions, and batch a whole folder. A “_compressed” copy is saved unless overwrite is on.</p>
-        </article>
-        <article class="card new-card reveal">
-          <span class="tag">Details</span>
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18" cy="17" r="2.4"/></svg></div>
-          <h3>Cleaner Tools and Settings</h3>
-          <p>Settings puts startup, appearance, keyboard, shortcuts and diagnostics into tidy collapsible cards. Voice FX gathers listening, recording and presets on one page, with output routing and virtual-cable setup under Advanced audio settings. Command palette now jumps straight to Settings sections.</p>
-        </article>
-      </div>
-      <p class="footnote-line reveal">Everything from earlier releases is still here: low-level Windows remapping, per-app overrides, Profiles, Voice FX with 48 kHz WAV recording, Spotlight on Alt+Space, Print Screen capture, Find My Mouse anywhere, Explorer right-click tools, the built-in GitHub update checker, and all twenty-four tools. Text Expander, Volume Controller and Window Manager were removed in 1.9.2. Spotlight only opens Google in your browser when you pick a web search, and the mouse-shake watcher stays on this computer. Background tools are off on a fresh install: Spotlight, Quick Screenshot, Find My Mouse and Clipboard Manager stay quiet until you turn them on from their tool pages.</p>
+      <!-- release:whatsnew:start -->
+<div class="section-head reveal">
+  <span class="eyebrow">What's new in 2.1.0</span>
+  <h2>A YouTube Downloader, a fresh look and more in every tool.</h2>
+  <p>Sidekick has a new YouTube Downloader, a more colourful design in light and dark, and useful new features in nearly every tool. Everything from earlier releases is included, and your profiles, mappings and settings are kept. Windows Setup, the Windows zip and both Ubuntu Linux packages are attached to the 2.1.0 release.</p>
+</div>
+<div class="grid grid-4">
+  <article class="card new-card reveal">
+    <h3>YouTube Downloader</h3>
+    <p>• New <b>YouTube Downloader</b>: save a video up to 4K, or only its sound as MP3, M4A, Opus or WAV.<br>• Subtitles, whole playlists and cutting out one part of a video work too.<br>• Press <b>Set up</b> once to get its free helper programs, about 107 MB. Only save videos that are yours or that you are allowed to download.</p>
+  </article>
+  <article class="card new-card reveal">
+    <h3>New look</h3>
+    <p>• A new design in light and dark, with a coloured header for every tool and pinned tools as cards on the Dashboard.<br>• Eleven themes, clearer lists and better spacing in small windows.</p>
+  </article>
+  <article class="card new-card reveal">
+    <h3>Files and everyday tools</h3>
+    <p>• <b>Video Compressor</b> can download ffmpeg for you, cut a part and remove the sound.<br>• <b>Image Compressor</b> keeps phone photos the right way up and can keep the photo details.<br>• Favourite apps, window and delayed screenshots, pinned clips, a stopwatch, and MP3 files in the Soundboard.<br>• Duplicate Files can look at one kind of file, and Empty Folders also finds empty files.</p>
+  </article>
+  <article class="card new-card reveal">
+    <h3>Network, system and input</h3>
+    <p>• Ping and jitter in the speed test, saved and nearby Wi-Fi networks, and your own DNS servers.<br>• Busiest apps and free storage in Performance, and sleep, restart or shut down later in Power Plans.<br>• F6 starts and stops the Auto Clicker, the numpad has arrow keys, and Dead Pixel Test has a stuck-pixel fixer.</p>
+  </article>
+</div>
+<!-- release:whatsnew:end -->
+      <p class="footnote-line reveal">Everything from earlier releases is still here: low-level Windows remapping, per-app overrides, Profiles, Voice FX with 48 kHz WAV recording, Spotlight on Alt+Space, Print Screen capture, Find My Mouse anywhere, Explorer right-click tools, the built-in GitHub update checker, and all twenty-four tools. Text Expander, Volume Controller and Window Manager were removed in 1.9.2. Spotlight only opens Google in your browser when you pick a web search, and the mouse-shake watcher stays on this computer. Background tools are off on a fresh install: Spotlight, Quick Screenshot, Find My Mouse and Clipboard Manager stay quiet until you turn them on.</p>
     </div>
   </section>
 
@@ -798,27 +803,27 @@
       <div class="studio">
         <div>
           <div class="themes reveal" role="group" aria-label="Themes">
-            <button class="theme-tile" type="button" data-theme-id="graphite" aria-pressed="false" style="--t-bg:#131314;--t-a:#1E1F20;--t-b:#282A2C;--t-c:#8B6CEB"><span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta"><b>Graphite</b><em>Dark</em></span></button>
-            <button class="theme-tile is-on" type="button" data-theme-id="daylight" aria-pressed="true" style="--t-bg:#F6F4F0;--t-a:#FFFDF9;--t-b:#F1EEE9;--t-c:#6C4BD8"><span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta"><b>Ivory</b><em>Light</em></span></button>
-            <button class="theme-tile" type="button" data-theme-id="midnight" aria-pressed="false" style="--t-bg:#0F1424;--t-a:#151B2E;--t-b:#1F273D;--t-c:#8B6CEB"><span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta"><b>Midnight</b><em>Dark</em></span></button>
-            <button class="theme-tile" type="button" data-theme-id="nord" aria-pressed="false" style="--t-bg:#222831;--t-a:#293039;--t-b:#313945;--t-c:#81A1C1"><span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta"><b>Nord</b><em>Dark</em></span></button>
-            <button class="theme-tile" type="button" data-theme-id="sand" aria-pressed="false" style="--t-bg:#F1EADB;--t-a:#FBF7EC;--t-b:#F5EEDF;--t-c:#B45309"><span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta"><b>Sand</b><em>Light</em></span></button>
-            <button class="theme-tile" type="button" data-theme-id="carbon" aria-pressed="false" style="--t-bg:#17181A;--t-a:#1D1F22;--t-b:#24272B;--t-c:#A78BFA"><span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta"><b>Carbon</b><em>Dark</em></span></button>
-            <button class="theme-tile" type="button" data-theme-id="ocean" aria-pressed="false" style="--t-bg:#0B1B22;--t-a:#10242D;--t-b:#17323D;--t-c:#38BDF8"><span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta"><b>Ocean</b><em>Dark</em></span></button>
-            <button class="theme-tile" type="button" data-theme-id="forest" aria-pressed="false" style="--t-bg:#10160F;--t-a:#161E15;--t-b:#1F2A1D;--t-c:#86C27A"><span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta"><b>Forest</b><em>Dark</em></span></button>
-            <button class="theme-tile" type="button" data-theme-id="plum" aria-pressed="false" style="--t-bg:#17131C;--t-a:#1E1826;--t-b:#2A2238;--t-c:#9B8CFF"><span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta"><b>Plum</b><em>Dark</em></span></button>
-            <button class="theme-tile" type="button" data-theme-id="mint" aria-pressed="false" style="--t-bg:#F2F6F3;--t-a:#FBF7EC;--t-b:#E9F1EC;--t-c:#12A150"><span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta"><b>Mint</b><em>Light</em></span></button>
-            <button class="theme-tile" type="button" data-theme-id="blush" aria-pressed="false" style="--t-bg:#FBF3F4;--t-a:#FBF7EC;--t-b:#F7E9EC;--t-c:#E5484D"><span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta"><b>Blush</b><em>Light</em></span></button>
-            <button class="theme-tile" type="button" data-theme-id="system" aria-pressed="false" style="--t-bg:linear-gradient(115deg,#131314 50%,#F1EADB 50%);--t-a:#8B6CEB;--t-b:#FBF7EC;--t-c:#6C4BD8"><span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta"><b>Follow Windows</b><em>Auto</em></span></button>
+            <button class="theme-tile" type="button" data-theme-id="dark" aria-pressed="false" style="--t-rail:#080C15;--t-bg:#0D121D;--t-a:#151B29;--t-b:#1E2739;--t-c:#0F62FE"><span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta"><b>Night</b><em>Dark</em></span></button>
+            <button class="theme-tile" type="button" data-theme-id="light" aria-pressed="true" style="--t-rail:#0A1024;--t-bg:#F1F4F9;--t-a:#FFFFFF;--t-b:#EBF0F8;--t-c:#0F62FE"><span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta"><b>Daylight</b><em>Light</em></span></button>
+            <button class="theme-tile" type="button" data-theme-id="midnight" aria-pressed="false" style="--t-rail:#12182A;--t-bg:#0F1424;--t-a:#151B2E;--t-b:#1F273D;--t-c:#0F62FE"><span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta"><b>Midnight</b><em>Dark</em></span></button>
+            <button class="theme-tile" type="button" data-theme-id="nord" aria-pressed="false" style="--t-rail:#262D36;--t-bg:#222831;--t-a:#293039;--t-b:#313945;--t-c:#0F62FE"><span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta"><b>Nord</b><em>Dark</em></span></button>
+            <button class="theme-tile" type="button" data-theme-id="sand" aria-pressed="false" style="--t-rail:#2A231A;--t-bg:#F1EADB;--t-a:#FBF7EC;--t-b:#EFE6D3;--t-c:#0F62FE"><span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta"><b>Sand</b><em>Light</em></span></button>
+            <button class="theme-tile" type="button" data-theme-id="carbon" aria-pressed="false" style="--t-rail:#1A1C1F;--t-bg:#17181A;--t-a:#1D1F22;--t-b:#24272B;--t-c:#0F62FE"><span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta"><b>Carbon</b><em>Dark</em></span></button>
+            <button class="theme-tile" type="button" data-theme-id="ocean" aria-pressed="false" style="--t-rail:#0E2029;--t-bg:#0B1B22;--t-a:#10242D;--t-b:#17323D;--t-c:#0F62FE"><span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta"><b>Ocean</b><em>Dark</em></span></button>
+            <button class="theme-tile" type="button" data-theme-id="forest" aria-pressed="false" style="--t-rail:#131A12;--t-bg:#10160F;--t-a:#161E15;--t-b:#1F2A1D;--t-c:#0F62FE"><span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta"><b>Forest</b><em>Dark</em></span></button>
+            <button class="theme-tile" type="button" data-theme-id="plum" aria-pressed="false" style="--t-rail:#1A1521;--t-bg:#17131C;--t-a:#1E1826;--t-b:#2A2238;--t-c:#0F62FE"><span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta"><b>Plum</b><em>Dark</em></span></button>
+            <button class="theme-tile" type="button" data-theme-id="mint" aria-pressed="false" style="--t-rail:#0F231A;--t-bg:#F2F6F3;--t-a:#FFFFFF;--t-b:#E7F0EA;--t-c:#0F62FE"><span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta"><b>Mint</b><em>Light</em></span></button>
+            <button class="theme-tile" type="button" data-theme-id="blush" aria-pressed="false" style="--t-rail:#2B141B;--t-bg:#FBF3F4;--t-a:#FFFFFF;--t-b:#F7E8EB;--t-c:#0F62FE"><span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta"><b>Blush</b><em>Light</em></span></button>
+            <button class="theme-tile" type="button" data-theme-id="system" aria-pressed="false" style="--t-rail:#0A1024;--t-bg:linear-gradient(115deg,#0D121D 50%,#F1F4F9 50%);--t-a:#151B29;--t-b:#FFFFFF;--t-c:#0F62FE"><span class="swatch" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta"><b>Follow Windows</b><em>Auto</em></span></button>
           </div>
           <div class="accent-row reveal" role="group" aria-label="Accent colour">
             <span>Accent</span>
-            <button class="accent-btn" type="button" data-accent="violet" aria-label="Violet accent" aria-pressed="true" style="background:linear-gradient(135deg,#6C4BD8,#8B6CEB)"></button>
-            <button class="accent-btn" type="button" data-accent="blue" aria-label="Blue accent" aria-pressed="false" style="background:linear-gradient(135deg,#4D7CFE,#60A5FA)"></button>
-            <button class="accent-btn" type="button" data-accent="cyan" aria-label="Cyan accent" aria-pressed="false" style="background:linear-gradient(135deg,#2DD4BF,#38BDF8)"></button>
-            <button class="accent-btn" type="button" data-accent="magenta" aria-label="Magenta accent" aria-pressed="false" style="background:linear-gradient(135deg,#D946EF,#F472B6)"></button>
-            <button class="accent-btn" type="button" data-accent="amber" aria-label="Amber accent" aria-pressed="false" style="background:linear-gradient(135deg,#F59E0B,#FBBF24)"></button>
-            <button class="accent-btn" type="button" data-accent="rose" aria-label="Rose accent" aria-pressed="false" style="background:linear-gradient(135deg,#F43F5E,#FB7185)"></button>
+            <button class="accent-btn" type="button" data-accent="blue" aria-label="Blue accent" aria-pressed="true" style="background:linear-gradient(135deg,#0F62FE,#4C8DFF)"></button>
+            <button class="accent-btn" type="button" data-accent="violet" aria-label="Violet accent" aria-pressed="false" style="background:linear-gradient(135deg,#6C4BD8,#8B6CEB)"></button>
+            <button class="accent-btn" type="button" data-accent="cyan" aria-label="Teal accent" aria-pressed="false" style="background:linear-gradient(135deg,#0E9AA7,#35C5D0)"></button>
+            <button class="accent-btn" type="button" data-accent="magenta" aria-label="Pink accent" aria-pressed="false" style="background:linear-gradient(135deg,#D946EF,#F472B6)"></button>
+            <button class="accent-btn" type="button" data-accent="amber" aria-label="Amber accent" aria-pressed="false" style="background:linear-gradient(135deg,#E08A00,#FBBF24)"></button>
+            <button class="accent-btn" type="button" data-accent="rose" aria-label="Red accent" aria-pressed="false" style="background:linear-gradient(135deg,#F43F5E,#FB7185)"></button>
           </div>
         </div>
         <div class="studio-right reveal">
@@ -828,32 +833,33 @@
                 <div class="pv-brand"><span class="pv-logo">S</span> Sidekick</div>
                 <div class="pv-nav is-on"><i></i>Dashboard</div>
                 <div class="pv-nav"><i></i>Key Mapper</div>
-                <div class="pv-nav"><i></i>Profiles</div>
+                <div class="pv-nav"><i></i>Key Tester</div>
                 <div class="pv-nav"><i></i>Voice FX</div>
+                <div class="pv-nav"><i></i>Profiles</div>
                 <div class="pv-nav"><i></i>Tools</div>
-                <div class="pv-foot">Version 2.0.5</div>
+                <div class="pv-foot">Version 2.1.0</div>
               </div>
               <div class="pv-main" aria-hidden="true">
                 <div class="pv-head">
-                  <div><b>Dashboard</b><span>Overview of your keyboard workspace</span></div>
-                  <span class="pv-pill">Jump to anything · Ctrl K</span>
+                  <div><b>Dashboard</b><span>Your keyboard and tools at a glance</span></div>
+                  <span class="pv-pill">Search · Ctrl K</span>
                 </div>
                 <div class="pv-cards">
-                  <div class="pv-card"><span>Mappings</span><b>7</b><em>6 enabled</em></div>
-                  <div class="pv-card"><span>Active profile</span><b>Default</b><em>6 mapping(s)</em></div>
+                  <div class="pv-card"><span>Mappings on</span><b>5 of 6</b><em>Everything is live</em></div>
+                  <div class="pv-card"><span>Active profile</span><b>Default</b><em>6 mappings</em></div>
                 </div>
                 <div class="pv-card pv-list">
                   <div class="pv-row"><span class="pv-key">CAPS LOCK</span><i>→</i><span>HOME</span><em>ON</em></div>
                   <div class="pv-row"><span class="pv-key">F14</span><i>→</i><span>CTRL + C</span><em>ON</em></div>
                   <div class="pv-row"><span class="pv-key">F15</span><i>→</i><span>CTRL + V</span><em>ON</em></div>
                 </div>
-                <div class="pv-actions"><span class="pv-btn">+ New mapping</span><span class="pv-ghost">Settings</span></div>
+                <div class="pv-actions"><span class="pv-btn">+ New mapping</span><span class="pv-ghost">Pause</span></div>
               </div>
             </div>
           </div>
           <div class="preview-meta">
-            <span><i aria-hidden="true"></i><b id="previewLabel">Ivory · Light · Violet accent</b></span>
-            <button class="btn btn-ghost" id="siteThemeBtn" type="button" style="min-height:38px;padding:0 14px;font-size:12.5px">Try this page in Graphite</button>
+            <span><i aria-hidden="true"></i><b id="previewLabel">Daylight · Light · Blue accent</b></span>
+            <button class="btn btn-ghost" id="siteThemeBtn" type="button" style="min-height:38px;padding:0 14px;font-size:12.5px">Try this page in Night</button>
           </div>
         </div>
       </div>
@@ -945,7 +951,7 @@
           <div>
             <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor" stroke="none"/></svg></div>
             <h3>Yours, and private</h3>
-            <p>No accounts and no telemetry. Settings and mappings live in a local SQLite file and recordings stay in your AppData folder. Only three things use the internet, and each one is your choice or easy to switch off: the update check (it reads the public GitHub release page, and Settings → Updates turns it off), the Network Speed Test (Cloudflare) and links you open.</p>
+            <p>No accounts and no telemetry. Settings and mappings live in a local SQLite file and recordings stay in your AppData folder. Only a few things use the internet, and each one is your choice or easy to switch off: the update check (it reads the public GitHub release page, and Settings → Updates turns it off), the network tests you start yourself (Network Speed Test and the DNS speed test), videos you download from YouTube and links you open.</p>
           </div>
           <div class="wide-stats">
             <div><b>0</b><span>accounts</span></div>
@@ -962,53 +968,58 @@
     <div class="wrap">
       <div class="section-head reveal">
         <span class="eyebrow">Tools</span>
-        <h2>Twenty-four desktop tools, and the best ones work from any app.</h2>
-        <p>Open Tools with Alt+6 or type Ctrl+K. Background tools are off by default: turn one on in its page to use Alt+Space for Spotlight, Print Screen for the screenshot popup, Ctrl+Alt+M or a mouse shake for Find My Mouse, or background clipboard recording. Explorer right-click tools work for folders. New in 2.0.5: Sidekick by Amue name and HEIC images in Image Compressor. Pick a tool to read what it does.</p>
+        <h2>Twenty-five desktop tools, and the best ones work from any app.</h2>
+        <p>Open Tools with Alt+6 or type Ctrl+K. Background tools are off by default: turn one on from the Dashboard or its own page to use Alt+Space for Spotlight, Print Screen for the screenshot popup, Ctrl+Alt+M or a mouse shake for Find My Mouse, or background clipboard recording. Right-click a folder in Explorer to clean, compare or compress what is inside. Image Compressor opens HEIC images too. Pick a tool to read what it does.</p>
       </div>
       <div class="tools-grid">
         <div class="card tool-rail reveal">
-          <div class="rail-title">Tools</div>
           <div class="tool-list" role="group" aria-label="Desktop tools">
+            <div class="rail-group">Everyday</div>
             <button class="tool-btn" type="button" data-tool="launcher" aria-pressed="false"><span class="tool-no">01</span>App Launcher</button>
             <button class="tool-btn" type="button" data-tool="screenshot" aria-pressed="false"><span class="tool-no">02</span>Quick Screenshot</button>
-            <button class="tool-btn" type="button" data-tool="findmouse" aria-pressed="false"><span class="tool-no">03</span>Find My Mouse</button>
-            <button class="tool-btn" type="button" data-tool="timer" aria-pressed="true"><span class="tool-no">04</span>Floating Timer</button>
-            <button class="tool-btn" type="button" data-tool="clipboard" aria-pressed="false"><span class="tool-no">05</span>Clipboard Manager</button>
-            <button class="tool-btn" type="button" data-tool="soundboard" aria-pressed="false"><span class="tool-no">06</span>Soundboard</button>
-            <button class="tool-btn" type="button" data-tool="dns" aria-pressed="false"><span class="tool-no">07</span>DNS Switcher</button>
-            <button class="tool-btn" type="button" data-tool="wifi" aria-pressed="false"><span class="tool-no">08</span>Wi-Fi</button>
-            <button class="tool-btn" type="button" data-tool="bandwidth" aria-pressed="false"><span class="tool-no">09</span>Bandwidth Limiter</button>
-            <button class="tool-btn" type="button" data-tool="speedtest" aria-pressed="false"><span class="tool-no">10</span>Network Speed Test</button>
-            <button class="tool-btn" type="button" data-tool="performance" aria-pressed="false"><span class="tool-no">11</span>Performance</button>
-            <button class="tool-btn" type="button" data-tool="systeminfo" aria-pressed="false"><span class="tool-no">12</span>System Info</button>
-            <button class="tool-btn" type="button" data-tool="empty" aria-pressed="false"><span class="tool-no">13</span>Empty Folders</button>
-            <button class="tool-btn" type="button" data-tool="duplicates" aria-pressed="false"><span class="tool-no">14</span>Duplicate Files</button>
-            <button class="tool-btn" type="button" data-tool="imagecompress" aria-pressed="false"><span class="tool-no">15</span>Image Compressor<span class="new">New</span></button>
-            <button class="tool-btn" type="button" data-tool="videocompress" aria-pressed="false"><span class="tool-no">16</span>Video Compressor<span class="new">New</span></button>
-            <button class="tool-btn" type="button" data-tool="power" aria-pressed="false"><span class="tool-no">17</span>Power Plans</button>
-            <button class="tool-btn" type="button" data-tool="focus" aria-pressed="false"><span class="tool-no">18</span>Focus Mode</button>
-            <button class="tool-btn" type="button" data-tool="controller" aria-pressed="false"><span class="tool-no">19</span>Controller Tester</button>
-            <button class="tool-btn" type="button" data-tool="latency" aria-pressed="false"><span class="tool-no">20</span>Keyboard Latency</button>
-            <button class="tool-btn" type="button" data-tool="deadpixel" aria-pressed="false"><span class="tool-no">21</span>Dead Pixel Test</button>
-            <button class="tool-btn" type="button" data-tool="numpad" aria-pressed="false"><span class="tool-no">22</span>Virtual Numpad</button>
-            <button class="tool-btn" type="button" data-tool="macropad" aria-pressed="false"><span class="tool-no">23</span>Macro Keyboard</button>
-            <button class="tool-btn" type="button" data-tool="autoclicker" aria-pressed="false"><span class="tool-no">24</span>Auto Clicker</button>
+            <button class="tool-btn" type="button" data-tool="clipboard" aria-pressed="false"><span class="tool-no">03</span>Clipboard Manager</button>
+            <button class="tool-btn" type="button" data-tool="findmouse" aria-pressed="false"><span class="tool-no">04</span>Find My Mouse</button>
+            <button class="tool-btn" type="button" data-tool="timer" aria-pressed="true"><span class="tool-no">05</span>Floating Timer</button>
+            <button class="tool-btn" type="button" data-tool="focus" aria-pressed="false"><span class="tool-no">06</span>Focus Mode</button>
+            <button class="tool-btn" type="button" data-tool="soundboard" aria-pressed="false"><span class="tool-no">07</span>Soundboard</button>
+            <div class="rail-group">Files</div>
+            <button class="tool-btn" type="button" data-tool="youtube" aria-pressed="false"><span class="tool-no">08</span>YouTube Downloader</button>
+            <button class="tool-btn" type="button" data-tool="imagecompress" aria-pressed="false"><span class="tool-no">09</span>Image Compressor</button>
+            <button class="tool-btn" type="button" data-tool="videocompress" aria-pressed="false"><span class="tool-no">10</span>Video Compressor</button>
+            <button class="tool-btn" type="button" data-tool="duplicates" aria-pressed="false"><span class="tool-no">11</span>Duplicate Files</button>
+            <button class="tool-btn" type="button" data-tool="empty" aria-pressed="false"><span class="tool-no">12</span>Empty Folders</button>
+            <div class="rail-group">Network</div>
+            <button class="tool-btn" type="button" data-tool="speedtest" aria-pressed="false"><span class="tool-no">13</span>Network Speed Test</button>
+            <button class="tool-btn" type="button" data-tool="wifi" aria-pressed="false"><span class="tool-no">14</span>Wi-Fi</button>
+            <button class="tool-btn" type="button" data-tool="dns" aria-pressed="false"><span class="tool-no">15</span>DNS Switcher</button>
+            <button class="tool-btn" type="button" data-tool="bandwidth" aria-pressed="false"><span class="tool-no">16</span>Bandwidth Limiter</button>
+            <div class="rail-group">System</div>
+            <button class="tool-btn" type="button" data-tool="performance" aria-pressed="false"><span class="tool-no">17</span>Performance</button>
+            <button class="tool-btn" type="button" data-tool="systeminfo" aria-pressed="false"><span class="tool-no">18</span>System Info</button>
+            <button class="tool-btn" type="button" data-tool="power" aria-pressed="false"><span class="tool-no">19</span>Power Plans</button>
+            <div class="rail-group">Input</div>
+            <button class="tool-btn" type="button" data-tool="macropad" aria-pressed="false"><span class="tool-no">20</span>Macro Keyboard</button>
+            <button class="tool-btn" type="button" data-tool="numpad" aria-pressed="false"><span class="tool-no">21</span>Virtual Numpad</button>
+            <button class="tool-btn" type="button" data-tool="autoclicker" aria-pressed="false"><span class="tool-no">22</span>Auto Clicker</button>
+            <div class="rail-group">Tests</div>
+            <button class="tool-btn" type="button" data-tool="controller" aria-pressed="false"><span class="tool-no">23</span>Controller Tester</button>
+            <button class="tool-btn" type="button" data-tool="latency" aria-pressed="false"><span class="tool-no">24</span>Keyboard Latency</button>
+            <button class="tool-btn" type="button" data-tool="deadpixel" aria-pressed="false"><span class="tool-no">25</span>Dead Pixel Test</button>
           </div>
         </div>
         <div class="card tool-detail reveal" id="toolDetail" aria-live="polite">
           <div class="tool-tags">
-            <span class="tag" id="toolCat">Focus</span>
-            <span class="tag" id="toolNew" hidden>New in 2.0.0</span>
+            <span class="tag" id="toolCat">Everyday</span>
           </div>
           <h3 id="toolName">Floating Timer</h3>
-          <p class="tool-desc" id="toolDesc">A countdown that stays above other windows while you work. Start it from the page or pop out the floating timer.</p>
+          <p class="tool-desc" id="toolDesc">A countdown that stays above other windows while you work. Drag the small window anywhere and click it to pause.</p>
           <div class="tool-facts">
             <div><span>Where</span><b id="toolWhere">Tools → Floating Timer</b></div>
             <div><span>Open it</span><b>Alt+6, or Ctrl+K and type the name</b></div>
           </div>
           <p class="tool-tip">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5.9 1.2.9 2V17h5.2v-1.1c0-.8.3-1.5.9-2A6 6 0 0 0 12 3Z"/><path d="M9.5 20.5h5"/></svg>
-            <span id="toolTip"><b>Good to know:</b> presets cover 1, 5, 10 and 25 minutes, or type any custom time.</span>
+            <span id="toolTip"><b>Good to know:</b> presets run from 1 to 45 minutes, or type your own length.</span>
           </p>
         </div>
       </div>
@@ -1020,21 +1031,24 @@
     <div class="wrap">
       <div class="section-head reveal">
         <span class="eyebrow">Screens</span>
-        <h2>Quiet, calm, and built for a keyboard.</h2>
-        <p>Ivory is the calm new default; Graphite shows the dark side. Both ship in 2.0.5 — try Ocean, Plum or Blush and they change everything, not just the background.</p>
+        <h2>One clear design, by day and by night.</h2>
+        <p>A navy rail for finding your way, a clean workspace beside it. Switch between Daylight and Night to see every screen in both.</p>
+        <div class="shot-switch" role="group" aria-label="Screenshot theme">
+          <button type="button" data-look="paper" aria-pressed="true">Daylight</button>
+          <button type="button" data-look="ink" aria-pressed="false">Night</button>
+        </div>
       </div>
       <div class="gallery">
-        <figure class="reveal"><img src="assets/dashboard.png" alt="Sidekick dashboard in the calm Ivory light theme with engine status, recent mappings and pinned tools" loading="lazy" width="1360" height="860"><figcaption><b>Dashboard</b><span>Ivory · light</span></figcaption></figure>
-        <figure class="reveal"><img src="assets/mapper.png" alt="Key Mapper with live shortcut rows in the Ivory theme" loading="lazy" width="1360" height="860"><figcaption><b>Key Mapper</b><span>Ivory · mappings</span></figcaption></figure>
-        <figure class="reveal"><img src="assets/tools.png" alt="Tools page in the Ivory theme showing the card grid with twenty-four utilities" loading="lazy" width="1366" height="768"><figcaption><b>Tools</b><span>Ivory · twenty-four tools</span></figcaption></figure>
-        <figure class="reveal"><img src="assets/video-compressor.png" alt="Video Compressor page with lossless and lossy modes, quality slider and resize options" loading="lazy" width="1366" height="768"><figcaption><b>Video Compressor</b><span>Lossless or lossy</span></figcaption></figure>
-        <figure class="reveal"><img src="assets/voice-fx.png" alt="Voice FX page with live listening, recording and presets" loading="lazy" width="1360" height="860"><figcaption><b>Voice FX</b><span>Presets, levels, recording</span></figcaption></figure>
-        <figure class="reveal"><img src="assets/key-tester.png" alt="Key Tester with the live keyboard diagram in the Ivory theme" loading="lazy" width="1360" height="860"><figcaption><b>Key Tester</b><span>See every key Windows sends</span></figcaption></figure>
-        <figure class="reveal"><img src="assets/mapping-editor.png" alt="New mapping editor with trigger recording and output options" loading="lazy" width="912" height="792"><figcaption><b>Mapping editor</b><span>Record, pick or script</span></figcaption></figure>
-        <figure class="reveal"><img src="assets/settings.png" alt="Settings page with General and the eleven live theme previews" loading="lazy" width="1366" height="768"><figcaption><b>Settings</b><span>Themes, shortcuts, diagnostics</span></figcaption></figure>
-        <figure class="reveal"><img src="assets/tools-dark.png" alt="Tools page in the Graphite dark theme" loading="lazy" width="1360" height="860"><figcaption><b>Tools</b><span>Graphite · dark</span></figcaption></figure>
-        <figure class="reveal"><img src="assets/dark-mapper.png" alt="Key Mapper in the Graphite dark theme" loading="lazy" width="1360" height="860"><figcaption><b>Key Mapper</b><span>Graphite · dark</span></figcaption></figure>
-        <figure class="reveal"><img src="assets/dashboard-dark.png" alt="Dashboard in the Graphite dark theme" loading="lazy" width="1360" height="860"><figcaption><b>Dashboard</b><span>Graphite · dark</span></figcaption></figure>
+        <figure class="reveal"><img src="assets/dashboard.png" data-shot="dashboard" alt="Dashboard with the big power button, the mapping list, pinned tools and background switches" loading="lazy" width="1360" height="860"><figcaption><b>Dashboard</b><span>One power button for all mappings</span></figcaption></figure>
+        <figure class="reveal"><img src="assets/mapper.png" data-shot="mapper" alt="Key Mapper with six sample mappings, their keys and on/off switches" loading="lazy" width="1360" height="860"><figcaption><b>Key Mapper</b><span>Each mapping and its keys on one line</span></figcaption></figure>
+        <figure class="reveal"><img src="assets/tools.png" data-shot="tools" alt="Tools page with cards grouped as Everyday, Files, Network and more" loading="lazy" width="1360" height="860"><figcaption><b>Tools</b><span>Twenty-five tools in six groups</span></figcaption></figure>
+        <figure class="reveal"><img src="assets/image-compressor.png" data-shot="image-compressor" alt="Image Compressor with three pictures in the list and the quality options" loading="lazy" width="1360" height="860"><figcaption><b>Image Compressor</b><span>Many photos at once</span></figcaption></figure>
+        <figure class="reveal"><img src="assets/bandwidth.png" data-shot="bandwidth" alt="Bandwidth Limiter with an upload limit and a note that downloads are not slowed directly" loading="lazy" width="1360" height="860"><figcaption><b>Bandwidth Limiter</b><span>Caps uploads for one app</span></figcaption></figure>
+        <figure class="reveal"><img src="assets/video-compressor.png" data-shot="video-compressor" alt="Video Compressor with a drop area, quality slider and size choice" loading="lazy" width="1360" height="860"><figcaption><b>Video Compressor</b><span>Smaller MP4 files</span></figcaption></figure>
+        <figure class="reveal"><img src="assets/voice-fx.png" data-shot="voice-fx" alt="Voice FX page with levels, five voice presets and pitch, mix and volume sliders" loading="lazy" width="1360" height="860"><figcaption><b>Voice FX</b><span>Presets, levels, recording</span></figcaption></figure>
+        <figure class="reveal"><img src="assets/key-tester.png" data-shot="key-tester" alt="Key Tester with a full keyboard and details of the last key pressed" loading="lazy" width="1360" height="860"><figcaption><b>Key Tester</b><span>See every key Windows sends</span></figcaption></figure>
+        <figure class="reveal"><img src="assets/mapping-editor.png" data-shot="mapping-editor" alt="Mapping editor with the trigger, the action and a review step" loading="lazy" width="912" height="792"><figcaption><b>Mapping editor</b><span>Capture, choose, save</span></figcaption></figure>
+        <figure class="reveal"><img src="assets/settings.png" data-shot="settings" alt="Settings page with general switches and live theme previews" loading="lazy" width="1360" height="860"><figcaption><b>Settings</b><span>Eleven themes, six accents</span></figcaption></figure>
       </div>
     </div>
   </section>
@@ -1050,7 +1064,7 @@
       <div class="install-grid">
         <div class="steps reveal">
           <div class="step">
-            <div><h3>Download the installer</h3><p>Grab <a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.5/Sidekick-2.0.5-Setup.exe" style="color:var(--violet);font-weight:600">Sidekick-2.0.5-Setup.exe</a> (about 51 MB) for Windows from the release. On Ubuntu 24.04 (64-bit), get <a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.5/Sidekick-2.0.5-Ubuntu-amd64.deb" style="color:var(--violet);font-weight:600">Sidekick-2.0.5-Ubuntu-amd64.deb</a> (about 76 MB) or the portable <a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.5/Sidekick-2.0.5-Linux-x86_64.tar.gz" style="color:var(--violet);font-weight:600">.tar.gz</a> (about 100 MB), then run <code>sudo apt install ./Sidekick-2.0.5-Ubuntu-amd64.deb</code>. The Ubuntu build starts with the dashboard, profiles, themes, settings and cross-platform tools; key remapping, global shortcuts and the Windows-only tools stay off. Already have Sidekick by Amue? Open Settings → Updates and press Check now, or use the update card on the Dashboard.</p></div>
+            <div><h3>Download the installer</h3><p>Grab <a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.1.0/Sidekick-2.1.0-Setup.exe" style="color: var(--accent-text);font-weight:600">Sidekick-2.1.0-Setup.exe</a> (about 51 MB) for Windows from the release. On Ubuntu 24.04 (64-bit), get <a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.1.0/Sidekick-2.1.0-Ubuntu-amd64.deb" style="color: var(--accent-text);font-weight:600">Sidekick-2.1.0-Ubuntu-amd64.deb</a> (about 76 MB) or the portable <a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.1.0/Sidekick-2.1.0-Linux-x86_64.tar.gz" style="color: var(--accent-text);font-weight:600">.tar.gz</a> (about 100 MB), then run <code>sudo apt install ./Sidekick-2.1.0-Ubuntu-amd64.deb</code>. The Ubuntu build starts with the dashboard, profiles, themes, settings and cross-platform tools; key remapping, global shortcuts and the Windows-only tools stay off. Already have Sidekick by Amue? Open Settings → Updates and press Check now, or use the update card on the Dashboard.</p></div>
           </div>
           <div class="step">
             <div><h3>Run it</h3><p>It installs to <code>%LOCALAPPDATA%\Programs\Sidekick</code> and offers Start Menu and optional desktop shortcuts.</p></div>
@@ -1102,7 +1116,7 @@
         </details>
         <details open>
           <summary>How does the Video Compressor work?</summary>
-          <p>It calls <b>ffmpeg</b> to encode to MP4 (H.264). Lossless mode encodes with CRF 0 (every pixel kept); lossy mode uses the quality slider and AAC audio. You can also scale by percent or fit inside a maximum width and height, process a whole folder, and optionally overwrite the source. Install ffmpeg and put it on PATH, or set <code>SIDEKICK_FFMPEG</code> to its full path. The Image Compressor and all other tools work without ffmpeg.</p>
+          <p>It calls <b>ffmpeg</b> to encode to MP4 (H.264). Lossless mode encodes with CRF 0 (every pixel kept); lossy mode uses the quality slider and AAC audio. You can also make the picture smaller, process a whole folder, and replace the originals if you want. Press <b>Get ffmpeg</b> on its page and Sidekick downloads it for you. You can also use your own from PATH or <code>SIDEKICK_FFMPEG</code>. Only the Video Compressor and the YouTube Downloader need it.</p>
         </details>
         <details open>
           <summary>How do I update Sidekick?</summary>
@@ -1110,7 +1124,7 @@
         </details>
         <details>
           <summary>Do the Spotlight, screenshot and Find My Mouse shortcuts need the app open?</summary>
-          <p>No, but each one is off by default. Turn on Enable Spotlight shortcut, Enable Quick Screenshot shortcut or Enable Find My Mouse in their tool pages first; then they work in every app while Sidekick is running, including from the tray. Alt+Space opens Spotlight (apps, maths, timer, tools, web). Print Screen opens the screenshot popup with Region and Full screen. Ctrl+Alt+M or a quick mouse shake spotlights the pointer. Right-click a folder or file in Explorer for Clean empty folders and Find duplicate files: the tool opens on that path and starts scanning.</p>
+          <p>No, but each one is off by default. Turn on App Launcher, Quick Screenshot or Find My Mouse under “Running in the background” on the Dashboard, or on their own pages, first; then they work in every app while Sidekick is running, including from the tray. Alt+Space opens Spotlight (apps, maths, timer, tools, web). Print Screen opens the screenshot popup with Region and Full screen. Ctrl+Alt+M or a quick mouse shake spotlights the pointer. Right-click a folder or file in Explorer for Clean empty folders and Find duplicate files: the tool opens on that path and starts scanning.</p>
         </details>
         <details>
           <summary>Can I go back to my normal keyboard instantly?</summary>
@@ -1128,10 +1142,10 @@
         <p>Free to use, and yours to keep. Windows 10 &amp; 11 and Ubuntu Linux, 64-bit.</p>
       </div>
       <div class="cta-actions">
-        <a class="btn btn-primary" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.5/Sidekick-2.0.5-Setup.exe">
-          Download 2.0.5 <small>· 51 MB</small>
+        <a class="btn btn-primary" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.1.0/Sidekick-2.1.0-Setup.exe">
+          Download 2.1.0 <small>· 51 MB</small>
         </a>
-        <a class="btn btn-ghost" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.5/Sidekick-2.0.5-Ubuntu-amd64.deb">
+        <a class="btn btn-ghost" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.1.0/Sidekick-2.1.0-Ubuntu-amd64.deb">
           Ubuntu .deb <small>· 76 MB</small>
         </a>
       </div>
@@ -1182,7 +1196,7 @@
     reveals.forEach(function (el) { el.classList.add("in"); });
   }
 
-  /* ---------- page look toggle (ivory / graphite) ---------- */
+  /* ---------- page look toggle (daylight / night) ---------- */
   var metaTheme = document.getElementById("metaTheme");
   var toggle = document.getElementById("themeToggle");
   var siteThemeBtn = document.getElementById("siteThemeBtn");
@@ -1190,11 +1204,25 @@
     root.dataset.theme = mode === "ink" ? "ink" : "paper";
     var dark = mode === "ink";
     toggle.setAttribute("aria-pressed", dark ? "true" : "false");
-    metaTheme.setAttribute("content", dark ? "#131314" : "#F1EADB");
-    siteThemeBtn.textContent = dark ? "Try this page in Ivory" : "Try this page in Graphite";
+    metaTheme.setAttribute("content", dark ? "#0D121D" : "#F1F4F9");
+    siteThemeBtn.textContent = dark ? "Try this page in Daylight" : "Try this page in Night";
     if (save) { try { localStorage.setItem("kf-site-look", dark ? "ink" : "paper"); } catch (e) {} }
+    setShots(dark ? "ink" : "paper", true);
     if (currentTheme === "system") renderPreview();
   }
+  /* Every screenshot has a light file and a "-dark" one. */
+  var heroLook = document.getElementById("heroLook");
+  var lookBtns = Array.prototype.slice.call(document.querySelectorAll(".shot-switch button"));
+  function setShots(mode, all) {
+    var dark = mode === "ink";
+    document.querySelectorAll(all ? "[data-shot]" : ".gallery [data-shot]").forEach(function (img) {
+      var src = "assets/" + img.dataset.shot + (dark ? "-dark" : "") + ".png";
+      if (img.getAttribute("src") !== src) img.setAttribute("src", src);
+    });
+    if (all) heroLook.textContent = dark ? "Night" : "Daylight";
+    lookBtns.forEach(function (btn) { btn.setAttribute("aria-pressed", btn.dataset.look === mode ? "true" : "false"); });
+  }
+  lookBtns.forEach(function (btn) { btn.addEventListener("click", function () { setShots(btn.dataset.look, false); }); });
   var storedLook = "paper";
   try { storedLook = localStorage.getItem("kf-site-look") || "paper"; } catch (e) {}
   applyLook(storedLook, false);
@@ -1204,50 +1232,50 @@
 
   /* ---------- theme studio ---------- */
   var THEMES = {
-    graphite: { label: "Graphite", kind: "Dark", bg: "#111018", rail: "#14121E", panel: "#191724", surface: "#211E31", text: "#EDEBF7", muted: "#A09CB8" },
-    daylight: { label: "Ivory", kind: "Light", bg: "#F6F4F0", rail: "#F6F4F0", panel: "#FFFDF9", surface: "#F1EEE9", text: "#27242C", muted: "#6E6976" },
-    midnight: { label: "Midnight", kind: "Dark", bg: "#0F1424", rail: "#12182A", panel: "#151B2E", surface: "#1F273D", text: "#E9EEFF", muted: "#95A0C0" },
-    nord: { label: "Nord", kind: "Dark", bg: "#222831", rail: "#262D36", panel: "#293039", surface: "#313945", text: "#EDF0F5", muted: "#A6B0C0" },
-    sand: { label: "Sand", kind: "Light", bg: "#F1EADB", rail: "#F1EADB", panel: "#FBF7EC", surface: "#F5EEDF", text: "#2F2B24", muted: "#665E51" },
-    carbon: { label: "Carbon", kind: "Dark", bg: "#17181A", rail: "#1A1C1F", panel: "#1D1F22", surface: "#24272B", text: "#F3F4F5", muted: "#9AA0A6" },
-    ocean: { label: "Ocean", kind: "Dark", bg: "#0B1B22", rail: "#0E2029", panel: "#10242D", surface: "#17323D", text: "#E6F4F8", muted: "#8FB3BF" },
-    forest: { label: "Forest", kind: "Dark", bg: "#10160F", rail: "#131A12", panel: "#161E15", surface: "#1F2A1D", text: "#ECF3E8", muted: "#9DB199" },
-    plum: { label: "Plum", kind: "Dark", bg: "#17131C", rail: "#1A1521", panel: "#1E1826", surface: "#2A2238", text: "#F1EBFA", muted: "#B3A3C7" },
-    mint: { label: "Mint", kind: "Light", bg: "#F2F6F3", rail: "#E5EEE8", panel: "#FBF7EC", surface: "#E9F1EC", text: "#17241D", muted: "#64786B" },
-    blush: { label: "Blush", kind: "Light", bg: "#FBF3F4", rail: "#F5E6E9", panel: "#FBF7EC", surface: "#F7E9EC", text: "#2A1D20", muted: "#7E6A6E" }
+    dark: { label: "Night", kind: "Dark", bg: "#0D121D", rail: "#080C15", panel: "#151B29", surface: "#1E2739", text: "#ECF1FB", muted: "#9AA6BE", railText: "#F2F5FC", railMuted: "#94A0BA" },
+    light: { label: "Daylight", kind: "Light", bg: "#F1F4F9", rail: "#0A1024", panel: "#FFFFFF", surface: "#EBF0F8", text: "#0B1026", muted: "#55607A", railText: "#F2F5FC", railMuted: "#9BA7C4" },
+    midnight: { label: "Midnight", kind: "Dark", bg: "#0F1424", rail: "#12182A", panel: "#151B2E", surface: "#1F273D", text: "#E9EEFF", muted: "#95A0C0", railText: "#F2F5FC", railMuted: "#94A0BA" },
+    nord: { label: "Nord", kind: "Dark", bg: "#222831", rail: "#262D36", panel: "#293039", surface: "#313945", text: "#EDF0F5", muted: "#A6B0C0", railText: "#F2F5FC", railMuted: "#94A0BA" },
+    sand: { label: "Sand", kind: "Light", bg: "#F1EADB", rail: "#2A231A", panel: "#FBF7EC", surface: "#EFE6D3", text: "#2F2B24", muted: "#665E51", railText: "#FBF7EC", railMuted: "#BDB09A" },
+    carbon: { label: "Carbon", kind: "Dark", bg: "#17181A", rail: "#1A1C1F", panel: "#1D1F22", surface: "#24272B", text: "#F3F4F5", muted: "#9AA0A6", railText: "#F2F5FC", railMuted: "#94A0BA" },
+    ocean: { label: "Ocean", kind: "Dark", bg: "#0B1B22", rail: "#0E2029", panel: "#10242D", surface: "#17323D", text: "#E6F4F8", muted: "#8FB3BF", railText: "#F2F5FC", railMuted: "#94A0BA" },
+    forest: { label: "Forest", kind: "Dark", bg: "#10160F", rail: "#131A12", panel: "#161E15", surface: "#1F2A1D", text: "#ECF3E8", muted: "#9DB199", railText: "#F2F5FC", railMuted: "#94A0BA" },
+    plum: { label: "Plum", kind: "Dark", bg: "#17131C", rail: "#1A1521", panel: "#1E1826", surface: "#2A2238", text: "#F1EBFA", muted: "#B3A3C7", railText: "#F2F5FC", railMuted: "#94A0BA" },
+    mint: { label: "Mint", kind: "Light", bg: "#F2F6F3", rail: "#0F231A", panel: "#FFFFFF", surface: "#E7F0EA", text: "#17241D", muted: "#64786B", railText: "#F2F5FC", railMuted: "#94B3A2" },
+    blush: { label: "Blush", kind: "Light", bg: "#FBF3F4", rail: "#2B141B", panel: "#FFFFFF", surface: "#F7E8EB", text: "#2A1D20", muted: "#7E6A6E", railText: "#F2F5FC", railMuted: "#C5A2AB" }
   };
   var ACCENTS = {
-    violet: { label: "Violet", p: "#6C4BD8", s: "#8B6CEB" },
-    blue: { label: "Blue", p: "#4D7CFE", s: "#60A5FA" },
-    cyan: { label: "Cyan", p: "#2DD4BF", s: "#38BDF8" },
-    magenta: { label: "Magenta", p: "#D946EF", s: "#F472B6" },
-    amber: { label: "Amber", p: "#F59E0B", s: "#FBBF24" },
-    rose: { label: "Rose", p: "#F43F5E", s: "#FB7185" }
+    blue: { label: "Blue", p: "#0F62FE", s: "#4C8DFF", on: "#FFFFFF" },
+    violet: { label: "Violet", p: "#6C4BD8", s: "#8B6CEB", on: "#FFFFFF" },
+    cyan: { label: "Teal", p: "#0E9AA7", s: "#35C5D0", on: "#FFFFFF" },
+    magenta: { label: "Pink", p: "#D946EF", s: "#F472B6", on: "#FFFFFF" },
+    amber: { label: "Amber", p: "#E08A00", s: "#FBBF24", on: "#0B1026" },
+    rose: { label: "Red", p: "#F43F5E", s: "#FB7185", on: "#FFFFFF" }
   };
   var preview = document.getElementById("preview");
   var previewLabel = document.getElementById("previewLabel");
-  var currentTheme = "daylight";
-  var currentAccent = "violet";
+  var currentTheme = "light";
+  var currentAccent = "blue";
   var tiles = Array.prototype.slice.call(document.querySelectorAll(".theme-tile"));
   var accents = Array.prototype.slice.call(document.querySelectorAll(".accent-btn"));
 
   function renderPreview() {
     var key = currentTheme;
-    if (key === "system") key = root.dataset.theme === "ink" ? "graphite" : "daylight";
-    var t = THEMES[key] || THEMES.daylight;
-    var a = ACCENTS[currentAccent] || ACCENTS.violet;
+    if (key === "system") key = root.dataset.theme === "ink" ? "dark" : "light";
+    var t = THEMES[key] || THEMES.light;
+    var a = ACCENTS[currentAccent] || ACCENTS.blue;
     var isLight = t.kind === "Light";
-    var accent = isLight ? a.p : a.s;
-    var onAccent = currentAccent === "amber" ? "#2A1F00" : currentAccent === "cyan" ? (isLight ? "#06231F" : "#052026") : "#FFFFFF";
     preview.style.setProperty("--p-bg", t.bg);
     preview.style.setProperty("--p-rail", t.rail);
+    preview.style.setProperty("--p-rail-text", t.railText);
+    preview.style.setProperty("--p-rail-muted", t.railMuted);
     preview.style.setProperty("--p-panel", t.panel);
     preview.style.setProperty("--p-surface", t.surface);
     preview.style.setProperty("--p-text", t.text);
     preview.style.setProperty("--p-muted", t.muted);
-    preview.style.setProperty("--p-accent", accent);
+    preview.style.setProperty("--p-accent", a.p);
     preview.style.setProperty("--p-accent2", a.s);
-    preview.style.setProperty("--p-on", onAccent);
+    preview.style.setProperty("--p-on", a.on);
     var label = t.label;
     var kind = t.kind;
     if (currentTheme === "system") { label = "Follow Windows"; kind = isLight ? "Light" : "Dark"; }
@@ -1364,34 +1392,34 @@
 
   /* ---------- tools rail ---------- */
   var TOOL_INFO = {
-    launcher: { name: "App Launcher", cat: "Desktop", desc: "Off by default: turn on Enable Spotlight shortcut in the background to press Alt+Space for the Spotlight popup and search apps (including Notepad and Calculator), do maths like 12*8 or 20% of 50, start a timer with timer 5, open tools or search the web.", tip: "Enter opens the first result; for maths, Enter copies the answer." },
-    screenshot: { name: "Quick Screenshot", cat: "Capture", desc: "Off by default: turn on Enable Quick Screenshot shortcut in the background to press Print Screen anywhere, pick Region or Full screen in a small popup, and copy the capture to the clipboard with a short notice. The Print Screen replacement switch is also off by default." },
-    findmouse: { name: "Find My Mouse", cat: "Desktop", desc: "Off by default: turn on Enable Find My Mouse in the background, then shake the mouse quickly or press Ctrl+Alt+M anywhere. The screen dims and a spotlight circles the pointer, then fades.", tip: "Choose Spotlight, Rings or Crosshair, the duration and the dimming here." },
-    timer: { name: "Floating Timer", cat: "Focus", desc: "A countdown that stays above other windows while you work. Start it from the page or pop out the floating timer.", tip: "Presets cover 1, 5, 10 and 25 minutes, or type any custom time." },
-    clipboard: { name: "Clipboard Manager", cat: "Desktop", desc: "Off by default: turn on Record copies in the background so copied text and images are saved while Sidekick runs. Click any clip to copy it back.", tip: "Text clips are kept between sessions; images stay until you close the app." },
-    soundboard: { name: "Soundboard", cat: "Audio", desc: "Play your own sound clips while you work, straight from a pad of buttons.", tip: "Only uncompressed .wav files can be added." },
-    dns: { name: "DNS Switcher", cat: "Network", desc: "Point a network adapter at Cloudflare, Google, Quad9, OpenDNS or AdGuard, or go back to automatic.", tip: "Windows asks for administrator approval once when you apply a change." },
-    wifi: { name: "Wi-Fi", cat: "Network", desc: "Signal strength, link details and a sharing QR code for the connected network." },
-    bandwidth: { name: "Bandwidth Limiter", cat: "Network", desc: "Cap how much bandwidth one application can use." },
-    speedtest: { name: "Network Speed Test", cat: "Network", desc: "Measures download and upload speed against Cloudflare's test servers, with a live gauge.", tip: "Download uses up to 25 MB and upload about 8 MB of data." },
-    performance: { name: "Performance", cat: "Monitor", desc: "Live CPU, memory, network and GPU activity graphs without opening another app." },
-    systeminfo: { name: "System Info", cat: "System", desc: "Windows edition, build, CPU, memory, graphics, display, network addresses and battery on four tabs." },
-    empty: { name: "Empty Folders", cat: "Disk", desc: "Find directories that contain nothing at all, then clear them out. Also in the Explorer right-click menu for any folder.", tip: "Right-click a folder in Explorer → Clean empty folders with Sidekick." },
-    duplicates: { name: "Duplicate Files", cat: "Disk", desc: "Find byte-identical files anywhere under a folder, and remove the extra copies. Also in the Explorer right-click menu for folders and files.", tip: "Right-click a folder or file in Explorer → Find duplicate files with Sidekick." },
-    imagecompress: { name: "Image Compressor", cat: "Files", isNew: true, desc: "Shrink images in batches with lossless or lossy compression, optional format and resize, and a preview before writing.", tip: "Lossless keeps full quality; lossy lets you pick JPEG, WebP or PNG output and a quality level." },
-    videocompress: { name: "Video Compressor", cat: "Video", isNew: true, desc: "Compress videos to MP4 with lossless or lossy H.264 encoding, optional resize, batch support and optional overwrite.", tip: "Uses ffmpeg. If ffmpeg is not found, the page tells you to add it to PATH or set SIDEKICK_FFMPEG." },
-    power: { name: "Power Plans", cat: "System", desc: "Switch what Windows optimises for — battery life, balanced or full performance.", tip: "Windows did not report any power plans on this machine? The tool tells you, instead of failing silently." },
-    focus: { name: "Focus Mode", cat: "Focus", desc: "Blocks distracting apps for 15 minutes up to two hours: they are closed again if they reopen during the session.", tip: "Save your work in those apps before you start. You can stop a session at any time." },
-    controller: { name: "Controller Tester", cat: "Devices", desc: "Live gamepad inputs, sticks and deadzones on one screen." },
-    latency: { name: "Keyboard Latency", cat: "Devices", desc: "Measure how long a keypress takes to reach the screen." },
-    deadpixel: { name: "Dead Pixel Test", cat: "Display", desc: "Full-screen solid colours for checking a display." },
-    numpad: { name: "Virtual Numpad", cat: "Input", desc: "A floating keypad that types into the focused window." },
-    macropad: { name: "Macro Keyboard", cat: "Input", desc: "Custom floating buttons that type text or fire shortcuts." },
-    autoclicker: { name: "Auto Clicker", cat: "Automation", desc: "Repeats single or double clicks at the pointer on an interval you choose, and can stop when you press a key." }
+    launcher: { name: "App Launcher", cat: "Everyday", desc: "Find an installed app, open a website or do quick maths. Turn on its global switch (off by default) and Alt+Space opens Spotlight in any app: apps, maths like 20% of 50, timer 10 for a countdown, tools and web search. Keep favourites at the top.", tip: "Enter opens the first result. For maths, Enter copies the answer." },
+    screenshot: { name: "Quick Screenshot", cat: "Everyday", desc: "Copy a region or the full screen to the clipboard, see a preview and save it as a PNG or JPEG. Turn on the global shortcut (off by default) to capture with Print Screen from any app. It can also copy the front window, wait a few seconds and save every capture.", tip: "<b>Take over Print Screen</b> replaces the Windows Snipping Tool. Win+Shift+S still opens it." },
+    clipboard: { name: "Clipboard Manager", cat: "Everyday", desc: "Bring back something you copied earlier. Off by default: turn on <b>Remember what I copy</b> to keep the last 30 texts and the last 12 images, with search. Pin the clips you need often.", tip: "Text stays on this computer between sessions; images only until you close the app. Copied passwords are kept too, so turn it off before you copy one." },
+    findmouse: { name: "Find My Mouse", cat: "Everyday", desc: "Lost the pointer? Shake the mouse or press Ctrl+Alt+M in any app, and the screen dims while a light marks the spot. Off by default.", tip: "Choose the style, shake sensitivity, duration and dimming on its page." },
+    timer: { name: "Floating Timer", cat: "Everyday", desc: "A countdown that stays above other windows while you work. Drag the small window anywhere and click it to pause. There is a stopwatch and a work-and-breaks timer too.", tip: "Presets run from 1 to 45 minutes, or type your own length." },
+    focus: { name: "Focus Mode", cat: "Everyday", desc: "Closes the apps you choose for 15 minutes to two hours, and closes them again if they reopen. Add any program, or use it as a timer only. See your focus time for today and the last 7 days.", tip: "Save your work in those apps first. You can stop a session at any time." },
+    soundboard: { name: "Soundboard", cat: "Everyday", desc: "Play your own sounds with one click. Drop files on the board, rename them and stop the sound when you want. Play with the keys 1 to 9 too.", tip: "Add MP3, WAV, OGG, FLAC, M4A or AIFF files." },
+    youtube: { name: "YouTube Downloader", cat: "Files", desc: "Paste a link and save the video in the quality you choose, or only its sound. Subtitles, whole playlists and one part of a video work too.", tip: "Press Set up once and Sidekick gets the free helpers it needs, about 107 MB. Only save videos that are yours or that you are allowed to download." },
+    imagecompress: { name: "Image Compressor", cat: "Files", desc: "Make many photos and pictures smaller at once. Choose Keep quality or Smaller file, save as JPEG, WebP or PNG, and resize if you like. Opens HEIC and HEIF photos too.", tip: "<b>Check the saving first</b> shows the new sizes without writing any file." },
+    videocompress: { name: "Video Compressor", cat: "Files", desc: "Make videos smaller and save them as MP4, with a quality slider and an optional smaller size. Add single files or a whole folder. Remove the sound or keep only a part.", tip: "It needs ffmpeg: press Get ffmpeg once. Keep quality keeps every frame exact, so that file often gets bigger." },
+    duplicates: { name: "Duplicate Files", cat: "Files", desc: "Find files with exactly the same content and choose which copy to keep. The other copies move to the Recycle Bin, and one copy always stays. Look at all files, or only pictures, videos or music.", tip: "Right-click a folder in Explorer → Find duplicate files with Sidekick." },
+    empty: { name: "Empty Folders", cat: "Files", desc: "Find folders with nothing inside and delete the ones you tick. Nothing is deleted until you confirm. It can find empty files too.", tip: "Right-click a folder in Explorer → Clean empty folders with Sidekick." },
+    speedtest: { name: "Network Speed Test", cat: "Network", desc: "See how fast your internet is right now: download and upload, measured against Cloudflare’s test servers. It also shows ping and jitter, and keeps your earlier results.", tip: "Takes about ten seconds and uses up to 33 MB of data." },
+    wifi: { name: "Wi-Fi", cat: "Network", desc: "Check your signal and connection details, and make a QR code that lets a phone join your network. It lists the networks near you too.", tip: "The code is made on this computer and never sent anywhere." },
+    dns: { name: "DNS Switcher", cat: "Network", desc: "Choose who looks up website addresses for you: Cloudflare, Google, Quad9, OpenDNS, AdGuard or automatic. Or type your own servers.", tip: "<b>Test speed</b> times a lookup with each provider. Windows asks for administrator approval when you apply a change." },
+    bandwidth: { name: "Bandwidth Limiter", cat: "Network", desc: "Limit how fast one app can upload, so a backup or sync program does not fill your connection.", tip: "Uploads only: Windows can limit what a program sends, not what it downloads. A limit stays until you remove it or restart Windows." },
+    performance: { name: "Performance", cat: "System", desc: "Live CPU, memory, network and GPU graphs for the last minute. The network graph shows download and upload as two lines. See the busiest apps and your free storage." },
+    systeminfo: { name: "System Info", cat: "System", desc: "Windows, processor, memory, graphics, network and battery details on one page, ready to copy when someone helps you. Save it as a file too.", tip: "The copied text includes your user name, computer name and addresses." },
+    power: { name: "Power Plans", cat: "System", desc: "Choose between speed and battery life by switching the Windows power plan. One more switch keeps the computer awake. Set screen and sleep times, or shut down later.", tip: "Many laptops only offer the Balanced plan." },
+    macropad: { name: "Macro Keyboard", cat: "Input", desc: "A floating pad of your own buttons. Each one types text, presses a shortcut or a single key, or does several of these in order. Save your keys to a file.", tip: "It stays above other windows. Click in your app first, then click a button." },
+    numpad: { name: "Virtual Numpad", cat: "Input", desc: "A floating number pad for keyboards without one, with Calculator, Phone and Compact layouts. There are arrow keys too.", tip: "It types into the app you are using and stays above other windows." },
+    autoclicker: { name: "Auto Clicker", cat: "Input", desc: "Repeat left, right or middle clicks, single or double, at the speed you choose, with an optional limit. F6 starts and stops it while its page is open.", tip: "You get three seconds to move the mouse to the target. Esc always stops it, and it never clicks Sidekick itself." },
+    controller: { name: "Controller Tester", cat: "Tests", desc: "Try every button, trigger and stick on an Xbox-compatible controller, check the sticks for drift and test the vibration. A full check shows what is left to try.", tip: "Connect it with a cable or Bluetooth. It shows up by itself." },
+    latency: { name: "Keyboard Latency", cat: "Tests", desc: "Time a key press from the moment it reaches Sidekick until the picture is drawn, with average, fastest and slowest. It also shows how much the time varies.", tip: "The delay inside the keyboard, cable and screen comes on top. No app can see it." },
+    deadpixel: { name: "Dead Pixel Test", cat: "Tests", desc: "Fill the screen with ten solid colours, one after the other, to spot bad pixels. A small flashing square can wake up a stuck pixel.", tip: "Wipe the screen first. Dust looks just like a dead pixel." }
   };
   var toolBtns = Array.prototype.slice.call(document.querySelectorAll(".tool-btn"));
   var toolCat = document.getElementById("toolCat");
-  var toolNew = document.getElementById("toolNew");
   var toolName = document.getElementById("toolName");
   var toolDesc = document.getElementById("toolDesc");
   var toolWhere = document.getElementById("toolWhere");
@@ -1403,9 +1431,8 @@
       btn.setAttribute("aria-pressed", btn.dataset.tool === id ? "true" : "false");
     });
     toolCat.textContent = info.cat;
-    toolNew.hidden = !info.isNew;
     toolName.textContent = info.name;
-    toolDesc.textContent = info.desc;
+    toolDesc.innerHTML = info.desc;
     toolWhere.textContent = "Tools → " + info.name;
     if (info.tip) {
       toolTip.innerHTML = "<b>Good to know:</b> " + info.tip;
