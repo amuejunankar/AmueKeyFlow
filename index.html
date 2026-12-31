@@ -302,6 +302,9 @@
   .foot .brand { color: var(--text); }
   .foot-links { display: flex; flex-wrap: wrap; gap: 22px; }
   .foot-links a:hover { color: var(--text); text-decoration: underline; }
+  .foot-copy { width: 100%; margin: 0; font-size: 14px; }
+  .foot-copy a { color: inherit; }
+  .foot-copy a:hover { color: var(--text); text-decoration: underline; }
 
   .reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .7s cubic-bezier(.2, .8, .2, 1); }
   .reveal.in { opacity: 1; transform: none; }
@@ -825,6 +828,7 @@ paintTheme(savedTheme);
       <a href="https://github.com/amuejunankar/AmueKeyFlow/blob/main/LICENSE" rel="noopener">Licence</a>
       <span>© <span id="year">2026</span> Amue</span>
     </div>
+    <p class="foot-copy"><a href="https://github.com/amuejunankar/AmueKeyFlow/blob/main/LICENSE" rel="noopener">Sidekick by Amue, © 2026 Amue, all rights reserved</a></p>
   </div>
 </footer>
 
