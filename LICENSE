@@ -1,4 +1,4 @@
-Amue KeyFlow — Proprietary License
+Sidekick by Amue — Proprietary License
 
 Copyright (c) 2026 Amue. All rights reserved.
 
@@ -7,7 +7,7 @@ graphics, the documentation, the website, the application icon and the
 installer (the "Software") — is the property of Amue.
 
 You may:
-- download and use the official, unmodified installer to run Amue KeyFlow on
+- download and use the official, unmodified installer to run Sidekick by Amue on
   your own Windows computer;
 - view this repository on GitHub.
 
@@ -24,9 +24,13 @@ You may not, without written permission from Amue:
 
 No license or other right is granted except the rights listed above.
 
-Third-party components keep their own licenses. The bundled Inter and Plus
-Jakarta Sans typefaces are under the SIL Open Font License 1.1; see
-app/resources/fonts/OFL.txt and app/resources/fonts/OFL-PlusJakartaSans.txt.
+Third-party components keep their own licenses. The bundled Sidekick Sans
+and Sidekick Display typefaces are made from Google Sans Flex, with a few
+arrows from Inter, and are under the SIL Open Font License 1.1; see
+app/resources/fonts/OFL-GoogleSansFlex.txt and
+app/resources/fonts/OFL-Inter.txt. The bundled Sidekick Icons typeface is a
+subset of Material Symbols and is under the Apache License 2.0; see
+app/resources/fonts/LICENSE-MaterialSymbols.txt.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,

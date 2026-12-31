@@ -1,4 +1,4 @@
-# How to ask for a copy of Amue KeyFlow to be removed
+# How to ask for a copy of Sidekick by Amue to be removed
 
 Use these steps if someone posts your app, your installer or your website
 somewhere else. These are takedown requests: a formal request to the host to
@@ -55,7 +55,7 @@ Copyright owner: Amue
 Contact email: <your email>
 GitHub account of the owner: amuejunankar
 
-Original work: Amue KeyFlow, a Windows keyboard mapper and Voice FX app.
+Original work: Sidekick by Amue, a Windows keyboard mapper and Voice FX app.
 Official site: https://amuejunankar.github.io/AmueKeyFlow/
 Official releases: https://github.com/amuejunankar/AmueKeyFlow/releases
 License: All rights reserved.
@@ -66,7 +66,7 @@ Infringing material:
 <URL of the second file, if any>
 
 Description of the infringement:
-This account copied my software Amue KeyFlow without my permission.
+This account copied my software Sidekick by Amue without my permission.
 <Choose one or more and add details:>
 - The repository contains my source code / installer / website / icon.
 - The files are named <...>.
@@ -101,15 +101,15 @@ Notes:
 ## 3. Report a copy on a website host
 
 Send this email to the host's abuse contact (for example `abuse@<host>.com`)
-or use the host's abuse form. Put "Copyright takedown: Amue KeyFlow" in the
+or use the host's abuse form. Put "Copyright takedown: Sidekick by Amue" in the
 subject line.
 
 ```
-Subject: Copyright takedown: Amue KeyFlow
+Subject: Copyright takedown: Sidekick by Amue
 
 Hello,
 
-I am Amue, the owner of the software Amue KeyFlow. All rights are reserved.
+I am Amue, the owner of the software Sidekick by Amue. All rights are reserved.
 My official site: https://amuejunankar.github.io/AmueKeyFlow/
 My license: https://github.com/amuejunankar/AmueKeyFlow/blob/main/LICENSE
 
