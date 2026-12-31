@@ -828,7 +828,7 @@ paintTheme(savedTheme);
       <a href="https://github.com/amuejunankar/AmueKeyFlow/blob/main/LICENSE" rel="noopener">Licence</a>
       <span>© <span id="year">2026</span> Amue</span>
     </div>
-    <p class="foot-copy"><a href="https://github.com/amuejunankar/AmueKeyFlow/blob/main/LICENSE" rel="noopener">Sidekick by Amue, © 2026 Amue, all rights reserved</a></p>
+    <p class="foot-copy"><a href="https://github.com/amuejunankar/AmueKeyFlow/blob/main/LICENSE" rel="noopener">Sidekick by Amue, © <span class="year">2026</span> Amue, all rights reserved</a></p>
   </div>
 </footer>
 
@@ -843,7 +843,7 @@ paintTheme(savedTheme);
   function onScroll() { header.classList.toggle("scrolled", window.scrollY > 24); }
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
-  document.getElementById("year").textContent = new Date().getFullYear();
+  document.querySelectorAll(".year").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
   /* ---------- reveal on scroll ---------- */
   var reveals = document.querySelectorAll(".reveal");
