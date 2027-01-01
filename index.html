@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sidekick by Amue — remap your keyboard, with thirty-four desktop tools</title>
+<title>Sidekick by Amue — remap your keyboard, with thirty-two desktop tools</title>
 <!-- release:description:start -->
-<meta name="description" content="Sidekick by Amue is a native Windows keyboard remapper, macro runner and voice changer with thirty-four desktop tools for Windows and Ubuntu Linux. Version 3.0.0: Sidekick has a whole new look inspired by Material You: colourful cards, big round controls, soft shapes and eleven themes with their own colours and corners. The YouTube Downloader also keeps your video when YouTube refuses the subtitles.">
+<meta name="description" content="Sidekick by Amue is a native Windows keyboard remapper, macro runner and voice changer with thirty-two desktop tools for Windows and Ubuntu Linux. Version 3.0.0: Sidekick has a whole new look inspired by Material You: colourful cards, big round controls, soft shapes and eleven themes with their own colours and corners. The YouTube Downloader also keeps your video when YouTube refuses the subtitles.">
 <!-- release:description:end -->
 <meta name="theme-color" content="#EBECF5" id="metaTheme">
 <link rel="icon" href="assets/app-icon.png">
@@ -13,7 +13,7 @@
 <!-- release:ogtitle:start -->
 <meta property="og:title" content="Sidekick by Amue 3.0.0 — A new Sidekick in the spirit of Material You, with eleven themes that each look like their own app">
 <!-- release:ogtitle:end -->
-<meta property="og:description" content="Remap keys, build macros, change your voice and get thirty-four desktop tools, in eleven colourful themes. Runs on Windows 10/11 and Ubuntu Linux.">
+<meta property="og:description" content="Remap keys, build macros, change your voice and get thirty-two desktop tools, in eleven colourful themes. Runs on Windows 10/11 and Ubuntu Linux.">
 <meta property="og:image" content="assets/dashboard.png">
 <meta property="og:type" content="website">
 <style>
@@ -235,6 +235,25 @@
   .tool-tip { display: flex; gap: 12px; margin-top: 22px !important; font-size: 15.5px !important; }
   .tool-tip svg { flex: none; width: 20px; height: 20px; margin-top: 3px; }
 
+  /* ---- all versions ---- */
+  .rel-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .rel-filter button { min-height: 46px; padding: 0 20px; border: 0; border-radius: min(var(--rb), 23px); background: var(--card); color: var(--text); font: inherit; font-size: 15.5px; font-weight: 600; cursor: pointer; transition: background-color .16s ease, color .16s ease; }
+  .rel-filter button:hover { background: var(--surface); color: var(--on-surface); }
+  .rel-filter button[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); }
+  .rel[hidden] { display: none; }
+  .rel-head { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+  .rel-head b { font-size: 20px; font-weight: 600; }
+  .rel-head time { color: var(--muted); font-size: 15px; font-weight: 400; }
+  .rel-title { flex-basis: 100%; font-size: 16px; font-weight: 500; }
+  .rel-badge { padding: 3px 12px; border-radius: min(var(--rb), 14px); background: var(--surface); color: var(--on-surface); font-size: 13.5px; font-weight: 600; }
+  .rel-badge.stable { background: var(--pc); color: var(--on-pc); }
+  .rel-badge.beta { background: var(--tc); color: var(--on-tc); }
+  .rel-body { padding: 0 26px 24px; }
+  .rel-body ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; max-width: 85ch; color: var(--muted); font-size: 16.5px; }
+  .rel-links { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 18px; }
+  .rel-links a { padding: 4px 0; color: var(--primary); font-size: 15.5px; font-weight: 600; }
+  .rel-body .rel-none { margin-top: 16px; padding: 0; font-size: 15px; }
+
   /* ---- remap pad ---- */
   .lab-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 44px; align-items: center; }
   .lab-card h3 { margin-top: 14px; }
@@ -393,6 +412,7 @@ paintTheme(savedTheme);
         <a href="#tools">Tools</a>
         <a href="#screens">Screens</a>
         <a href="#install">Install</a>
+        <a href="#versions">Versions</a>
       </nav>
       <div class="nav-right">
         <a class="ghost-link" href="https://github.com/amuejunankar/AmueKeyFlow" rel="noopener" aria-label="Sidekick on GitHub"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg> GitHub</a>
@@ -411,9 +431,9 @@ paintTheme(savedTheme);
       <span class="shape hero-shape b" aria-hidden="true"></span>
       <span class="shape hero-shape c" aria-hidden="true"></span>
       <span class="shape hero-shape d" aria-hidden="true"></span>
-      <span class="tag">Version 3.0.0 for Windows and Ubuntu · <a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.2.4-beta/Sidekick-3.2.4-beta-Setup.exe" style="color:inherit;text-decoration:underline">try 3.2.4-beta</a></span>
+      <span class="tag">Version 3.0.0 for Windows and Ubuntu · <a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.2.5-beta/Sidekick-3.2.5-beta-Setup.exe" style="color:inherit;text-decoration:underline">try 3.2.5-beta</a></span>
       <h1>Your keyboard, <em>your way</em></h1>
-      <p class="lead">Remap any key, chain shortcuts into macros, change your voice and open thirty-four desktop tools. One colourful app, with no account and no telemetry.</p>
+      <p class="lead">Remap any key, chain shortcuts into macros, change your voice and open thirty-two desktop tools. One colourful app, with no account and no telemetry.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.0.0/Sidekick-3.0.0-Setup.exe"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg> Download for Windows <small>· 51 MB</small></a>
         <a class="btn btn-ghost" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.0.0/Sidekick-3.0.0-Ubuntu-amd64.deb">Ubuntu .deb <small>· 76 MB</small></a>
@@ -519,7 +539,7 @@ paintTheme(savedTheme);
   </article>
 </div>
 <!-- release:whatsnew:end -->
-      <p class="footnote-line reveal">Everything from earlier releases is still here: low-level Windows remapping, per-app overrides, Profiles, Voice FX with 48 kHz WAV recording, App Launcher on Alt+Space, Print Screen capture, Find My Mouse anywhere, Explorer right-click tools, the built-in GitHub update checker, and all thirty-four tools. Text Expander, Volume Controller and Window Manager were removed in 1.9.2. Spotlight only opens Google in your browser when you pick a web search, and the mouse-shake watcher stays on this computer. Background tools are off on a fresh install: App Launcher, Screenshot & Record, Find My Mouse and Clipboard Manager stay quiet until you turn them on.</p>
+      <p class="footnote-line reveal">Everything from earlier releases is still here: low-level Windows remapping, per-app overrides, Profiles, Voice FX with 48 kHz WAV recording, App Launcher on Alt+Space, Print Screen capture, Find My Mouse anywhere, Explorer right-click tools, the built-in GitHub update checker, and all thirty-two tools. Text Expander, Volume Controller and Window Manager were removed in 1.9.2. Spotlight only opens Google in your browser when you pick a web search, and the mouse-shake watcher stays on this computer. Background tools are off on a fresh install: App Launcher, Screenshot & Record, Find My Mouse and Clipboard Manager stay quiet until you turn them on.</p>
       </div>
     </div>
   </section>
@@ -530,8 +550,8 @@ paintTheme(savedTheme);
       <div class="sheet">
       <div class="section-head reveal">
         <span class="eyebrow">Tools</span>
-        <h2>Thirty-four desktop tools, and the best ones work from any app.</h2>
-        <p>Twenty-five are in 3.0.0. The other nine are in the 3.2.4-beta test version for Windows for now. Open Tools with Alt+6 or type Ctrl+K. Background tools are off by default: turn one on from the Dashboard or its own page to use Alt+Space for the App Launcher, Print Screen for the screenshot popup, Ctrl+Alt+M or a mouse shake for Find My Mouse, or background clipboard recording. Right-click a folder in Explorer to clean, compare or compress what is inside. Image Compressor opens HEIC images too. Pick a tool to read what it does.</p>
+        <h2>Thirty-two desktop tools, and the best ones work from any app.</h2>
+        <p>Twenty-five are in 3.0.0. The other seven are in the 3.2.5-beta test version for Windows for now, together with an App Store page that installs about ninety popular apps from their makers. Open Tools with Alt+6 or type Ctrl+K. Background tools are off by default: turn one on from the Dashboard or its own page to use Alt+Space for the App Launcher, Print Screen for the screenshot popup, Ctrl+Alt+M or a mouse shake for Find My Mouse, or background clipboard recording. Right-click a folder in Explorer to clean, compare or compress what is inside. Image Compressor opens HEIC images too. Pick a tool to read what it does.</p>
       </div>
       <div class="tools-grid">
         <div class="reveal">
@@ -546,37 +566,34 @@ paintTheme(savedTheme);
             <button class="tool-btn" type="button" data-tool="planner" aria-pressed="false"><span class="tool-no">07</span>Planner</button>
             <button class="tool-btn" type="button" data-tool="focus" aria-pressed="false"><span class="tool-no">08</span>Focus Mode</button>
             <button class="tool-btn" type="button" data-tool="soundboard" aria-pressed="false"><span class="tool-no">09</span>Soundboard</button>
-            <div class="rail-group">Software</div>
-            <button class="tool-btn" type="button" data-tool="appstore" aria-pressed="false"><span class="tool-no">10</span>App Store</button>
             <div class="rail-group">Files</div>
-            <button class="tool-btn" type="button" data-tool="storage" aria-pressed="false"><span class="tool-no">11</span>Storage Analyzer</button>
-            <button class="tool-btn" type="button" data-tool="convert" aria-pressed="false"><span class="tool-no">12</span>Word &amp; PDF Converter</button>
-            <button class="tool-btn" type="button" data-tool="youtube" aria-pressed="false"><span class="tool-no">13</span>YouTube Downloader</button>
-            <button class="tool-btn" type="button" data-tool="imagecompress" aria-pressed="false"><span class="tool-no">14</span>Image Compressor</button>
-            <button class="tool-btn" type="button" data-tool="videocompress" aria-pressed="false"><span class="tool-no">15</span>Video Compressor</button>
-            <button class="tool-btn" type="button" data-tool="duplicates" aria-pressed="false"><span class="tool-no">16</span>Duplicate Files</button>
-            <button class="tool-btn" type="button" data-tool="empty" aria-pressed="false"><span class="tool-no">17</span>Empty Folders</button>
+            <button class="tool-btn" type="button" data-tool="storage" aria-pressed="false"><span class="tool-no">10</span>Storage Analyzer</button>
+            <button class="tool-btn" type="button" data-tool="convert" aria-pressed="false"><span class="tool-no">11</span>Word &amp; PDF Converter</button>
+            <button class="tool-btn" type="button" data-tool="youtube" aria-pressed="false"><span class="tool-no">12</span>YouTube Downloader</button>
+            <button class="tool-btn" type="button" data-tool="imagecompress" aria-pressed="false"><span class="tool-no">13</span>Image Compressor</button>
+            <button class="tool-btn" type="button" data-tool="videocompress" aria-pressed="false"><span class="tool-no">14</span>Video Compressor</button>
+            <button class="tool-btn" type="button" data-tool="duplicates" aria-pressed="false"><span class="tool-no">15</span>Duplicate Files</button>
+            <button class="tool-btn" type="button" data-tool="empty" aria-pressed="false"><span class="tool-no">16</span>Empty Folders</button>
             <div class="rail-group">Network</div>
-            <button class="tool-btn" type="button" data-tool="speedtest" aria-pressed="false"><span class="tool-no">18</span>Network Speed Test</button>
-            <button class="tool-btn" type="button" data-tool="wifi" aria-pressed="false"><span class="tool-no">19</span>Wi-Fi</button>
-            <button class="tool-btn" type="button" data-tool="dns" aria-pressed="false"><span class="tool-no">20</span>DNS Switcher</button>
-            <button class="tool-btn" type="button" data-tool="bandwidth" aria-pressed="false"><span class="tool-no">21</span>Bandwidth Limiter</button>
+            <button class="tool-btn" type="button" data-tool="speedtest" aria-pressed="false"><span class="tool-no">17</span>Network Speed Test</button>
+            <button class="tool-btn" type="button" data-tool="wifi" aria-pressed="false"><span class="tool-no">18</span>Wi-Fi</button>
+            <button class="tool-btn" type="button" data-tool="dns" aria-pressed="false"><span class="tool-no">19</span>DNS Switcher</button>
+            <button class="tool-btn" type="button" data-tool="bandwidth" aria-pressed="false"><span class="tool-no">20</span>Bandwidth Limiter</button>
             <div class="rail-group">System</div>
-            <button class="tool-btn" type="button" data-tool="controls" aria-pressed="false"><span class="tool-no">22</span>Quick Controls</button>
-            <button class="tool-btn" type="button" data-tool="switcher" aria-pressed="false"><span class="tool-no">23</span>Window Switcher</button>
-            <button class="tool-btn" type="button" data-tool="taskbar" aria-pressed="false"><span class="tool-no">24</span>Sidekick Taskbar</button>
-            <button class="tool-btn" type="button" data-tool="performance" aria-pressed="false"><span class="tool-no">25</span>Performance</button>
-            <button class="tool-btn" type="button" data-tool="systeminfo" aria-pressed="false"><span class="tool-no">26</span>System Info</button>
-            <button class="tool-btn" type="button" data-tool="power" aria-pressed="false"><span class="tool-no">27</span>Power Plans</button>
-            <button class="tool-btn" type="button" data-tool="screentime" aria-pressed="false"><span class="tool-no">28</span>Screen Time</button>
+            <button class="tool-btn" type="button" data-tool="controls" aria-pressed="false"><span class="tool-no">21</span>Quick Controls</button>
+            <button class="tool-btn" type="button" data-tool="switcher" aria-pressed="false"><span class="tool-no">22</span>Window Switcher</button>
+            <button class="tool-btn" type="button" data-tool="performance" aria-pressed="false"><span class="tool-no">23</span>Performance</button>
+            <button class="tool-btn" type="button" data-tool="systeminfo" aria-pressed="false"><span class="tool-no">24</span>System Info</button>
+            <button class="tool-btn" type="button" data-tool="power" aria-pressed="false"><span class="tool-no">25</span>Power Plans</button>
+            <button class="tool-btn" type="button" data-tool="screentime" aria-pressed="false"><span class="tool-no">26</span>Screen Time</button>
             <div class="rail-group">Input</div>
-            <button class="tool-btn" type="button" data-tool="macropad" aria-pressed="false"><span class="tool-no">29</span>Macro Keyboard</button>
-            <button class="tool-btn" type="button" data-tool="numpad" aria-pressed="false"><span class="tool-no">30</span>Virtual Numpad</button>
-            <button class="tool-btn" type="button" data-tool="autoclicker" aria-pressed="false"><span class="tool-no">31</span>Auto Clicker</button>
+            <button class="tool-btn" type="button" data-tool="macropad" aria-pressed="false"><span class="tool-no">27</span>Macro Keyboard</button>
+            <button class="tool-btn" type="button" data-tool="numpad" aria-pressed="false"><span class="tool-no">28</span>Virtual Numpad</button>
+            <button class="tool-btn" type="button" data-tool="autoclicker" aria-pressed="false"><span class="tool-no">29</span>Auto Clicker</button>
             <div class="rail-group">Tests</div>
-            <button class="tool-btn" type="button" data-tool="controller" aria-pressed="false"><span class="tool-no">32</span>Controller Tester</button>
-            <button class="tool-btn" type="button" data-tool="latency" aria-pressed="false"><span class="tool-no">33</span>Keyboard Latency</button>
-            <button class="tool-btn" type="button" data-tool="deadpixel" aria-pressed="false"><span class="tool-no">34</span>Dead Pixel Test</button>
+            <button class="tool-btn" type="button" data-tool="controller" aria-pressed="false"><span class="tool-no">30</span>Controller Tester</button>
+            <button class="tool-btn" type="button" data-tool="latency" aria-pressed="false"><span class="tool-no">31</span>Keyboard Latency</button>
+            <button class="tool-btn" type="button" data-tool="deadpixel" aria-pressed="false"><span class="tool-no">32</span>Dead Pixel Test</button>
           </div>
         </div>
         <div class="card tool-detail tint2 reveal" id="toolDetail" aria-live="polite">
@@ -716,7 +733,7 @@ paintTheme(savedTheme);
       <div class="gallery">
         <figure class="reveal"><img src="assets/dashboard.png" data-shot="dashboard" alt="Dashboard with the big power button, the mapping list, pinned tools and quick settings" loading="lazy" width="1360" height="860"><figcaption><b>Dashboard</b><span>One power button for all mappings</span></figcaption></figure>
         <figure class="reveal"><img src="assets/mapper.png" data-shot="mapper" alt="Key Mapper with six sample mappings, their keys and on/off switches" loading="lazy" width="1360" height="860"><figcaption><b>Key Mapper</b><span>Each mapping and its keys on one line</span></figcaption></figure>
-        <figure class="reveal"><img src="assets/tools.png" data-shot="tools" alt="Tools page with cards grouped as Everyday, Files, Network and more" loading="lazy" width="1360" height="860"><figcaption><b>Tools</b><span>Thirty-four tools in seven groups</span></figcaption></figure>
+        <figure class="reveal"><img src="assets/tools.png" data-shot="tools" alt="Tools page with cards grouped as Everyday, Files, Network and more" loading="lazy" width="1360" height="860"><figcaption><b>Tools</b><span>Thirty-two tools in seven groups</span></figcaption></figure>
         <figure class="reveal"><img src="assets/youtube.png" data-shot="youtube" alt="YouTube Downloader with the link field, quality, subtitles and the download list" loading="lazy" width="1360" height="860"><figcaption><b>YouTube Downloader</b><span>Videos, music and playlists</span></figcaption></figure>
         <figure class="reveal"><img src="assets/image-compressor.png" data-shot="image-compressor" alt="Image Compressor with three pictures in the list and the quality options" loading="lazy" width="1360" height="860"><figcaption><b>Image Compressor</b><span>Many photos at once</span></figcaption></figure>
         <figure class="reveal"><img src="assets/bandwidth.png" data-shot="bandwidth" alt="Bandwidth Limiter with an upload limit and a note that downloads are not slowed directly" loading="lazy" width="1360" height="860"><figcaption><b>Bandwidth Limiter</b><span>Caps uploads for one app</span></figcaption></figure>
@@ -765,6 +782,136 @@ paintTheme(savedTheme);
             <a class="btn btn-ghost" href="https://github.com/amuejunankar/AmueKeyFlow/blob/main/LICENSE" rel="noopener">Read the licence</a>
           </div>
         </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ALL VERSIONS ============ -->
+  <section id="versions">
+    <div class="wrap">
+      <div class="sheet">
+      <div class="section-head reveal">
+        <span class="eyebrow">All versions</span>
+        <h2>Every version and what changed.</h2>
+        <p>Stable versions are the ones to use every day. Beta versions show new things early and may have rough edges.</p>
+      </div>
+      <div class="rel-filter" role="group" aria-label="Show versions">
+        <button type="button" data-show="all" aria-pressed="true">All</button>
+        <button type="button" data-show="stable" aria-pressed="false">Stable</button>
+        <button type="button" data-show="beta" aria-pressed="false">Beta</button>
+      </div>
+      <div id="relList">
+<!-- release:history:start -->
+<details class="rel" data-kind="beta" open>
+  <summary><span class="rel-head"><b>3.2.5-beta</b><span class="rel-badge beta">Latest beta</span><time datetime="2027-01-01">1 January 2027</time><span class="rel-title">A new App Store page</span></span></summary>
+  <div class="rel-body"><ul><li>The App Store has its own page in the side menu, with app logos, featured apps, categories and search.</li><li>Click Install on several apps and they install one after another.</li><li>An app that is already on your PC now shows as installed instead of giving an error.</li><li>You can install Smooth, a free taskbar and Start menu for Windows 11 by fursonek, from the App Store.</li><li>Removed the Sidekick Taskbar. Your Windows taskbar comes back if it was on.</li></ul><div class="rel-links"><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.2.5-beta/Sidekick-3.2.5-beta-Setup.exe">Windows Setup</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/tag/v3.2.5-beta" rel="noopener">Full notes on GitHub</a></div></div>
+</details>
+<details class="rel" data-kind="beta">
+  <summary><span class="rel-head"><b>3.2.4-beta</b><span class="rel-badge beta">Beta</span><time datetime="2027-01-01">1 January 2027</time><span class="rel-title">Seven new tools and a home panel for the Floating Pill</span></span></summary>
+  <div class="rel-body"><ul><li>New tools: Storage Analyzer, Word &amp; PDF Converter, Planner, Quick Controls, Window Switcher, Screen Time and Sidekick Taskbar (removed again in 3.2.5-beta).</li><li>The Floating Pill shows the song that plays and has a home panel with your day, music, files, alerts and quick controls.</li><li>DNS Benchmark compares the speed of every DNS provider.</li><li>The App Store grew to about 90 apps.</li><li>Copy text from the screen or from a copied picture, and make a QR code from copied text.</li></ul><div class="rel-links"><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.2.4-beta/Sidekick-3.2.4-beta-Setup.exe">Windows Setup</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/tag/v3.2.4-beta" rel="noopener">Full notes on GitHub</a></div></div>
+</details>
+<details class="rel" data-kind="beta">
+  <summary><span class="rel-head"><b>3.2.3-beta</b><span class="rel-badge beta">Beta</span><time datetime="2026-12-31">31 December 2026</time><span class="rel-title">Choose to get beta versions</span></span></summary>
+  <div class="rel-body"><ul><li>New switch “Get beta versions” in Settings → Updates. It is off by default.</li><li>Beta versions are now compared in the right order.</li></ul><div class="rel-links"><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.2.3-beta/Sidekick-3.2.3-beta-Setup.exe">Windows Setup</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/tag/v3.2.3-beta" rel="noopener">Full notes on GitHub</a></div></div>
+</details>
+<details class="rel" data-kind="beta">
+  <summary><span class="rel-head"><b>3.2.2-beta</b><span class="rel-badge beta">Beta</span><time datetime="2026-12-31">31 December 2026</time><span class="rel-title">Update check fix for betas</span></span></summary>
+  <div class="rel-body"><ul><li>A beta now sees the final release of the same version as an update.</li></ul><div class="rel-links"><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.2.2-beta/Sidekick-3.2.2-beta-Setup.exe">Windows Setup</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/tag/v3.2.2-beta" rel="noopener">Full notes on GitHub</a></div></div>
+</details>
+<details class="rel" data-kind="beta">
+  <summary><span class="rel-head"><b>3.2.1-beta</b><span class="rel-badge beta">Beta</span><time datetime="2026-12-31">31 December 2026</time><span class="rel-title">Floating Pill and App Store</span></span></summary>
+  <div class="rel-body"><ul><li>Floating Pill: a small bar that stays on top, with a timer, music and volume buttons and a bell.</li><li>App Store: find and install 24 popular apps through Windows winget.</li><li>Press Ctrl+Alt+V to pick a saved text or image and paste it right where you are.</li><li>Eight themes for the Floating Timer and Floating Pill, and a smoother Find My Mouse.</li></ul><div class="rel-links"><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.2.1-beta/Sidekick-3.2.1-beta-Setup.exe">Windows Setup</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/tag/v3.2.1-beta" rel="noopener">Full notes on GitHub</a></div></div>
+</details>
+<details class="rel" data-kind="stable" open>
+  <summary><span class="rel-head"><b>3.0.0</b><span class="rel-badge stable">Latest stable</span><time datetime="2026-12-30">30 December 2026</time><span class="rel-title">A whole new look with eleven themes</span></span></summary>
+  <div class="rel-body"><ul><li>Eleven themes, each with its own colours, icon shape and corners, and a live preview of each one in Settings.</li><li>A new Dashboard with one big power button, pinned tools and quick settings.</li><li>A new App Launcher on Alt+Space with a greeting, one search bar and recent items.</li><li>The YouTube Downloader keeps the video when YouTube refuses only the subtitles.</li></ul><div class="rel-links"><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.0.0/Sidekick-3.0.0-Setup.exe">Windows Setup</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.0.0/Sidekick-3.0.0-Windows-x86_64.zip">Windows zip</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.0.0/Sidekick-3.0.0-Ubuntu-amd64.deb">Ubuntu .deb</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.0.0/Sidekick-3.0.0-Linux-x86_64.tar.gz">Linux .tar.gz</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/tag/v3.0.0" rel="noopener">Full notes on GitHub</a></div></div>
+</details>
+<details class="rel" data-kind="stable">
+  <summary><span class="rel-head"><b>2.2.0</b><span class="rel-badge stable">Stable</span><time datetime="2026-12-30">30 December 2026</time><span class="rel-title">Screen recording and a clearer design</span></span></summary>
+  <div class="rel-body"><ul><li>Screenshot &amp; Record records a region or the full screen as MP4 or GIF.</li><li>The App Launcher has favourites, recent apps, and your own shortcut for any tool, action or app.</li><li>Pick only the videos you want from a YouTube playlist.</li><li>The Image Compressor never saves a bigger file.</li><li>The same calm design on every page, tool and dialog.</li></ul><div class="rel-links"><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.2.0/Sidekick-2.2.0-Setup.exe">Windows Setup</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.2.0/Sidekick-2.2.0-Windows-x86_64.zip">Windows zip</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.2.0/Sidekick-2.2.0-Ubuntu-amd64.deb">Ubuntu .deb</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.2.0/Sidekick-2.2.0-Linux-x86_64.tar.gz">Linux .tar.gz</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/tag/v2.2.0" rel="noopener">Full notes on GitHub</a></div></div>
+</details>
+<details class="rel" data-kind="stable">
+  <summary><span class="rel-head"><b>2.1.0</b><span class="rel-badge stable">Stable</span><time datetime="2026-12-30">30 December 2026</time><span class="rel-title">YouTube Downloader and better tools</span></span></summary>
+  <div class="rel-body"><ul><li>New YouTube Downloader: video up to 4K, or only the sound, with subtitles and playlists.</li><li>The Video Compressor can download ffmpeg, cut a part and remove the sound.</li><li>Ping and jitter in the speed test, nearby Wi-Fi networks and your own DNS servers.</li><li>Favourite apps, pinned clips, a stopwatch and MP3 files in the Soundboard.</li><li>F6 starts and stops the Auto Clicker, and Dead Pixel Test can try to fix a stuck pixel.</li></ul><div class="rel-links"><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.1.0/Sidekick-2.1.0-Setup.exe">Windows Setup</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.1.0/Sidekick-2.1.0-Windows-x86_64.zip">Windows zip</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.1.0/Sidekick-2.1.0-Ubuntu-amd64.deb">Ubuntu .deb</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.1.0/Sidekick-2.1.0-Linux-x86_64.tar.gz">Linux .tar.gz</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/tag/v2.1.0" rel="noopener">Full notes on GitHub</a></div></div>
+</details>
+<details class="rel" data-kind="stable">
+  <summary><span class="rel-head"><b>2.0.5</b><span class="rel-badge stable">Stable</span><time datetime="2026-12-30">30 December 2026</time><span class="rel-title">The app is now Sidekick by Amue</span></span></summary>
+  <div class="rel-body"><ul><li>New name in the window, the installer, the shortcuts and the website.</li><li>The Image Compressor opens HEIC and HEIF photos.</li><li>Cleaner spacing and aligned rows on every page.</li></ul><div class="rel-links"><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.5/Sidekick-2.0.5-Setup.exe">Windows Setup</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.5/Sidekick-2.0.5-Windows-x86_64.zip">Windows zip</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.5/Sidekick-2.0.5-Ubuntu-amd64.deb">Ubuntu .deb</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.5/Sidekick-2.0.5-Linux-x86_64.tar.gz">Linux .tar.gz</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/tag/v2.0.5" rel="noopener">Full notes on GitHub</a></div></div>
+</details>
+<details class="rel" data-kind="stable">
+  <summary><span class="rel-head"><b>2.0.4</b><span class="rel-badge stable">Stable</span><time datetime="2026-12-29">29 December 2026</time><span class="rel-title">Many more image formats</span></span></summary>
+  <div class="rel-body"><ul><li>The Image Compressor opens and saves dozens of image formats instead of seven.</li></ul><div class="rel-links"><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.4/Sidekick-2.0.4-Setup.exe">Windows Setup</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.4/Sidekick-2.0.4-Windows-x86_64.zip">Windows zip</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.4/Sidekick-2.0.4-Ubuntu-amd64.deb">Ubuntu .deb</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.4/Sidekick-2.0.4-Linux-x86_64.tar.gz">Linux .tar.gz</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/tag/v2.0.4" rel="noopener">Full notes on GitHub</a></div></div>
+</details>
+<details class="rel" data-kind="stable">
+  <summary><span class="rel-head"><b>2.0.3</b><span class="rel-badge stable">Stable</span><time datetime="2026-12-29">29 December 2026</time><span class="rel-title">New logo</span></span></summary>
+  <div class="rel-body"><ul><li>A new Sidekick logo in the app, the tray, the taskbar and the installer.</li></ul><div class="rel-links"><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.3/Sidekick-2.0.3-Setup.exe">Windows Setup</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.3/Sidekick-2.0.3-Windows-x86_64.zip">Windows zip</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.3/Sidekick-2.0.3-Ubuntu-amd64.deb">Ubuntu .deb</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.3/Sidekick-2.0.3-Linux-x86_64.tar.gz">Linux .tar.gz</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/tag/v2.0.3" rel="noopener">Full notes on GitHub</a></div></div>
+</details>
+<details class="rel" data-kind="stable">
+  <summary><span class="rel-head"><b>2.0.2</b><span class="rel-badge stable">Stable</span><time datetime="2026-12-29">29 December 2026</time><span class="rel-title">Two crash fixes</span></span></summary>
+  <div class="rel-body"><ul><li>Fixed a crash on the Tools page when a tool card had keyboard focus.</li><li>Fixed a crash in the page animation on some Windows PCs.</li></ul><div class="rel-links"><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.2/Sidekick-2.0.2-Setup.exe">Windows Setup</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.2/Sidekick-2.0.2-Windows-x86_64.zip">Windows zip</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.2/Sidekick-2.0.2-Ubuntu-amd64.deb">Ubuntu .deb</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.2/Sidekick-2.0.2-Linux-x86_64.tar.gz">Linux .tar.gz</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/tag/v2.0.2" rel="noopener">Full notes on GitHub</a></div></div>
+</details>
+<details class="rel" data-kind="stable">
+  <summary><span class="rel-head"><b>2.0.1</b><span class="rel-badge stable">Stable</span><time datetime="2026-12-29">29 December 2026</time><span class="rel-title">Background tools are off by default</span></span></summary>
+  <div class="rel-body"><ul><li>Spotlight, Quick Screenshot, Find My Mouse and Clipboard Manager stay off until you turn them on.</li><li>Print Screen stays with Windows until you turn on Quick Screenshot.</li></ul><div class="rel-links"><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.1/Sidekick-2.0.1-Setup.exe">Windows Setup</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.1/Sidekick-2.0.1-Windows-x86_64.zip">Windows zip</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.1/Sidekick-2.0.1-Ubuntu-amd64.deb">Ubuntu .deb</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.1/Sidekick-2.0.1-Linux-x86_64.tar.gz">Linux .tar.gz</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/tag/v2.0.1" rel="noopener">Full notes on GitHub</a></div></div>
+</details>
+<details class="rel" data-kind="stable">
+  <summary><span class="rel-head"><b>2.0.0</b><span class="rel-badge stable">Stable</span><time datetime="2026-12-29">29 December 2026</time><span class="rel-title">Amue KeyFlow becomes Sidekick</span></span></summary>
+  <div class="rel-body"><ul><li>New name, new logo and a calm new look on every page.</li><li>New Image Compressor and Video Compressor.</li><li>Cleaner Settings with shortcuts and diagnostics.</li></ul><div class="rel-links"><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.0/Sidekick-2.0.0-Setup.exe">Windows Setup</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.0/Sidekick-2.0.0-Windows-x86_64.zip">Windows zip</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.0/Sidekick-2.0.0-Ubuntu-amd64.deb">Ubuntu .deb</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v2.0.0/Sidekick-2.0.0-Linux-x86_64.tar.gz">Linux .tar.gz</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/tag/v2.0.0" rel="noopener">Full notes on GitHub</a></div></div>
+</details>
+<details class="rel" data-kind="stable">
+  <summary><span class="rel-head"><b>1.9.2</b><span class="rel-badge stable">Stable</span><time datetime="2026-12-26">26 December 2026</time><span class="rel-title">Print Screen capture and a first Ubuntu version</span></span></summary>
+  <div class="rel-body"><ul><li>Print Screen can open the app's own capture popup instead of the Windows Snipping Tool.</li><li>Find My Mouse is calmer and has a shake sensitivity setting.</li><li>First Ubuntu packages, as a preview.</li><li>Search box on the Tools page.</li><li>Removed Text Expander, Volume Controller and Window Manager.</li></ul><div class="rel-links"><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v1.9.2/AmueKeyFlow-1.9.2-Setup.exe">Windows Setup</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v1.9.2/AmueKeyFlow-1.9.2-Ubuntu-amd64.deb">Ubuntu .deb</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v1.9.2/AmueKeyFlow-1.9.2-Linux-x86_64.tar.gz">Linux .tar.gz</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/tag/v1.9.2" rel="noopener">Full notes on GitHub</a></div></div>
+</details>
+<details class="rel" data-kind="stable">
+  <summary><span class="rel-head"><b>1.9.1</b><span class="rel-badge stable">Stable</span><time datetime="2026-12-26">26 December 2026</time><span class="rel-title">A more compact interface</span></span></summary>
+  <div class="rel-body"><ul><li>Smaller controls, a slimmer sidebar and shorter cards, so more fits on the screen.</li><li>The window can be made smaller.</li></ul><div class="rel-links"><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v1.9.1/AmueKeyFlow-1.9.1-Setup.exe">Windows Setup</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/tag/v1.9.1" rel="noopener">Full notes on GitHub</a></div></div>
+</details>
+<details class="rel" data-kind="stable">
+  <summary><span class="rel-head"><b>1.9.0</b><span class="rel-badge stable">Stable</span><time datetime="2026-12-26">26 December 2026</time><span class="rel-title">Tools that work without opening the app</span></span></summary>
+  <div class="rel-body"><ul><li>Spotlight on Alt+Space finds apps, does maths and starts timers.</li><li>Screenshots with Print Screen, as a region or the full screen.</li><li>Find My Mouse by shaking the mouse or pressing Ctrl+Alt+M.</li><li>Right-click a folder in Explorer to clean empty folders or find duplicate files.</li><li>Fixed the DNS Switcher.</li></ul><div class="rel-links"><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v1.9.0/AmueKeyFlow-1.9.0-Setup.exe">Windows Setup</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/tag/v1.9.0" rel="noopener">Full notes on GitHub</a></div></div>
+</details>
+<details class="rel" data-kind="stable">
+  <summary><span class="rel-head"><b>1.8.2</b><span class="rel-badge stable">Stable</span><time datetime="2026-12-25">25 December 2026</time><span class="rel-title">Built-in update checker</span></span></summary>
+  <div class="rel-body"><ul><li>The Dashboard shows a new version and can download and start its installer.</li><li>Settings → Updates can check now or turn the automatic check off.</li></ul><div class="rel-links"><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v1.8.2/AmueKeyFlow-1.8.2-Setup.exe">Windows Setup</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/tag/v1.8.2" rel="noopener">Full notes on GitHub</a></div></div>
+</details>
+<details class="rel" data-kind="stable">
+  <summary><span class="rel-head"><b>1.8.1</b><span class="rel-badge stable">Stable</span><time datetime="2026-12-25">25 December 2026</time><span class="rel-title">Lavender look and nine new tools</span></span></summary>
+  <div class="rel-body"><ul><li>A soft violet and white look.</li><li>New tools: App Launcher, Clipboard Manager, Window Manager, Auto Clicker, Text Expander, Volume Controller, System Info, Network Speed Test and Focus Mode.</li><li>Fixed the installer, which did not start in 1.8.0.</li></ul><div class="rel-links"><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v1.8.1/AmueKeyFlow-1.8.1-Setup.exe">Windows Setup</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/tag/v1.8.1" rel="noopener">Full notes on GitHub</a></div></div>
+</details>
+<details class="rel" data-kind="stable">
+  <summary><span class="rel-head"><b>1.8.0</b><span class="rel-badge withdrawn">Withdrawn</span><time datetime="2026-12-04">4 December 2026</time><span class="rel-title">Replaced by 1.8.1</span></span></summary>
+  <div class="rel-body"><ul><li>A new look, close to tray and six new tools.</li><li>The app in this installer could not start, so it was taken back. 1.8.1 has everything from it.</li></ul><p class="rel-none">This early version has no public download.</p></div>
+</details>
+<details class="rel" data-kind="stable">
+  <summary><span class="rel-head"><b>1.7.0</b><span class="rel-badge stable">Stable</span><time datetime="2026-11-30">30 November 2026</time><span class="rel-title">New workspace and eleven themes</span></span></summary>
+  <div class="rel-body"><ul><li>A grouped sidebar that can shrink to icons.</li><li>Ctrl+K finds pages, tools, mappings and actions.</li><li>Six new themes, eleven in total.</li><li>Crash reports are saved on your PC, and Settings can copy diagnostics.</li></ul><p class="rel-none">This early version has no public download.</p></div>
+</details>
+<details class="rel" data-kind="stable">
+  <summary><span class="rel-head"><b>1.6.3</b><span class="rel-badge stable">Stable</span><time datetime="2026-11-30">30 November 2026</time><span class="rel-title">The first ten desktop tools</span></span></summary>
+  <div class="rel-body"><ul><li>New Tools page: Floating Timer, Soundboard, Find My Mouse, Performance, Power Plans, DNS Switcher, Wi-Fi, Bandwidth Limiter, Empty Folders and Duplicate Files.</li><li>The normal Windows title bar, and a window size that is remembered.</li><li>Five themes and six accent colours.</li></ul><p class="rel-none">This early version has no public download.</p></div>
+</details>
+<details class="rel" data-kind="stable">
+  <summary><span class="rel-head"><b>1.6.2</b><span class="rel-badge stable">Stable</span><time datetime="2026-11-26">26 November 2026</time><span class="rel-title">Bluetooth microphone fix</span></span></summary>
+  <div class="rel-body"><ul><li>Voice FX can record from Bluetooth headsets that failed before.</li></ul><p class="rel-none">This early version has no public download.</p></div>
+</details>
+<details class="rel" data-kind="stable">
+  <summary><span class="rel-head"><b>1.6.1</b><span class="rel-badge stable">Stable</span><time datetime="2026-11-25">25 November 2026</time><span class="rel-title">All microphones and speakers in Voice FX</span></span></summary>
+  <div class="rel-body"><ul><li>Bluetooth headsets and some speakers no longer go missing from the Voice FX lists.</li></ul><p class="rel-none">This early version has no public download.</p></div>
+</details>
+<details class="rel" data-kind="stable">
+  <summary><span class="rel-head"><b>1.6.0</b><span class="rel-badge stable">Stable</span><time datetime="2026-11-25">25 November 2026</time><span class="rel-title">Own keys for each app</span></span></summary>
+  <div class="rel-body"><ul><li>Per-app overrides: give one app its own mappings while your profile keeps working everywhere else.</li></ul><p class="rel-none">This early version has no public download.</p></div>
+</details>
+<details class="rel" data-kind="stable">
+  <summary><span class="rel-head"><b>1.5.0</b><span class="rel-badge stable">Stable</span><time datetime="2026-11-24">24 November 2026</time><span class="rel-title">Caffeine keeps the screen awake</span></span></summary>
+  <div class="rel-body"><ul><li>One switch stops Windows from turning the screen off or going to sleep.</li><li>Voice FX opens more microphones and only says “Listening” when sound really arrives.</li></ul><p class="rel-none">This early version has no public download.</p></div>
+</details>
+<details class="rel" data-kind="stable">
+  <summary><span class="rel-head"><b>1.4.2</b><span class="rel-badge stable">Stable</span><time datetime="2026-11-20">20 November 2026</time><span class="rel-title">Cleaner Voice FX lists</span></span></summary>
+  <div class="rel-body"><ul><li>Each microphone and headphone is listed once.</li><li>The microphone and output choices moved to the top of the page.</li></ul><p class="rel-none">This early version has no public download.</p></div>
+</details>
+<!-- release:history:end -->
       </div>
       </div>
     </div>
@@ -834,7 +981,7 @@ paintTheme(savedTheme);
     <a class="brand" href="#top"><img src="assets/app-icon.png" alt="" width="24" height="24" style="width:24px;height:24px"> Sidekick <span class="by">by Amue</span></a>
     <div class="foot-links">
       <a href="https://github.com/amuejunankar/AmueKeyFlow" rel="noopener">GitHub</a>
-      <a href="https://github.com/amuejunankar/AmueKeyFlow/releases" rel="noopener">Releases</a>
+      <a href="#versions">All versions</a>
       <a href="https://github.com/amuejunankar/AmueKeyFlow/blob/main/LICENSE" rel="noopener">Licence</a>
       <span>© <span id="year">2027</span> Amue</span>
     </div>
@@ -992,16 +1139,24 @@ paintTheme(savedTheme);
   labStop.addEventListener("click", function () { stopLab(); });
   window.addEventListener("blur", stopLab);
 
+  /* ---------- all versions ---------- */
+  var relBtns = Array.prototype.slice.call(document.querySelectorAll(".rel-filter button"));
+  relBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var show = btn.dataset.show;
+      relBtns.forEach(function (other) { other.setAttribute("aria-pressed", other === btn ? "true" : "false"); });
+      document.querySelectorAll(".rel").forEach(function (rel) { rel.hidden = show !== "all" && rel.dataset.kind !== show; });
+    });
+  });
+
   /* ---------- tools rail ---------- */
   var TOOL_INFO = {
     pill: { name: "Floating Pill", cat: "Everyday", desc: "A small bar that stays above other windows with the song that plays, a timer, volume and a bell. Its home panel has your day, music with lyrics, files at hand, alerts and quick controls.", tip: "<b>In the beta for now.</b> Lyrics, Windows notifications and finished downloads are off until you turn them on." },
     planner: { name: "Planner", cat: "Everyday", desc: "To-dos, a month calendar and events typed in plain words, such as Dentist tomorrow 15:30. Reads .ics calendars, reminds you before an event and can show the weather.", tip: "<b>In the beta for now.</b> The weather is off until you choose a place. It comes from <b>Open-Meteo.com</b>." },
-    appstore: { name: "App Store", cat: "Software", desc: "Install about ninety popular apps, such as Steam, Epic Games, Brave, GitHub Desktop and VLC. Tick several and install them together.", tip: "<b>In the beta for now.</b> Windows only. It uses winget from Microsoft, and marks the apps you already have." },
     storage: { name: "Storage Analyzer", cat: "Files", desc: "See what fills a drive or folder: a map of blocks sized by file, the largest files and folders, and the file types.", tip: "<b>In the beta for now.</b> Delete moves files to the Recycle Bin, after you confirm." },
     convert: { name: "Word & PDF Converter", cat: "Files", desc: "Turn Word files into PDF and PDF files into Word, many at once, on your computer. Join files, choose pages or add a password.", tip: "<b>In the beta for now.</b> Scanned pages stay pictures. Your original files are never replaced." },
     controls: { name: "Quick Controls", cat: "System", desc: "Volume for each app, screen brightness, Wi-Fi, Bluetooth, hotspot, night light and dark mode on one page.", tip: "<b>In the beta for now.</b> Windows only. Brightness works on laptops, and on monitors that allow it over their cable." },
     switcher: { name: "Window Switcher", cat: "System", desc: "Alt+Tab with live pictures of your windows and search.", tip: "<b>In the beta for now.</b> Windows only, and off by default. Turn it off and the Windows Alt+Tab is back at once." },
-    taskbar: { name: "Sidekick Taskbar", cat: "System", desc: "A taskbar with your apps, song, weather and clock in place of the Windows one.", tip: "<b>In the beta for now.</b> Windows only, and off by default. The Windows taskbar comes back when you turn it off or Sidekick stops." },
     screentime: { name: "Screen Time", cat: "System", desc: "See how long you use each app, day by day.", tip: "<b>In the beta for now.</b> Off by default. The times stay on this computer." },
     launcher: { name: "App Launcher", cat: "Everyday", desc: "A spotlight-style launcher with its own look. Turn on its global switch (off by default) and Alt+Space opens it in any app: favourites, recent apps, tools, maths like 20% of 50, timer 10 for a countdown and web search. Hide the apps you never use, and give any tool, action or app its own shortcut.", tip: "The Look section changes the grid or list, size, place, colours and opacity. A click outside closes it. Enter opens the first result; for maths, Enter copies the answer." },
     screenshot: { name: "Screenshot & Record", cat: "Everyday", desc: "Take a region, the front window or the full screen, or pick one pixel's colour. Mark up the picture, pin it above other windows or save it. Record a region or the full screen as MP4 or GIF, with a countdown, quality, frames a second, your voice, computer sound and the pointer.", tip: "Recording needs ffmpeg; press Get it once. <b>Take over Print Screen</b> replaces the Windows Snipping Tool. Win+Shift+S still opens it." },
@@ -1017,7 +1172,7 @@ paintTheme(savedTheme);
     empty: { name: "Empty Folders", cat: "Files", desc: "Find folders with nothing inside and delete the ones you tick. Nothing is deleted until you confirm. It can find empty files too.", tip: "Right-click a folder in Explorer → Clean empty folders with Sidekick." },
     speedtest: { name: "Network Speed Test", cat: "Network", desc: "See how fast your internet is right now: download and upload, measured against Cloudflare’s test servers. It also shows ping and jitter, and keeps your earlier results.", tip: "Takes about ten seconds and uses up to 33 MB of data." },
     wifi: { name: "Wi-Fi", cat: "Network", desc: "Check your signal and connection details, and make a QR code that lets a phone join your network. It lists the networks near you too.", tip: "The code is made on this computer and never sent anywhere." },
-    dns: { name: "DNS Switcher", cat: "Network", desc: "Choose who looks up website addresses for you: Cloudflare, Google, Quad9, OpenDNS, AdGuard, Control D, CleanBrowsing or automatic. Or type your own servers.", tip: "<b>DNS Benchmark</b> in 3.2.4-beta times each provider and can choose the fastest. Windows asks for administrator approval when you apply a change." },
+    dns: { name: "DNS Switcher", cat: "Network", desc: "Choose who looks up website addresses for you: Cloudflare, Google, Quad9, OpenDNS, AdGuard, Control D, CleanBrowsing or automatic. Or type your own servers.", tip: "<b>DNS Benchmark</b> in the beta times each provider and can choose the fastest. Windows asks for administrator approval when you apply a change." },
     bandwidth: { name: "Bandwidth Limiter", cat: "Network", desc: "Limit how fast one app can upload, so a backup or sync program does not fill your connection.", tip: "Uploads only: Windows can limit what a program sends, not what it downloads. A limit stays until you remove it or restart Windows." },
     performance: { name: "Performance", cat: "System", desc: "Live CPU, memory, network and GPU graphs for the last minute. The network graph shows download and upload as two lines. See the busiest apps and your free storage." },
     systeminfo: { name: "System Info", cat: "System", desc: "Windows, processor, memory, graphics, network and battery details on one page, ready to copy when someone helps you. Save it as a file too.", tip: "The copied text includes your user name, computer name and addresses." },
