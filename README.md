@@ -2,7 +2,7 @@
 
 **Keyboard mapper, voice toolkit and desktop utilities for Windows 10/11 and Ubuntu Linux — a native Python/PySide6 desktop app.**
 
-Version **3.0.0** — Sidekick has a whole new look inspired by Material You: colourful cards, big round controls, soft shapes and eleven themes with their own colours and corners. The YouTube Downloader also keeps your video when YouTube refuses the subtitles. Everything from earlier releases is included. Background tools are off by default until you turn them on from their tool pages.
+Version **3.2.5** — Sidekick can now install popular apps, show your day in a small floating bar and convert Word and PDF files. Every page was checked again in light, dark and small windows. Everything from earlier releases is included. Background tools are off by default until you turn them on from their tool pages.
 
 [**Download the latest installer**](https://github.com/amuejunankar/AmueKeyFlow/releases/latest) ·
 [Website](https://amuejunankar.github.io/AmueKeyFlow/) ·
@@ -64,8 +64,12 @@ show sample data.
 - **Safety first** — emergency disable hotkey (`CTRL + ALT + SHIFT + F12`), pause, full
   engine stop, hook watchdog with automatic recovery, key-state cleanup, and automatic
   database backups.
-- **Twenty-five desktop tools** — in six groups (Everyday, Files, Network, System, Input,
-  Tests) on one searchable Tools page. Pin up to four of them to the Dashboard.
+- **App Store** — its own page in the side menu with about ninety well-known apps, such as Steam, Epic Games,
+  Brave, GitHub Desktop and the Arke file manager. Search, pick a category and press Install; several apps wait in
+  line. Most come through winget. [Smooth](https://github.com/fursonek/smooth), a free taskbar and Start menu by
+  another maker, is downloaded from its GitHub release and checked against its checksum. Windows only. Logos are from
+  [Simple Icons](https://simpleicons.org) (CC0) and belong to their owners.
+- **Thirty-two desktop tools** — in six groups (Everyday, Files, Network, System, Input, Tests) on one searchable Tools page. Pin up to four of them to the Dashboard.
 - **YouTube Downloader** — paste a link and save the video (up to 4K) as MP4, or only its
   sound as MP3, M4A, Opus or WAV. Subtitles, whole playlists (pick the videos you want)
   and cutting out one part work too. **Set up** downloads its helpers once (yt-dlp, Deno and ffmpeg, about 107 MB) and
@@ -102,7 +106,7 @@ show sample data.
   Ocean, Forest, Plum, Mint, Blush), each with its own colours, icon shape and corners, plus
   follow-Windows, six accent colours to mix in and a *Reduce motion* switch.
 - **Navigation built for speed** — a sidebar that collapses to an icon rail, a
-  **Ctrl+K quick jump** across pages, tools, mappings and actions, and `Alt+1…8` page
+  **Ctrl+K quick jump** across pages, tools, mappings and actions, and `Alt+1…9` page
   shortcuts, so nothing is more than two keystrokes away.
 - **Built-in updates** — the app reads the latest public GitHub release once at startup
   when Settings → Updates → *Check for updates automatically* is on. A newer version
@@ -110,7 +114,8 @@ show sample data.
   **Later**. The installer downloads to your Downloads folder with a progress bar you can
   cancel; **Run installer** starts Setup, which closes the app for a moment and keeps all
   your profiles, mappings and settings. **Settings → Updates** also has **Check now**, a
-  switch for the automatic check, and links to the website and every release; the tray
+  switch for the automatic check, a **Get beta versions** switch (off by default) for
+  testers, and links to the website and every release; the tray
   menu and Ctrl+K have **Check for updates** too. The only hosts contacted are
   `api.github.com` / `github.com` (release JSON and installer) and Cloudflare for the
   Network Speed Test (only when you press Start test). The YouTube Downloader contacts
@@ -124,8 +129,9 @@ show sample data.
 - **Per-user startup** — `HKCU\…\Run` entry, no administrator rights, no duplicates,
   optional "start minimized to tray".
 - **Offline by design** — no account, no telemetry and SQLite storage. The update check and
-  the tools you start yourself (Network Speed Test, the DNS speed test, web search, the YouTube Downloader) are the
-  only things that use the internet.
+  the tools you start yourself (Network Speed Test, DNS Benchmark, App Store, web search, the YouTube Downloader, getting ffmpeg) use the
+  internet. So do four things you can switch on, all off at first: weather (Open-Meteo), lyrics
+  (LRCLIB), GitHub activity and calendar links. Nothing else does.
 
 ---
 
@@ -143,21 +149,21 @@ show sample data.
 
 ### On Windows
 
-Download [Sidekick-3.0.0-Setup.exe](https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.0.0/Sidekick-3.0.0-Setup.exe) and run it. It needs no
+Download [Sidekick-3.2.5-Setup.exe](https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.2.5/Sidekick-3.2.5-Setup.exe) and run it. It needs no
 administrator rights. The installer is not code-signed yet, so Windows may say “unknown
 publisher”: choose **More info → Run anyway**.
 
 ### On Ubuntu / Linux
 
-Use [Sidekick-3.0.0-Ubuntu-amd64.deb](https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.0.0/Sidekick-3.0.0-Ubuntu-amd64.deb)
-(Ubuntu 24.04 or newer, about 76 MB) or the portable
-[Sidekick-3.0.0-Linux-x86_64.tar.gz](https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.0.0/Sidekick-3.0.0-Linux-x86_64.tar.gz)
-(about 99 MB) from the
+Use [Sidekick-3.2.5-Ubuntu-amd64.deb](https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.2.5/Sidekick-3.2.5-Ubuntu-amd64.deb)
+(Ubuntu 24.04 or newer, about 94 MB) or the portable
+[Sidekick-3.2.5-Linux-x86_64.tar.gz](https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.2.5/Sidekick-3.2.5-Linux-x86_64.tar.gz)
+(about 122 MB) from the
 [releases page](https://github.com/amuejunankar/AmueKeyFlow/releases).
 
 The `.deb` installs to `/opt/sidekick`, adds the `sidekick` command, a desktop
 entry and the app icon, and lists its system libraries as dependencies
-(`sudo apt install ./Sidekick-3.0.0-Ubuntu-amd64.deb`).
+(`sudo apt install ./Sidekick-3.2.5-Ubuntu-amd64.deb`).
 
 The app starts minimized only if you configured it to; otherwise the dashboard opens.
 **Settings → General** decides whether minimising and closing the window keep Sidekick in
@@ -281,7 +287,7 @@ record WAV files.
 
 ## Desktop tools
 
-The **Tools** page groups twenty-five utilities behind one sidebar entry, with a search
+The **Tools** page groups thirty-two utilities behind one sidebar entry, with a search
 box and one filter per group. Background tools stay off until you turn them on. Only the
 YouTube Downloader and the Video Compressor need helper programs, and Sidekick gets those
 when you press the button.
@@ -291,10 +297,12 @@ when you press the button.
 | Tool | What it does |
 |---|---|
 | App Launcher | A spotlight-style launcher with its own look. Its global switch (off by default) opens it with Alt+Space in any app: favourites, recent apps, tools, forms such as `12*8`, `timer 10` and web search. The Apps section hides the Start Menu items you never need, and the Shortcuts section gives any tool, action or app its own keys. The Look section changes the grid or list, size, place, colours and opacity. A click outside closes it. |
-| Screenshot & Record | Takes a region, the front window or the full screen; the region view can also copy one pixel's colour. Mark up the picture, pin it above other windows or save it. Record a region or the full screen as MP4 or GIF, with a countdown, quality, frames a second, your voice, computer sound and the pointer. The last captures appear as a small gallery. The global Print Screen shortcut is off by default, and so is **Take over Print Screen**. |
-| Clipboard Manager | Off by default; turn on **Remember what I copy**. Keeps the last 30 texts (saved on this computer) and the last 12 images (until you close Sidekick), with search. Copied passwords are saved too, so turn it off before you copy one. Pin clips to keep them, delete single ones, open links and save pictures. |
+| Screenshot & Record | Takes a region, the front window or the full screen; the region view can also copy one pixel's colour. Mark up the picture, pin it above other windows or save it. Record a region or the full screen as MP4 or GIF, with a countdown, quality, frames a second, your voice, computer sound and the pointer. The last captures appear as a small gallery. The global Print Screen shortcut is off by default, and so is **Take over Print Screen**. **Copy text from the screen** reads the words in a region on this computer. |
+| Clipboard Manager | Off by default; turn on **Remember what I copy**. Keeps the last 30 texts (saved on this computer) and the last 12 images (until you close Sidekick), with search. Copied passwords are saved too, so turn it off before you copy one. Pin clips to keep them, delete single ones, open links and save pictures. Copies the text in a picture, or makes a QR code of a clip. |
 | Find My Mouse | Off by default. Shake the mouse or press Ctrl+Alt+M in any app to dim the screen and light up the pointer. Shake sensitivity (Low, Medium, High), style, duration and dimming are adjustable. Size and ring colour too. |
 | Floating Timer | A countdown with presets from 1 to 45 minutes or your own length, plus a small window that stays above other windows. Click it to pause. Also a stopwatch with laps, a work-and-breaks timer and an alarm sound. |
+| Floating Pill | A small bar above other windows with the song that plays, a timer, volume and a bell. It can also show volume changes, apps that start to use the camera or microphone, new screenshots, finished downloads and Windows notifications (the last two are off by default). A login code in a notification is copied with one click. Its home panel has pages for today, music with lyrics, files at hand, alerts and controls. |
+| Planner | To-dos, a month calendar and events typed in plain words, such as `Dentist tomorrow 15:30`. Reads `.ics` calendars from a link or file, and can show the weather and a GitHub user's public activity. Reminds you ten minutes before an event. |
 | Focus Mode | Closes the apps you choose for 15 minutes to 2 hours, and closes them again if they reopen. You can add any `.exe`, or use it as a timer only. Stop it at any time. It asks apps to close first, can add five minutes, and shows your focus time for today and the last 7 days. |
 | Soundboard | Plays your own MP3, WAV, OGG, FLAC, M4A or AIFF files from a board of buttons or the keys 1 to 9, with a volume slider. Drop files in, rename them, and stop the sound with one click. |
 
@@ -302,6 +310,8 @@ when you press the button.
 
 | Tool | What it does |
 |---|---|
+| Storage Analyzer | Shows what fills a drive or folder: a map of blocks sized by file, a folder tree with shares, the largest files and the file types. Delete moves files to the **Recycle Bin** after you confirm; Windows folders are protected. |
+| Word & PDF Converter | Turns Word files into PDF and PDF files into Word, many at once, on your computer. **Word to PDF**: join files into one PDF, choose pages, add a password, a smaller file, bookmarks from headings. It uses Microsoft Word or LibreOffice when installed (also for `.doc`, `.rtf` and `.odt`); otherwise Sidekick converts `.docx` itself. **PDF to Word**: *Easy to edit* rebuilds text, lists, ruled tables, links and pictures; *Same look* stores pages as pictures. Choose pages, type a password, remove repeated headers and footers. Scanned pages stay pictures, as there is no text recognition. Originals are never replaced. |
 | YouTube Downloader | Saves a video as MP4 in the quality you choose, or only its sound. Subtitles, whole playlists (up to 500 videos, and you tick the ones you want) and one part of a video work too. Downloads wait in a list with progress, **Cancel** and **Try again**. Press **Set up** once to get its helpers, and **Update downloader** if YouTube changes something. Only save videos that are yours or that you are allowed to download. |
 | Image Compressor | Makes many images smaller at once: *Keep quality* or *Smaller file*, save as Automatic, JPEG, WebP or PNG, optional resize, and **Check the saving first**. A result is never bigger than the original: when a setting would grow the file, Sidekick keeps the best smaller copy or the original. New files get `_compressed` in their name unless **Replace the originals** is on. Opens HEIC and HEIF too, and is in the Explorer right-click menu. You can keep the photo details and choose another output folder. |
 | Video Compressor | Makes videos smaller and saves them as MP4 (H.264), with a quality slider and an optional smaller size. *Keep quality* keeps every frame exact, so that file often gets bigger. Can remove the sound, keep only a part and save to another folder. Needs ffmpeg: press **Get ffmpeg** once. |
@@ -314,7 +324,7 @@ when you press the button.
 |---|---|
 | Network Speed Test | Measures download and upload speed against Cloudflare's servers in about ten seconds. Uses up to 33 MB of data. Shows ping and jitter, and keeps your earlier results. |
 | Wi-Fi | Shows signal strength and connection details, and makes a QR code that lets a phone join. The code is made on this computer. It fills in saved networks, saves the QR picture and lists networks near you. |
-| DNS Switcher | Switches an adapter to automatic, Cloudflare, Google, Quad9, OpenDNS or AdGuard. **Test speed** times a lookup with each one. You can type your own servers and clear remembered addresses. |
+| DNS Switcher | Switches an adapter to automatic, Cloudflare, Google, Quad9, OpenDNS, AdGuard, Control D or CleanBrowsing. **DNS Benchmark** times each one several times, next to the DNS you use now, and can choose the fastest. You can type your own servers and clear remembered addresses. |
 | Bandwidth Limiter | Limits how fast **one app can upload**. Windows can only limit what a program sends, so **downloads are not limited**. A limit stays until you remove it or restart Windows. Choose the app from those that are running. |
 
 **System**
@@ -324,6 +334,9 @@ when you press the button.
 | Performance | Live CPU, memory, network (download and upload) and GPU graphs for the last minute. On Linux, CPU, memory and network come from `/proc`; the GPU graph is Windows-only. Also shows the busiest apps, with a way to close one, and free storage. |
 | System Info | Windows, hardware, memory, network and battery details on one page, with **Copy all**. The copy includes your user name, computer name and addresses. Also shows storage, uptime and the maker of the computer, and saves it all as a file. |
 | Power Plans | Switches the Windows power plan, and has the switch that keeps the computer awake. Also sets screen and sleep times, and can sleep, shut down, restart or lock later. |
+| Quick Controls | Volume for the computer and for each app, screen brightness, Wi-Fi, Bluetooth, hotspot, night light, dark mode, microphone, second screen and virtual desktops. Battery saver and VPN open Windows Settings. Windows only. |
+| Window Switcher | Live pictures of your open windows with search. Off by default; its switch takes the place of Alt+Tab while Sidekick runs. Windows only. |
+| Screen Time | How long each app was in front of you, per day. Off by default; kept for 60 days on this computer. |
 
 **Input**
 
@@ -626,8 +639,8 @@ migrations without losing data.
 
 ## Ubuntu / Linux notes
 
-Sidekick builds and starts on Ubuntu 22.04 and newer (X11 and Wayland desktops with
-Qt 6 support). Linux packages are built from the same source as 3.0.0. What works and what does not:
+Sidekick builds and starts on Ubuntu 24.04 and newer (X11 and Wayland desktops with
+Qt 6 support). Linux packages are built from the same source as 3.2.5. What works and what does not:
 
 **Expected to work on Ubuntu**
 
@@ -638,7 +651,8 @@ Qt 6 support). Linux packages are built from the same source as 3.0.0. What work
   Performance (CPU, memory and network from `/proc`; no GPU graph), Empty Folders,
   Duplicate Files, Image Compressor, Video Compressor (when `ffmpeg` is installed),
   Screenshot & Record (the page buttons), Dead Pixel Test, Virtual Numpad, Macro Keyboard, App
-  Launcher, Clipboard Manager, System Info, Network Speed Test.
+  Launcher, Clipboard Manager, System Info, Network Speed Test, Storage Analyzer, Word & PDF
+  Converter, Planner and the Floating Pill (without music, volume and Windows notifications).
 - Start with Linux: writes `~/.config/autostart/amue-keyflow.desktop` (XDG autostart).
 - Data lives in `~/.amue-keyflow/` (`AMUE_KEYFLOW_DATA_DIR` overrides it).
 
@@ -648,13 +662,13 @@ Qt 6 support). Linux packages are built from the same source as 3.0.0. What work
   the key tester do not run on Linux; the engine reports that it is stopped.
 - Global shortcuts (Alt+Space App Launcher, Print Screen popup, Ctrl+Alt+M), the Explorer
   right-click menu, and the Snipping Tool switch on the Screenshot page.
-- DNS Switcher, Bandwidth Limiter, Wi-Fi, Power Plans, Caffeine, per-app profile rules,
+- App Store, Quick Controls, Window Switcher, Screen Time, DNS Switcher, Bandwidth Limiter, Wi-Fi, Power Plans, Caffeine, per-app profile rules,
   the Focus Mode app blocking and the Controller Tester need Windows commands or registry
   values; their pages show a message instead of changing anything.
 
-The Ubuntu build was not run on a real Ubuntu desktop while this version was made.
-Treat the first Linux release as a preview and report problems
-on the releases page.
+The 3.2.5 packages were built on Ubuntu 24.04, where all tests passed and the packaged app opened
+every page and tool on a virtual display. It was not used on a full Ubuntu desktop with a tray, so
+please report problems on the releases page.
 
 ---
 
