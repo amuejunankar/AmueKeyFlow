@@ -2,7 +2,7 @@
 
 **Keyboard mapper, voice toolkit and desktop utilities for Windows 10/11 and Ubuntu Linux — a native Python/PySide6 desktop app.**
 
-Version **3.2.5** — Sidekick can now install popular apps, show your day in a small floating bar and convert Word and PDF files. Every page was checked again in light, dark and small windows. Everything from earlier releases is included. Background tools are off by default until you turn them on from their tool pages.
+Version **3.3.0** — Sidekick can now run a whole routine with one click, type long texts from a short word, put your windows back in place, work with PDF files and turn speech into text on your own computer. Everything from earlier releases is included. Background tools are off by default until you turn them on from their tool pages.
 
 [**Download the latest installer**](https://github.com/amuejunankar/AmueKeyFlow/releases/latest) ·
 [Website](https://amuejunankar.github.io/AmueKeyFlow/) ·
@@ -69,7 +69,13 @@ show sample data.
   line. Most come through winget. [Smooth](https://github.com/fursonek/smooth), a free taskbar and Start menu by
   another maker, is downloaded from its GitHub release and checked against its checksum. Windows only. Logos are from
   [Simple Icons](https://simpleicons.org) (CC0) and belong to their owners.
-- **Thirty-two desktop tools** — in six groups (Everyday, Files, Network, System, Input, Tests) on one searchable Tools page. Pin up to four of them to the Dashboard.
+- **Forty-one desktop tools** — in six groups (Everyday, Files, Network, System, Input, Tests) on one searchable Tools page. Pin up to four of them to the Dashboard.
+- **Routines** — one click, a shortcut, a time or an app that opens starts up to twenty steps: open apps and websites,
+  put windows in place, set the volume, start a timer or Focus Mode, and more.
+- **Speech on your computer** — Live Captions write down the sound of videos and calls, and Voice Typing writes what you
+  say into any text field. **Set up** downloads [whisper.cpp](https://github.com/ggml-org/whisper.cpp) and a speech model
+  once (about 65 MB, both MIT licence) and checks each file. No sound leaves the computer. Windows only.
+- **Undo** — Ctrl+Z, or the button in the message, takes back the last change, reset or delete in Sidekick.
 - **YouTube Downloader** — paste a link and save the video (up to 4K) as MP4, or only its
   sound as MP3, M4A, Opus or WAV. Subtitles, whole playlists (pick the videos you want)
   and cutting out one part work too. **Set up** downloads its helpers once (yt-dlp, Deno and ffmpeg, about 107 MB) and
@@ -129,7 +135,7 @@ show sample data.
 - **Per-user startup** — `HKCU\…\Run` entry, no administrator rights, no duplicates,
   optional "start minimized to tray".
 - **Offline by design** — no account, no telemetry and SQLite storage. The update check and
-  the tools you start yourself (Network Speed Test, DNS Benchmark, App Store, web search, the YouTube Downloader, getting ffmpeg) use the
+  the tools you start yourself (Network Speed Test, DNS Benchmark, App Store, speech set-up, web search, the YouTube Downloader, getting ffmpeg) use the
   internet. So do four things you can switch on, all off at first: weather (Open-Meteo), lyrics
   (LRCLIB), GitHub activity and calendar links. Nothing else does.
 
@@ -149,21 +155,21 @@ show sample data.
 
 ### On Windows
 
-Download [Sidekick-3.2.5-Setup.exe](https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.2.5/Sidekick-3.2.5-Setup.exe) and run it. It needs no
+Download [Sidekick-3.3.0-Setup.exe](https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.3.0/Sidekick-3.3.0-Setup.exe) and run it. It needs no
 administrator rights. The installer is not code-signed yet, so Windows may say “unknown
 publisher”: choose **More info → Run anyway**.
 
 ### On Ubuntu / Linux
 
-Use [Sidekick-3.2.5-Ubuntu-amd64.deb](https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.2.5/Sidekick-3.2.5-Ubuntu-amd64.deb)
+Use [Sidekick-3.3.0-Ubuntu-amd64.deb](https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.3.0/Sidekick-3.3.0-Ubuntu-amd64.deb)
 (Ubuntu 24.04 or newer, about 94 MB) or the portable
-[Sidekick-3.2.5-Linux-x86_64.tar.gz](https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.2.5/Sidekick-3.2.5-Linux-x86_64.tar.gz)
-(about 122 MB) from the
+[Sidekick-3.3.0-Linux-x86_64.tar.gz](https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.3.0/Sidekick-3.3.0-Linux-x86_64.tar.gz)
+(about 123 MB) from the
 [releases page](https://github.com/amuejunankar/AmueKeyFlow/releases).
 
 The `.deb` installs to `/opt/sidekick`, adds the `sidekick` command, a desktop
 entry and the app icon, and lists its system libraries as dependencies
-(`sudo apt install ./Sidekick-3.2.5-Ubuntu-amd64.deb`).
+(`sudo apt install ./Sidekick-3.3.0-Ubuntu-amd64.deb`).
 
 The app starts minimized only if you configured it to; otherwise the dashboard opens.
 **Settings → General** decides whether minimising and closing the window keep Sidekick in
@@ -287,7 +293,7 @@ record WAV files.
 
 ## Desktop tools
 
-The **Tools** page groups thirty-two utilities behind one sidebar entry, with a search
+The **Tools** page groups forty-one utilities behind one sidebar entry, with a search
 box and one filter per group. Background tools stay off until you turn them on. Only the
 YouTube Downloader and the Video Compressor need helper programs, and Sidekick gets those
 when you press the button.
@@ -299,7 +305,9 @@ when you press the button.
 | App Launcher | A spotlight-style launcher with its own look. Its global switch (off by default) opens it with Alt+Space in any app: favourites, recent apps, tools, forms such as `12*8`, `timer 10` and web search. The Apps section hides the Start Menu items you never need, and the Shortcuts section gives any tool, action or app its own keys. The Look section changes the grid or list, size, place, colours and opacity. A click outside closes it. |
 | Screenshot & Record | Takes a region, the front window or the full screen; the region view can also copy one pixel's colour. Mark up the picture, pin it above other windows or save it. Record a region or the full screen as MP4 or GIF, with a countdown, quality, frames a second, your voice, computer sound and the pointer. The last captures appear as a small gallery. The global Print Screen shortcut is off by default, and so is **Take over Print Screen**. **Copy text from the screen** reads the words in a region on this computer. |
 | Clipboard Manager | Off by default; turn on **Remember what I copy**. Keeps the last 30 texts (saved on this computer) and the last 12 images (until you close Sidekick), with search. Copied passwords are saved too, so turn it off before you copy one. Pin clips to keep them, delete single ones, open links and save pictures. Copies the text in a picture, or makes a QR code of a clip. |
+| Routines | Runs up to twenty steps with one click: open or close apps, open a website or file, put windows in place, set volume, brightness or theme, start a timer or Focus Mode, or switch a background tool. Starts with a click, a shortcut, at a time on the days you choose, when Sidekick starts or when an app opens. |
 | Find My Mouse | Off by default. Shake the mouse or press Ctrl+Alt+M in any app to dim the screen and light up the pointer. Shake sensitivity (Low, Medium, High), style, duration and dimming are adjustable. Size and ring colour too. |
+| Live Captions | Shows speech from videos and calls as text above other windows, and can turn other languages into English. Press **Set up** once (about 65 MB); after that it works without internet. Windows only. |
 | Floating Timer | A countdown with presets from 1 to 45 minutes or your own length, plus a small window that stays above other windows. Click it to pause. Also a stopwatch with laps, a work-and-breaks timer and an alarm sound. |
 | Floating Pill | A small bar above other windows with the song that plays, a timer, volume and a bell. It can also show volume changes, apps that start to use the camera or microphone, new screenshots, finished downloads and Windows notifications (the last two are off by default). A login code in a notification is copied with one click. Its home panel has pages for today, music with lyrics, files at hand, alerts and controls. |
 | Planner | To-dos, a month calendar and events typed in plain words, such as `Dentist tomorrow 15:30`. Reads `.ics` calendars from a link or file, and can show the weather and a GitHub user's public activity. Reminds you ten minutes before an event. |
@@ -312,9 +320,12 @@ when you press the button.
 |---|---|
 | Storage Analyzer | Shows what fills a drive or folder: a map of blocks sized by file, a folder tree with shares, the largest files and the file types. Delete moves files to the **Recycle Bin** after you confirm; Windows folders are protected. |
 | Word & PDF Converter | Turns Word files into PDF and PDF files into Word, many at once, on your computer. **Word to PDF**: join files into one PDF, choose pages, add a password, a smaller file, bookmarks from headings. It uses Microsoft Word or LibreOffice when installed (also for `.doc`, `.rtf` and `.odt`); otherwise Sidekick converts `.docx` itself. **PDF to Word**: *Easy to edit* rebuilds text, lists, ruled tables, links and pictures; *Same look* stores pages as pictures. Choose pages, type a password, remove repeated headers and footers. Scanned pages stay pictures, as there is no text recognition. Originals are never replaced. |
+| PDF Tools | Joins PDFs and pictures, splits a PDF, removes or turns pages, makes a PDF smaller, and adds or removes a password. You always get a new file. |
 | YouTube Downloader | Saves a video as MP4 in the quality you choose, or only its sound. Subtitles, whole playlists (up to 500 videos, and you tick the ones you want) and one part of a video work too. Downloads wait in a list with progress, **Cancel** and **Try again**. Press **Set up** once to get its helpers, and **Update downloader** if YouTube changes something. Only save videos that are yours or that you are allowed to download. |
 | Image Compressor | Makes many images smaller at once: *Keep quality* or *Smaller file*, save as Automatic, JPEG, WebP or PNG, optional resize, and **Check the saving first**. A result is never bigger than the original: when a setting would grow the file, Sidekick keeps the best smaller copy or the original. New files get `_compressed` in their name unless **Replace the originals** is on. Opens HEIC and HEIF too, and is in the Explorer right-click menu. You can keep the photo details and choose another output folder. |
 | Video Compressor | Makes videos smaller and saves them as MP4 (H.264), with a quality slider and an optional smaller size. *Keep quality* keeps every frame exact, so that file often gets bigger. Can remove the sound, keep only a part and save to another folder. Needs ffmpeg: press **Get ffmpeg** once. |
+| Bulk Rename | New names for many files at once: find and replace, a pattern with numbers such as `Holiday {n}`, and big or small letters. You see every new name first, and can undo it. |
+| Folder Sorter | Moves files into sub-folders by their ending, such as pictures or documents. Press **Sort now**, or switch on **Keep it sorted** (off by default). Nothing is deleted, and you can undo it. |
 | Duplicate Files | Finds files with exactly the same content. You choose which copy to keep; the ticked copies move to the **Recycle Bin**, and one copy always stays. Also in the Explorer right-click menu. Can look only at pictures, videos, music, documents or archives. |
 | Empty Folders | Lists folders with nothing inside and deletes the ticked ones after you confirm. A folder that got a file since the scan is left alone. Also in the Explorer right-click menu. Can also find empty files; those go to the Recycle Bin. |
 
@@ -335,15 +346,19 @@ when you press the button.
 | System Info | Windows, hardware, memory, network and battery details on one page, with **Copy all**. The copy includes your user name, computer name and addresses. Also shows storage, uptime and the maker of the computer, and saves it all as a file. |
 | Power Plans | Switches the Windows power plan, and has the switch that keeps the computer awake. Also sets screen and sleep times, and can sleep, shut down, restart or lock later. |
 | Quick Controls | Volume for the computer and for each app, screen brightness, Wi-Fi, Bluetooth, hotspot, night light, dark mode, microphone, second screen and virtual desktops. Battery saver and VPN open Windows Settings. Windows only. |
+| Window Layouts | Saves where your windows are and puts them back with one click or a shortcut. Can open missing apps. Windows only. |
 | Window Switcher | Live pictures of your open windows with search. Off by default; its switch takes the place of Alt+Tab while Sidekick runs. Windows only. |
+| Startup Apps | Lists the apps that start with the computer and the memory they use, and switches them on or off. Apps for every user need Windows Settings. |
 | Screen Time | How long each app was in front of you, per day. Off by default; kept for 60 days on this computer. |
 
 **Input**
 
 | Tool | What it does |
 |---|---|
+| Text Shortcuts | Type a short word such as `;mail` in any app and it becomes a whole text, with the date, the copied text or the cursor filled in. Off by default. Windows only. |
+| Voice Typing | Speak, and the words are written into the text field you are in. Uses the same **Set up** as Live Captions and works without internet. Windows only. |
 | Macro Keyboard | A floating pad of your own buttons. A button can type text, press a shortcut or press a single key, or do several of these in order. It can also wait or open something between steps, and save your keys to a file. |
-| Virtual Numpad | A floating number pad with Calculator, Phone and Compact layouts. It types into the app you are using. An Arrows layout and three key sizes are included. |
+| Virtual Numpad | A floating number pad with Numbers, Phone and Small layouts. It types into the app you are using. An Arrows layout and three key sizes are included. |
 | Auto Clicker | Repeats left, right or middle clicks, single or double, with an optional click limit. It starts after a three-second countdown, stops with Esc (or any key), and never clicks Sidekick itself. It can vary the time, click a fixed spot, and start or stop with F6 while its page is open. |
 
 **Tests**
@@ -510,7 +525,8 @@ limitations.
 The page only shows the options most people change:
 
 **General** — start with Windows, start minimized to tray, minimize to tray, close to tray, log
-mapping activity. **Keep screen awake** is on the Dashboard, the Power Plans page and in the
+mapping activity, **Simple mode** (hides the harder tools until you search for them), one tip a day and the welcome.
+**Keep screen awake** is on the Dashboard, the Power Plans page and in the
 tray menu rather than in Settings.
 
 **Appearance** — eleven themes with clickable live previews (Night, Daylight, Midnight,
@@ -519,7 +535,14 @@ Nord, Sand, Carbon, Ocean, Forest, Plum, Mint, Blush) or follow-Windows, six acc
 
 **Keyboard** — keyboard engine on/off, emergency stop hotkey.
 
-**Backup** — export all, import configuration, open the data folder.
+**Shortcuts** — every global shortcut in one list, each with its own button to change it.
+
+**Health check** — looks for common problems, such as a shortcut that another app uses, and offers a **Fix** button.
+
+**Backup** — a full backup with profiles and the settings of every tool, import of a backup or configuration, open the
+data folder. Passwords you copied and speech files are not part of it.
+
+A search field at the top finds any setting. Ctrl+Z takes back the last change.
 
 Engine tuning (repeat policy, recording timeout, mapping delay, conflict warnings) and
 diagnostics (log level, debug mode) keep safe defaults and are intentionally not exposed
@@ -640,7 +663,7 @@ migrations without losing data.
 ## Ubuntu / Linux notes
 
 Sidekick builds and starts on Ubuntu 24.04 and newer (X11 and Wayland desktops with
-Qt 6 support). Linux packages are built from the same source as 3.2.5. What works and what does not:
+Qt 6 support). Linux packages are built from the same source as 3.3.0. What works and what does not:
 
 **Expected to work on Ubuntu**
 
@@ -652,7 +675,8 @@ Qt 6 support). Linux packages are built from the same source as 3.2.5. What work
   Duplicate Files, Image Compressor, Video Compressor (when `ffmpeg` is installed),
   Screenshot & Record (the page buttons), Dead Pixel Test, Virtual Numpad, Macro Keyboard, App
   Launcher, Clipboard Manager, System Info, Network Speed Test, Storage Analyzer, Word & PDF
-  Converter, Planner and the Floating Pill (without music, volume and Windows notifications).
+  Converter, PDF Tools, Bulk Rename, Folder Sorter, Routines (the steps that do not need Windows), Startup Apps, Planner
+  and the Floating Pill (without music, volume and Windows notifications).
 - Start with Linux: writes `~/.config/autostart/amue-keyflow.desktop` (XDG autostart).
 - Data lives in `~/.amue-keyflow/` (`AMUE_KEYFLOW_DATA_DIR` overrides it).
 
@@ -662,11 +686,11 @@ Qt 6 support). Linux packages are built from the same source as 3.2.5. What work
   the key tester do not run on Linux; the engine reports that it is stopped.
 - Global shortcuts (Alt+Space App Launcher, Print Screen popup, Ctrl+Alt+M), the Explorer
   right-click menu, and the Snipping Tool switch on the Screenshot page.
-- App Store, Quick Controls, Window Switcher, Screen Time, DNS Switcher, Bandwidth Limiter, Wi-Fi, Power Plans, Caffeine, per-app profile rules,
+- App Store, Text Shortcuts, Window Layouts, Voice Typing, Live Captions, Quick Controls, Window Switcher, Screen Time, DNS Switcher, Bandwidth Limiter, Wi-Fi, Power Plans, Caffeine, per-app profile rules,
   the Focus Mode app blocking and the Controller Tester need Windows commands or registry
   values; their pages show a message instead of changing anything.
 
-The 3.2.5 packages were built on Ubuntu 24.04, where all tests passed and the packaged app opened
+The 3.3.0 packages were built on Ubuntu 24.04, where all tests passed and the packaged app opened
 every page and tool on a virtual display. It was not used on a full Ubuntu desktop with a tray, so
 please report problems on the releases page.
 
