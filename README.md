@@ -2,7 +2,7 @@
 
 **Keyboard mapper, voice toolkit and desktop utilities for Windows 10/11 and Ubuntu Linux — a native Python/PySide6 desktop app.**
 
-Version **3.5.1** — Every page is redesigned to be simple and quiet, Voice FX is rebuilt with voices that aim for a real pitch, the Tools page is sorted by what you want to do, and the new Drop Shelf holds files while you move between apps. Everything from earlier releases is included. Background tools are off by default until you turn them on from their tool pages.
+Version **3.5.2** — Voice FX now has a built-in sample, so you can hear each of the 25 voices before and after the effect without a microphone. Two voices are fixed, and the Windows installer has a colourful new look. Everything from earlier releases is included. Background tools are off by default until you turn them on from their tool pages.
 
 [**Download the latest installer**](https://github.com/amuejunankar/AmueKeyFlow/releases/latest) ·
 [Website](https://amuejunankar.github.io/AmueKeyFlow/) ·
@@ -157,21 +157,21 @@ show sample data.
 
 ### On Windows
 
-Download [Sidekick-3.5.1-Setup.exe](https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.1/Sidekick-3.5.1-Setup.exe) and run it. It needs no
+Download [Sidekick-3.5.2-Setup.exe](https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.2/Sidekick-3.5.2-Setup.exe) and run it. It needs no
 administrator rights. The installer is not code-signed yet, so Windows may say “unknown
 publisher”: choose **More info → Run anyway**.
 
 ### On Ubuntu / Linux
 
-Use [Sidekick-3.5.1-Ubuntu-amd64.deb](https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.1/Sidekick-3.5.1-Ubuntu-amd64.deb)
+Use [Sidekick-3.5.2-Ubuntu-amd64.deb](https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.2/Sidekick-3.5.2-Ubuntu-amd64.deb)
 (Ubuntu 24.04 or newer, about 95 MB) or the portable
-[Sidekick-3.5.1-Linux-x86_64.tar.gz](https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.1/Sidekick-3.5.1-Linux-x86_64.tar.gz)
+[Sidekick-3.5.2-Linux-x86_64.tar.gz](https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.2/Sidekick-3.5.2-Linux-x86_64.tar.gz)
 (about 123 MB) from the
 [releases page](https://github.com/amuejunankar/AmueKeyFlow/releases).
 
 The `.deb` installs to `/opt/sidekick`, adds the `sidekick` command, a desktop
 entry and the app icon, and lists its system libraries as dependencies
-(`sudo apt install ./Sidekick-3.5.1-Ubuntu-amd64.deb`).
+(`sudo apt install ./Sidekick-3.5.2-Ubuntu-amd64.deb`).
 
 The app starts minimized only if you configured it to; otherwise the dashboard opens.
 **Settings → General** decides whether minimising and closing the window keep Sidekick in
@@ -261,7 +261,8 @@ Live microphone processing on its own page, with twenty-five voices in three gro
 - **Fun** — Chipmunk, Helium, Giant, Monster, Robot, Alien, Ghost, Whisper, Auto-Tune.
 - **Places and devices** — Phone call, Walkie-talkie, Megaphone, Old radio, Big hall, Cave, Underwater.
 
-Press **Try it** to hear a few words in the chosen voice, **Start** to send the voice to the selected output, and
+Press **Before** and **After** to hear a built-in sample of a man or a woman in the chosen voice, without a microphone.
+Press **Try it** to hear a few words of your own, **Start** to send the voice to the selected output, and
 **Record** for a WAV copy. Pitch, brightness, effect strength and volume can be fine-tuned, and **Quiet room** turns
 fans and keyboard noise down between words.
 
@@ -269,6 +270,9 @@ fans and keyboard noise down between words.
 real target, such as 205 Hz for Woman and 112 Hz for Man, so a low and a high speaker both land there. Pitch and throat
 size (the formants) are moved apart from each other, which keeps the words clear. It runs on the processor, needs no
 internet and is **not AI voice cloning**: it is still your way of speaking, and it does not copy a certain person.
+
+The built-in samples come from the [CMU ARCTIC](http://www.festvox.org/cmu_arctic/) speech databases, free for any use;
+the notice is in `app/resources/voices`.
 
 **Other apps (Discord, Zoom, games) need a virtual microphone.** Windows gives applications
 the audio of a *device*; a normal program cannot insert itself as one. Install
@@ -673,7 +677,7 @@ migrations without losing data.
 ## Ubuntu / Linux notes
 
 Sidekick builds and starts on Ubuntu 24.04 and newer (X11 and Wayland desktops with
-Qt 6 support). Linux packages are built from the same source as 3.5.1. What works and what does not:
+Qt 6 support). Linux packages are built from the same source as 3.5.2. What works and what does not:
 
 **Expected to work on Ubuntu**
 
@@ -700,7 +704,7 @@ Qt 6 support). Linux packages are built from the same source as 3.5.1. What work
   the Focus Mode app blocking and the Controller Tester need Windows commands or registry
   values; their pages show a message instead of changing anything.
 
-The 3.5.1 packages were built on Ubuntu 24.04, where all tests passed and the packaged app opened
+The 3.5.2 packages were built on Ubuntu 24.04, where all tests passed and the packaged app opened
 every page and tool on a virtual display. It was not used on a full Ubuntu desktop with a tray, so
 please report problems on the releases page.
 

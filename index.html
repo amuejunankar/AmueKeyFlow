@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sidekick by Amue — remap your keyboard, with forty-two desktop tools</title>
 <!-- release:description:start -->
-<meta name="description" content="Sidekick by Amue is a native Windows keyboard remapper, macro runner and voice changer with forty-two desktop tools for Windows and Ubuntu Linux. Version 3.5.1: Every page is redesigned to be simple and quiet, Voice FX is rebuilt with voices that aim for a real pitch, the Tools page is sorted by what you want to do, and the new Drop Shelf holds files while you move between apps.">
+<meta name="description" content="Sidekick by Amue is a native Windows keyboard remapper, macro runner and voice changer with forty-two desktop tools for Windows and Ubuntu Linux. Version 3.5.2: Voice FX now has a built-in sample, so you can hear each of the 25 voices before and after the effect without a microphone. Two voices are fixed, and the Windows installer has a colourful new look.">
 <!-- release:description:end -->
 <meta name="theme-color" content="#EBECF5" id="metaTheme">
 <link rel="icon" href="assets/app-icon.png">
 <link rel="preload" href="assets/fonts/sidekick-web-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!-- release:ogtitle:start -->
-<meta property="og:title" content="Sidekick by Amue 3.5.1 — A calm new look, 25 voices and a Drop Shelf">
+<meta property="og:title" content="Sidekick by Amue 3.5.2 — Hear every voice before you use it">
 <!-- release:ogtitle:end -->
 <meta property="og:description" content="Remap keys, build macros, change your voice and get forty-two desktop tools, in eleven themes. Runs on Windows 10/11 and Ubuntu Linux.">
 <meta property="og:image" content="assets/dashboard.png">
@@ -214,6 +214,14 @@
   .tool-list { display: flex; flex-wrap: wrap; gap: 8px; }
   .rail-group { flex-basis: 100%; margin-top: 12px; font-size: 15px; font-weight: 600; color: var(--primary); }
   .rail-group:first-child { margin-top: 0; }
+  .voice-top { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .voice-top .shot-switch { margin: 0; }
+  .voice-group h3 { margin: 26px 0 10px; font-size: 15px; font-weight: 600; color: var(--muted); }
+  .voice-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  #voiceBox .tool-btn { background: var(--page); }
+  #voiceBox .tool-btn:hover { background: var(--surface); }
+  #voiceBox .tool-btn[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); }
+  .voice-note { margin-top: 24px; font-size: 14px; color: var(--muted); }
   .tool-btn { min-height: 46px; padding: 0 20px; border: 0; border-radius: min(var(--rb), 23px); background: var(--card); color: var(--text); font: inherit; font-size: 15.5px; font-weight: 500; cursor: pointer; transition: border-radius .25s var(--ease), background-color .15s ease, color .15s ease; }
   .tool-btn:hover { background: var(--surface); color: var(--on-surface); }
   .tool-btn[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); border-radius: 13px; }
@@ -402,6 +410,7 @@ paintTheme(savedTheme);
         <a href="#themes">Themes</a>
         <a href="#launcher">Launcher</a>
         <a href="#new">What's new</a>
+        <a href="#voices">Voices</a>
         <a href="#tools">Tools</a>
         <a href="#screens">Screens</a>
         <a href="#install">Install</a>
@@ -410,7 +419,7 @@ paintTheme(savedTheme);
       <div class="nav-right">
         <a class="ghost-link" href="https://github.com/amuejunankar/AmueKeyFlow" rel="noopener" aria-label="Sidekick on GitHub"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg> GitHub</a>
         <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch between light and dark" title="Switch between light and dark"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.3 4.3l1.6 1.6M18.1 18.1l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.3 19.7l1.6-1.6M18.1 5.9l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></button>
-        <a class="btn btn-primary" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.1/Sidekick-3.5.1-Setup.exe">Download</a>
+        <a class="btn btn-primary" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.2/Sidekick-3.5.2-Setup.exe">Download</a>
       </div>
     </div>
   </div>
@@ -420,12 +429,12 @@ paintTheme(savedTheme);
   <!-- ============ HERO ============ -->
   <section class="hero">
     <div class="wrap">
-      <span class="tag">Version 3.5.1 for Windows and Ubuntu · <a href="#versions" style="color:inherit;text-decoration:underline">all versions</a></span>
+      <span class="tag">Version 3.5.2 for Windows and Ubuntu · <a href="#versions" style="color:inherit;text-decoration:underline">all versions</a></span>
       <h1>Your keyboard, <em>your way</em></h1>
       <p class="lead">Remap any key, chain shortcuts into macros, change your voice and open forty-two desktop tools. One calm app, with no account and no telemetry.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.1/Sidekick-3.5.1-Setup.exe"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg> Download for Windows <small>· 67 MB</small></a>
-        <a class="btn btn-ghost" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.1/Sidekick-3.5.1-Ubuntu-amd64.deb">Ubuntu .deb <small>· 95 MB</small></a>
+        <a class="btn btn-primary" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.2/Sidekick-3.5.2-Setup.exe"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg> Download for Windows <small>· 67 MB</small></a>
+        <a class="btn btn-ghost" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.2/Sidekick-3.5.2-Ubuntu-amd64.deb">Ubuntu .deb <small>· 95 MB</small></a>
       </div>
       <p class="hero-meta">Free. Works offline. No administrator rights needed.</p>
       <div class="hero-visual">
@@ -434,7 +443,7 @@ paintTheme(savedTheme);
       </div>
       <p class="caption">
         <!-- release:caption:start -->
-<span><strong>New in 3.5.1</strong> — A calm new look, 25 voices and Drop Shelf</span>
+<span><strong>New in 3.5.2</strong> — Hear a sample, Better voices and Samples on the website</span>
 <!-- release:caption:end -->
       </p>
     </div>
@@ -505,30 +514,54 @@ paintTheme(savedTheme);
       <div class="sheet">
       <!-- release:whatsnew:start -->
 <div class="section-head reveal">
-  <span class="eyebrow">What's new in 3.5.1</span>
-  <h2>A calm new look, 25 voices and a Drop Shelf.</h2>
-  <p>Every page is redesigned to be simple and quiet, Voice FX is rebuilt with voices that aim for a real pitch, the Tools page is sorted by what you want to do, and the new Drop Shelf holds files while you move between apps. Everything from earlier releases is included, and your profiles, mappings and settings are kept. Windows Setup, the Windows zip and both Ubuntu Linux packages are attached to the 3.5.1 release.</p>
+  <span class="eyebrow">What's new in 3.5.2</span>
+  <h2>Hear every voice before you use it.</h2>
+  <p>Voice FX now has a built-in sample, so you can hear each of the 25 voices before and after the effect without a microphone. Two voices are fixed, and the Windows installer has a colourful new look. Everything from earlier releases is included, and your profiles, mappings and settings are kept. Windows Setup, the Windows zip and both Ubuntu Linux packages are attached to the 3.5.2 release.</p>
 </div>
 <div class="grid grid-4">
   <article class="card new-card reveal">
-    <h3>A calm new look</h3>
-    <p>• Every page, tool, dialog and popup has a new, minimal look: plain cards, thin lines, one colour and much less text.<br>• The Tools page is sorted into seven clear groups, such as Everyday, Automate and Files.<br>• Every tool has its switch, shortcut, pin, help and menu in the same place at the top.</p>
+    <h3>Hear a sample</h3>
+    <p>• Voice FX plays a sentence of a real man or woman, before and after the effect. No microphone is needed.<br>• Press After once, then pick other voices to compare them with the same sentence.</p>
   </article>
   <article class="card new-card reveal">
-    <h3>25 voices</h3>
-    <p>• Voice FX is rebuilt. It listens to how high you speak first, so “Woman” or “Child” lands on the same pitch for every speaker.<br>• New voices: Girl, Boy, Deep man, Old woman, Helium, Giant, Monster, Alien, Ghost, Whisper, Auto-Tune, Phone call, Walkie-talkie, Cave, Underwater and more.<br>• “Try it” records a few words and plays them back in the voice you choose.<br>• Quiet room turns down fans and keyboard noise between words.</p>
+    <h3>Better voices</h3>
+    <p>• Chipmunk now reaches its full height for people with a very low voice.<br>• Whisper is now about equally loud for low and high voices.</p>
   </article>
   <article class="card new-card reveal">
-    <h3>Drop Shelf</h3>
-    <p>• Drag files, a picture or text to the edge of the screen, go to another app or folder, and drag them out again.<br>• “Drag all” takes everything at once. Your files are never moved.</p>
+    <h3>Samples on the website</h3>
+    <p>• All 25 voices can be heard on the website before you download.</p>
   </article>
   <article class="card new-card reveal">
-    <h3>Shortcuts that do not clash</h3>
-    <p>• Sidekick warns when two things want the same keys, also when the Key Mapper uses them.<br>• You can move keys from one tool to another with one click.</p>
+    <h3>A colourful installer</h3>
+    <p>The Windows installer has a picture for every step, rounded buttons and simple switches, in light or dark like your PC.</p>
   </article>
 </div>
 <!-- release:whatsnew:end -->
       <p class="footnote-line reveal">Everything from earlier releases is still here: low-level Windows remapping, per-app overrides, Profiles, Voice FX with 48 kHz WAV recording, App Launcher on Alt+Space, Print Screen capture, Find My Mouse anywhere, Explorer right-click tools, the built-in GitHub update checker, and all forty-two tools. Text Expander, Volume Controller and Window Manager were removed in 1.9.2. Spotlight only opens Google in your browser when you pick a web search, and the mouse-shake watcher stays on this computer. Background tools are off on a fresh install: App Launcher, Screenshot & Record, Find My Mouse and Clipboard Manager stay quiet until you turn them on.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VOICES ============ -->
+  <section id="voices">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Voice FX</span>
+        <h2>Hear all 25 voices.</h2>
+        <p>Two real people say the same sentence. Play it as it was, then press a voice to hear the change.</p>
+      </div>
+      <div class="card reveal" id="voiceBox">
+        <div class="voice-top">
+          <div class="shot-switch" role="group" aria-label="Who speaks">
+            <button type="button" data-who="man" aria-pressed="true">Man</button>
+            <button type="button" data-who="woman" aria-pressed="false">Woman</button>
+          </div>
+          <button class="tool-btn" type="button" data-voice="off" aria-pressed="false">Before, no effect</button>
+        </div>
+        <div class="voice-group"><h3>People</h3><div class="voice-list"><button class="tool-btn" type="button" data-voice="studio" aria-pressed="false">Clear</button><button class="tool-btn" type="button" data-voice="woman" aria-pressed="false">Woman</button><button class="tool-btn" type="button" data-voice="girl" aria-pressed="false">Girl</button><button class="tool-btn" type="button" data-voice="child" aria-pressed="false">Child</button><button class="tool-btn" type="button" data-voice="boy" aria-pressed="false">Boy</button><button class="tool-btn" type="button" data-voice="man" aria-pressed="false">Man</button><button class="tool-btn" type="button" data-voice="deep" aria-pressed="false">Deep man</button><button class="tool-btn" type="button" data-voice="elderly" aria-pressed="false">Old man</button><button class="tool-btn" type="button" data-voice="granny" aria-pressed="false">Old woman</button></div></div>
+        <div class="voice-group"><h3>Fun</h3><div class="voice-list"><button class="tool-btn" type="button" data-voice="chipmunk" aria-pressed="false">Chipmunk</button><button class="tool-btn" type="button" data-voice="helium" aria-pressed="false">Helium</button><button class="tool-btn" type="button" data-voice="giant" aria-pressed="false">Giant</button><button class="tool-btn" type="button" data-voice="monster" aria-pressed="false">Monster</button><button class="tool-btn" type="button" data-voice="robot" aria-pressed="false">Robot</button><button class="tool-btn" type="button" data-voice="alien" aria-pressed="false">Alien</button><button class="tool-btn" type="button" data-voice="ghost" aria-pressed="false">Ghost</button><button class="tool-btn" type="button" data-voice="whisper" aria-pressed="false">Whisper</button><button class="tool-btn" type="button" data-voice="singer" aria-pressed="false">Auto-Tune</button></div></div>
+        <div class="voice-group"><h3>Places and devices</h3><div class="voice-list"><button class="tool-btn" type="button" data-voice="phone" aria-pressed="false">Phone call</button><button class="tool-btn" type="button" data-voice="walkie" aria-pressed="false">Walkie-talkie</button><button class="tool-btn" type="button" data-voice="megaphone" aria-pressed="false">Megaphone</button><button class="tool-btn" type="button" data-voice="oldradio" aria-pressed="false">Old radio</button><button class="tool-btn" type="button" data-voice="hall" aria-pressed="false">Big hall</button><button class="tool-btn" type="button" data-voice="cave" aria-pressed="false">Cave</button><button class="tool-btn" type="button" data-voice="water" aria-pressed="false">Underwater</button></div></div>
+        <p class="voice-note" id="voiceNote" role="status">Speech: CMU ARCTIC databases, Carnegie Mellon University.</p>
       </div>
     </div>
   </section>
@@ -683,7 +716,7 @@ paintTheme(savedTheme);
         <article class="card tint2 reveal">
           <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v10"/><path d="M8 7a5 5 0 0 0-3 4.5 5 5 0 0 0 5 5h4a5 5 0 0 0 5-5A5 5 0 0 0 16 7"/><rect x="9" y="13" width="6" height="8" rx="3"/></svg></div>
           <h3>Voice FX</h3>
-          <p>Twenty-five voices, from Woman, Child and Old man to Robot, Whisper and Walkie-talkie. They aim for a real pitch, whoever speaks. Works with VB-Cable in Discord, Zoom and games.</p>
+          <p>Twenty-five voices, from Woman, Child and Old man to Robot, Whisper and Walkie-talkie. They aim for a real pitch, whoever speaks. <a href="#voices" style="color:inherit">Listen to all of them</a>. Works with VB-Cable in Discord, Zoom and games.</p>
         </article>
         <article class="card tint1 reveal">
           <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18" cy="17" r="2.4"/></svg></div>
@@ -760,7 +793,7 @@ paintTheme(savedTheme);
       <div class="install-grid">
         <div class="steps reveal">
           <div class="step">
-            <div><h3>Download the installer</h3><p>Grab <a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.1/Sidekick-3.5.1-Setup.exe" style="color:var(--primary);font-weight:600">Sidekick-3.5.1-Setup.exe</a> (about 67 MB) for Windows from the release. On Ubuntu 24.04 (64-bit), get <a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.1/Sidekick-3.5.1-Ubuntu-amd64.deb" style="color:var(--primary);font-weight:600">Sidekick-3.5.1-Ubuntu-amd64.deb</a> (about 95 MB) or the portable <a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.1/Sidekick-3.5.1-Linux-x86_64.tar.gz" style="color:var(--primary);font-weight:600">.tar.gz</a> (about 123 MB), then run <code>sudo apt install ./Sidekick-3.5.1-Ubuntu-amd64.deb</code>. The Ubuntu build starts with the dashboard, profiles, themes, settings and cross-platform tools; key remapping, global shortcuts and the Windows-only tools stay off. Already have Sidekick by Amue? Open Settings → Updates and press Check now, or use the update card on the Dashboard.</p></div>
+            <div><h3>Download the installer</h3><p>Grab <a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.2/Sidekick-3.5.2-Setup.exe" style="color:var(--primary);font-weight:600">Sidekick-3.5.2-Setup.exe</a> (about 67 MB) for Windows from the release. On Ubuntu 24.04 (64-bit), get <a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.2/Sidekick-3.5.2-Ubuntu-amd64.deb" style="color:var(--primary);font-weight:600">Sidekick-3.5.2-Ubuntu-amd64.deb</a> (about 95 MB) or the portable <a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.2/Sidekick-3.5.2-Linux-x86_64.tar.gz" style="color:var(--primary);font-weight:600">.tar.gz</a> (about 123 MB), then run <code>sudo apt install ./Sidekick-3.5.2-Ubuntu-amd64.deb</code>. The Ubuntu build starts with the dashboard, profiles, themes, settings and cross-platform tools; key remapping, global shortcuts and the Windows-only tools stay off. Already have Sidekick by Amue? Open Settings → Updates and press Check now, or use the update card on the Dashboard.</p></div>
           </div>
           <div class="step">
             <div><h3>Run it</h3><p>It installs to <code>%LOCALAPPDATA%\Programs\Sidekick</code> and offers Start Menu and optional desktop shortcuts.</p></div>
@@ -804,7 +837,11 @@ paintTheme(savedTheme);
       <div id="relList">
 <!-- release:history:start -->
 <details class="rel" data-kind="stable" open>
-  <summary><span class="rel-head"><b>3.5.1</b><span class="rel-badge stable">Latest stable</span><time datetime="2027-01-02">2 January 2027</time><span class="rel-title">A calm new look, 25 voices and a Drop Shelf</span></span></summary>
+  <summary><span class="rel-head"><b>3.5.2</b><span class="rel-badge stable">Latest stable</span><time datetime="2027-01-02">2 January 2027</time><span class="rel-title">Hear every voice before you use it</span></span></summary>
+  <div class="rel-body"><ul><li>Voice FX plays a sample of a real man or woman before and after the effect, without a microphone.</li><li>Fixed: Chipmunk was too low for people with a very low voice.</li><li>Fixed: Whisper was quieter for high voices.</li><li>All 25 voices can be heard on the website.</li><li>The Windows installer has a colourful new look, in light or dark.</li></ul><div class="rel-links"><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.2/Sidekick-3.5.2-Setup.exe">Windows Setup</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.2/Sidekick-3.5.2-Windows-x86_64.zip">Windows zip</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.2/Sidekick-3.5.2-Ubuntu-amd64.deb">Ubuntu .deb</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.2/Sidekick-3.5.2-Linux-x86_64.tar.gz">Linux .tar.gz</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/tag/v3.5.2" rel="noopener">Full notes on GitHub</a></div></div>
+</details>
+<details class="rel" data-kind="stable">
+  <summary><span class="rel-head"><b>3.5.1</b><span class="rel-badge stable">Stable</span><time datetime="2027-01-02">2 January 2027</time><span class="rel-title">A calm new look, 25 voices and a Drop Shelf</span></span></summary>
   <div class="rel-body"><ul><li>Every page, tool, dialog and popup has a new, minimal look.</li><li>Voice FX is rebuilt: 25 voices that aim for a real pitch, a try-out, and a switch for quiet rooms.</li><li>New tool: Drop Shelf holds files, pictures and text at the edge of the screen while you change apps.</li><li>The Tools page is sorted into seven clear groups, and every tool has its switch, help and menu in the same place.</li><li>Sidekick warns when two shortcuts use the same keys, and can move them.</li><li>Fixed: a mapping that was held down could stop the change to another profile.</li></ul><div class="rel-links"><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.1/Sidekick-3.5.1-Setup.exe">Windows Setup</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.1/Sidekick-3.5.1-Windows-x86_64.zip">Windows zip</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.1/Sidekick-3.5.1-Ubuntu-amd64.deb">Ubuntu .deb</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.1/Sidekick-3.5.1-Linux-x86_64.tar.gz">Linux .tar.gz</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/tag/v3.5.1" rel="noopener">Full notes on GitHub</a></div></div>
 </details>
 <details class="rel" data-kind="stable">
@@ -980,8 +1017,8 @@ paintTheme(savedTheme);
       <h2>Give your keys a new job</h2>
       <p>Free to use. Windows 10 and 11, and Ubuntu Linux, 64-bit.</p>
       <div class="cta-actions">
-        <a class="btn btn-primary" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.1/Sidekick-3.5.1-Setup.exe">Download for Windows <small>· 67 MB</small></a>
-        <a class="btn btn-ghost" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.1/Sidekick-3.5.1-Ubuntu-amd64.deb">Ubuntu .deb <small>· 95 MB</small></a>
+        <a class="btn btn-primary" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.2/Sidekick-3.5.2-Setup.exe">Download for Windows <small>· 67 MB</small></a>
+        <a class="btn btn-ghost" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.2/Sidekick-3.5.2-Ubuntu-amd64.deb">Ubuntu .deb <small>· 95 MB</small></a>
       </div>
     </div>
   </div>
@@ -1205,7 +1242,19 @@ paintTheme(savedTheme);
     latency: { name: "Keyboard Latency", cat: "Keyboard, mouse and tests", desc: "Time a key press from the moment it reaches Sidekick until the picture is drawn, with average, fastest and slowest. It also shows how much the time varies.", tip: "The delay inside the keyboard, cable and screen comes on top. No app can see it." },
     deadpixel: { name: "Dead Pixel Test", cat: "Keyboard, mouse and tests", desc: "Fill the screen with ten solid colours, one after the other, to spot bad pixels. A small flashing square can wake up a stuck pixel.", tip: "Wipe the screen first. Dust looks just like a dead pixel." }
   };
-  var toolBtns = Array.prototype.slice.call(document.querySelectorAll(".tool-btn"));
+  // Voice samples: one player, files load only when they are asked for.
+  (function () {
+    var player = new Audio(), box = document.getElementById("voiceBox"), note = document.getElementById("voiceNote"), calm = note.textContent, who = "man", now = null;
+    var all = function (q) { return Array.prototype.slice.call(box.querySelectorAll(q)); };
+    function show() { all("[data-voice]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.voice === now)); }); }
+    function stop() { player.pause(); now = null; show(); }
+    function failed(e) { if (e && e.name === "AbortError") return; stop(); note.textContent = "The sample could not be played. Try again."; }
+    function play(key) { now = key; show(); note.textContent = calm; player.src = "assets/voices/" + who + "-" + key + ".mp3"; var p = player.play(); if (p) p.catch(failed); }
+    player.onended = stop;
+    all("[data-voice]").forEach(function (b) { b.addEventListener("click", function () { if (now === b.dataset.voice) stop(); else play(b.dataset.voice); }); });
+    all("[data-who]").forEach(function (b) { b.addEventListener("click", function () { who = b.dataset.who; all("[data-who]").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); }); if (now) play(now); }); });
+  })();
+  var toolBtns = Array.prototype.slice.call(document.querySelectorAll(".tool-btn[data-tool]"));
   var toolCat = document.getElementById("toolCat");
   var toolName = document.getElementById("toolName");
   var toolDesc = document.getElementById("toolDesc");
