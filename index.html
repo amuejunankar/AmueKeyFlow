@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sidekick by Amue — remap your keyboard, with forty-one desktop tools</title>
+<title>Sidekick by Amue — remap your keyboard, with forty-two desktop tools</title>
 <!-- release:description:start -->
-<meta name="description" content="Sidekick by Amue is a native Windows keyboard remapper, macro runner and voice changer with forty-one desktop tools for Windows and Ubuntu Linux. Version 3.3.0: Sidekick can now run a whole routine with one click, type long texts from a short word, put your windows back in place, work with PDF files and turn speech into text on your own computer.">
+<meta name="description" content="Sidekick by Amue is a native Windows keyboard remapper, macro runner and voice changer with forty-two desktop tools for Windows and Ubuntu Linux. Version 3.5.1: Every page is redesigned to be simple and quiet, Voice FX is rebuilt with voices that aim for a real pitch, the Tools page is sorted by what you want to do, and the new Drop Shelf holds files while you move between apps.">
 <!-- release:description:end -->
 <meta name="theme-color" content="#EBECF5" id="metaTheme">
 <link rel="icon" href="assets/app-icon.png">
 <link rel="preload" href="assets/fonts/sidekick-web-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!-- release:ogtitle:start -->
-<meta property="og:title" content="Sidekick by Amue 3.3.0 — Nine new tools, one-click routines and an Undo for everything">
+<meta property="og:title" content="Sidekick by Amue 3.5.1 — A calm new look, 25 voices and a Drop Shelf">
 <!-- release:ogtitle:end -->
-<meta property="og:description" content="Remap keys, build macros, change your voice and get forty-one desktop tools, in eleven colourful themes. Runs on Windows 10/11 and Ubuntu Linux.">
+<meta property="og:description" content="Remap keys, build macros, change your voice and get forty-two desktop tools, in eleven themes. Runs on Windows 10/11 and Ubuntu Linux.">
 <meta property="og:image" content="assets/dashboard.png">
 <meta property="og:type" content="website">
 <style>
@@ -46,17 +46,9 @@
     --s4: #B6EEFD; --b4: #064653; --i4: #B6EEFD;
     --s5: #FEE0C9; --b5: #5F3611; --i5: #FEE0C9;
     --r: 24px; --rb: 99px; --glow: .9; color-scheme: light;
-    --shape: var(--shape-cookie);
-    --shape-cookie: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50.0 1.0L54.2 1.9L58.1 4.3L61.6 6.9L65.0 8.8L68.9 9.5L73.2 9.8L77.7 10.5L81.5 12.5L84.1 15.9L85.6 20.1L86.6 24.4L88.0 28.1L90.5 31.1L93.6 34.1L96.6 37.5L98.3 41.5L98.1 45.8L96.4 50.0L94.5 53.9L93.2 57.6L93.1 61.6L93.6 65.9L93.7 70.4L92.4 74.5L89.5 77.7L85.6 79.9L81.6 81.6L78.2 83.6L75.6 86.6L73.2 90.2L70.4 93.7L66.8 96.0L62.5 96.6L58.1 95.7L53.9 94.5L50.0 93.9L46.1 94.5L41.9 95.7L37.5 96.6L33.2 96.0L29.6 93.7L26.8 90.2L24.4 86.6L21.8 83.6L18.4 81.6L14.4 79.9L10.5 77.7L7.6 74.5L6.3 70.4L6.4 65.9L6.9 61.6L6.8 57.6L5.5 53.9L3.6 50.0L1.9 45.8L1.7 41.5L3.4 37.5L6.4 34.1L9.5 31.1L12.0 28.1L13.4 24.4L14.4 20.1L15.9 15.9L18.5 12.5L22.3 10.5L26.8 9.8L31.1 9.5L35.0 8.8L38.4 6.9L41.9 4.3L45.8 1.9L50.0 1.0Z'/%3E%3C/svg%3E");
-    --shape-sun: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50.0 1.0L54.1 2.9L57.6 6.8L60.9 9.3L65.0 8.8L70.0 7.1L74.5 7.6L77.1 11.3L78.2 16.4L79.8 20.2L83.6 21.8L88.7 22.9L92.4 25.5L92.9 30.0L91.2 35.0L90.7 39.1L93.2 42.4L97.1 45.9L99.0 50.0L97.1 54.1L93.2 57.6L90.7 60.9L91.2 65.0L92.9 70.0L92.4 74.5L88.7 77.1L83.6 78.2L79.8 79.8L78.2 83.6L77.1 88.7L74.5 92.4L70.0 92.9L65.0 91.2L60.9 90.7L57.6 93.2L54.1 97.1L50.0 99.0L45.9 97.1L42.4 93.2L39.1 90.7L35.0 91.2L30.0 92.9L25.5 92.4L22.9 88.7L21.8 83.6L20.2 79.8L16.4 78.2L11.3 77.1L7.6 74.5L7.1 70.0L8.8 65.0L9.3 60.9L6.8 57.6L2.9 54.1L1.0 50.0L2.9 45.9L6.8 42.4L9.3 39.1L8.8 35.0L7.1 30.0L7.6 25.5L11.3 22.9L16.4 21.8L20.2 20.2L21.8 16.4L22.9 11.3L25.5 7.6L30.0 7.1L35.0 8.8L39.1 9.3L42.4 6.8L45.9 2.9L50.0 1.0Z'/%3E%3C/svg%3E");
-    --shape-frost: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50.0 1.0L54.2 1.5L58.3 2.8L62.1 4.7L65.7 6.9L69.0 9.2L72.4 11.2L75.8 13.1L79.5 14.9L83.2 16.8L86.7 19.2L89.9 22.1L92.4 25.5L94.2 29.4L95.1 33.6L95.3 37.9L95.1 42.0L94.9 46.1L94.8 50.0L94.9 53.9L95.1 58.0L95.3 62.1L95.1 66.4L94.2 70.6L92.4 74.5L89.9 77.9L86.7 80.8L83.2 83.2L79.5 85.1L75.8 86.9L72.4 88.8L69.0 90.8L65.7 93.1L62.1 95.3L58.3 97.2L54.2 98.5L50.0 99.0L45.8 98.5L41.7 97.2L37.9 95.3L34.3 93.1L31.0 90.8L27.6 88.8L24.2 86.9L20.5 85.1L16.8 83.2L13.3 80.8L10.1 77.9L7.6 74.5L5.8 70.6L4.9 66.4L4.7 62.1L4.9 58.0L5.1 53.9L5.2 50.0L5.1 46.1L4.9 42.0L4.7 37.9L4.9 33.6L5.8 29.4L7.6 25.5L10.1 22.1L13.3 19.2L16.8 16.8L20.5 14.9L24.2 13.1L27.6 11.2L31.0 9.2L34.3 6.9L37.9 4.7L41.7 2.8L45.8 1.5L50.0 1.0Z'/%3E%3C/svg%3E");
-    --shape-arch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M1.0 50.0C1.0 22.9 22.9 1.0 50.0 1.0C77.1 1.0 99.0 22.9 99.0 50.0L99.0 77.4C99.0 89.3 89.3 99.0 77.4 99.0L22.6 99.0C10.7 99.0 1.0 89.3 1.0 77.4L1.0 50.0Z'/%3E%3C/svg%3E");
+    --shape-square: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26'/%3E%3C/svg%3E");
+    --shape: var(--shape-square);
     --shape-square: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M1.0 24.5C1.0 11.5 11.5 1.0 24.5 1.0L75.5 1.0C88.5 1.0 99.0 11.5 99.0 24.5L99.0 75.5C99.0 88.5 88.5 99.0 75.5 99.0L24.5 99.0C11.5 99.0 1.0 88.5 1.0 75.5L1.0 24.5Z'/%3E%3C/svg%3E");
-    --shape-clover: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50.0 11.1L53.4 11.0L57.0 10.5L60.7 10.0L64.7 9.5L68.9 9.4L73.2 9.8L77.4 10.8L81.3 12.7L84.6 15.4L87.3 18.7L89.2 22.6L90.2 26.8L90.6 31.1L90.5 35.3L90.0 39.3L89.5 43.0L89.0 46.6L88.9 50.0L89.0 53.4L89.5 57.0L90.0 60.7L90.5 64.7L90.6 68.9L90.2 73.2L89.2 77.4L87.3 81.3L84.6 84.6L81.3 87.3L77.4 89.2L73.2 90.2L68.9 90.6L64.7 90.5L60.7 90.0L57.0 89.5L53.4 89.0L50.0 88.9L46.6 89.0L43.0 89.5L39.3 90.0L35.3 90.5L31.1 90.6L26.8 90.2L22.6 89.2L18.7 87.3L15.4 84.6L12.7 81.3L10.8 77.4L9.8 73.2L9.4 68.9L9.5 64.7L10.0 60.7L10.5 57.0L11.0 53.4L11.1 50.0L11.0 46.6L10.5 43.0L10.0 39.3L9.5 35.3L9.4 31.1L9.8 26.8L10.8 22.6L12.7 18.7L15.4 15.4L18.7 12.7L22.6 10.8L26.8 9.8L31.1 9.4L35.3 9.5L39.3 10.0L43.0 10.5L46.6 11.0L50.0 11.1Z'/%3E%3C/svg%3E");
-    --shape-leaf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M1.0 48.0C1.0 22.1 22.1 1.0 48.0 1.0L85.3 1.0C92.9 1.0 99.0 7.1 99.0 14.7L99.0 52.0C99.0 77.9 77.9 99.0 52.0 99.0L14.7 99.0C7.1 99.0 1.0 92.9 1.0 85.3L1.0 48.0Z'/%3E%3C/svg%3E");
-    --shape-flower: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50.0 9.9L53.5 9.5L57.3 8.3L61.5 7.0L66.0 6.0L70.5 6.1L74.5 7.6L77.8 10.4L80.1 14.2L81.5 18.5L82.4 22.8L83.3 26.7L84.7 30.0L86.9 32.8L89.8 35.5L93.0 38.5L96.1 41.9L98.2 45.8L99.0 50.0L98.2 54.2L96.1 58.1L93.0 61.5L89.8 64.5L86.9 67.2L84.7 70.0L83.3 73.3L82.4 77.2L81.5 81.5L80.1 85.8L77.8 89.6L74.5 92.4L70.5 93.9L66.0 94.0L61.5 93.0L57.3 91.7L53.5 90.5L50.0 90.1L46.5 90.5L42.7 91.7L38.5 93.0L34.0 94.0L29.5 93.9L25.5 92.4L22.2 89.6L19.9 85.8L18.5 81.5L17.6 77.2L16.7 73.3L15.3 70.0L13.1 67.2L10.2 64.5L7.0 61.5L3.9 58.1L1.8 54.2L1.0 50.0L1.8 45.8L3.9 41.9L7.0 38.5L10.2 35.5L13.1 32.8L15.3 30.0L16.7 26.7L17.6 22.8L18.5 18.5L19.9 14.2L22.2 10.4L25.5 7.6L29.5 6.1L34.0 6.0L38.5 7.0L42.7 8.3L46.5 9.5L50.0 9.9Z'/%3E%3C/svg%3E");
-    --shape-circle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M99.0 50.0C99.0 77.1 77.1 99.0 50.0 99.0C22.9 99.0 1.0 77.1 1.0 50.0C1.0 22.9 22.9 1.0 50.0 1.0C77.1 1.0 99.0 22.9 99.0 50.0Z'/%3E%3C/svg%3E");
-    --shape-gem: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50.0 1.0L54.2 1.7L58.2 3.6L61.8 6.1L65.2 8.2L68.8 9.7L72.8 10.6L77.0 11.4L81.1 12.9L84.6 15.4L87.1 18.9L88.6 23.0L89.4 27.2L90.3 31.2L91.8 34.8L93.9 38.2L96.4 41.8L98.3 45.8L99.0 50.0L98.3 54.2L96.4 58.2L93.9 61.8L91.8 65.2L90.3 68.8L89.4 72.7L88.6 77.0L87.1 81.1L84.6 84.6L81.1 87.1L77.0 88.6L72.8 89.4L68.8 90.3L65.2 91.8L61.8 93.9L58.2 96.4L54.2 98.3L50.0 99.0L45.8 98.3L41.8 96.4L38.2 93.9L34.8 91.8L31.2 90.3L27.2 89.4L23.0 88.6L18.9 87.1L15.4 84.6L12.9 81.1L11.4 77.0L10.6 72.8L9.7 68.8L8.2 65.2L6.1 61.8L3.6 58.2L1.7 54.2L1.0 50.0L1.7 45.8L3.6 41.8L6.1 38.2L8.2 34.8L9.7 31.2L10.6 27.3L11.4 23.0L12.9 18.9L15.4 15.4L18.9 12.9L23.0 11.4L27.3 10.6L31.2 9.7L34.8 8.2L38.2 6.1L41.8 3.6L45.8 1.7L50.0 1.0Z'/%3E%3C/svg%3E");
     --max: 1240px;
     --font: "Sidekick Web", "Google Sans", "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
     --mono: "JetBrains Mono", "Cascadia Code", ui-monospace, Menlo, monospace;
@@ -387,7 +379,7 @@ function paintTheme(key) {
   var t = THEMES[key], root = document.documentElement, s = root.style;
   NAMES.forEach(function (name, i) { s.setProperty("--" + name, t.v[i]); });
   t.t.forEach(function (c, i) { s.setProperty("--s" + i, c[0]); s.setProperty("--b" + i, c[1]); s.setProperty("--i" + i, c[2]); });
-  s.setProperty("--shape", "var(--shape-" + t.s + ")");
+  s.setProperty("--shape", "var(--shape-square)");
   s.setProperty("--r", t.r + "px");
   s.setProperty("--rb", t.b + "px");
   s.setProperty("--glow", t.d ? 0.55 : 0.9);
@@ -418,7 +410,7 @@ paintTheme(savedTheme);
       <div class="nav-right">
         <a class="ghost-link" href="https://github.com/amuejunankar/AmueKeyFlow" rel="noopener" aria-label="Sidekick on GitHub"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg> GitHub</a>
         <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch between light and dark" title="Switch between light and dark"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.3 4.3l1.6 1.6M18.1 18.1l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.3 19.7l1.6-1.6M18.1 5.9l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></button>
-        <a class="btn btn-primary" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.3.0/Sidekick-3.3.0-Setup.exe">Download</a>
+        <a class="btn btn-primary" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.1/Sidekick-3.5.1-Setup.exe">Download</a>
       </div>
     </div>
   </div>
@@ -428,16 +420,12 @@ paintTheme(savedTheme);
   <!-- ============ HERO ============ -->
   <section class="hero">
     <div class="wrap">
-      <span class="shape hero-shape a" aria-hidden="true"></span>
-      <span class="shape hero-shape b" aria-hidden="true"></span>
-      <span class="shape hero-shape c" aria-hidden="true"></span>
-      <span class="shape hero-shape d" aria-hidden="true"></span>
-      <span class="tag">Version 3.3.0 for Windows and Ubuntu · <a href="#versions" style="color:inherit;text-decoration:underline">all versions</a></span>
+      <span class="tag">Version 3.5.1 for Windows and Ubuntu · <a href="#versions" style="color:inherit;text-decoration:underline">all versions</a></span>
       <h1>Your keyboard, <em>your way</em></h1>
-      <p class="lead">Remap any key, chain shortcuts into macros, change your voice and open forty-one desktop tools. One colourful app, with no account and no telemetry.</p>
+      <p class="lead">Remap any key, chain shortcuts into macros, change your voice and open forty-two desktop tools. One calm app, with no account and no telemetry.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.3.0/Sidekick-3.3.0-Setup.exe"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg> Download for Windows <small>· 67 MB</small></a>
-        <a class="btn btn-ghost" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.3.0/Sidekick-3.3.0-Ubuntu-amd64.deb">Ubuntu .deb <small>· 94 MB</small></a>
+        <a class="btn btn-primary" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.1/Sidekick-3.5.1-Setup.exe"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg> Download for Windows <small>· 67 MB</small></a>
+        <a class="btn btn-ghost" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.1/Sidekick-3.5.1-Ubuntu-amd64.deb">Ubuntu .deb <small>· 95 MB</small></a>
       </div>
       <p class="hero-meta">Free. Works offline. No administrator rights needed.</p>
       <div class="hero-visual">
@@ -446,7 +434,7 @@ paintTheme(savedTheme);
       </div>
       <p class="caption">
         <!-- release:caption:start -->
-<span><strong>New in 3.3.0</strong> — One-click routines, File tools and Live captions</span>
+<span><strong>New in 3.5.1</strong> — A calm new look, 25 voices and Drop Shelf</span>
 <!-- release:caption:end -->
       </p>
     </div>
@@ -459,21 +447,21 @@ paintTheme(savedTheme);
         <div class="section-head reveal">
           <span class="eyebrow">Themes</span>
           <h2>Eleven themes. Pick one and this page wears it.</h2>
-          <p>Each theme has its own colours, its own shape and its own corners, in the spirit of Material You. These are the real palettes and a real picture of the app in each one.</p>
+          <p>Each theme has its own colours and corners. These are the real palettes and a real picture of the app in each one.</p>
         </div>
         <div class="studio">
           <div class="themes reveal" role="group" aria-label="Themes">
-          <button class="theme-tile" type="button" data-theme-id="light" aria-pressed="true" style="--tb:#EBECF5;--tt:#1B1B20;--tr:24px;--ts:var(--shape-cookie)"><span aria-hidden="true"><i style="background:#4C59C0"></i><i style="background:#FEE399"></i><i style="background:#A13959"></i></span>Daylight</button>
-          <button class="theme-tile" type="button" data-theme-id="dark" aria-pressed="false" style="--tb:#19191F;--tt:#EAEAF3;--tr:24px;--ts:var(--shape-cookie)"><span aria-hidden="true"><i style="background:#BEC6FD"></i><i style="background:#DFC38A"></i><i style="background:#FDB8D8"></i></span>Night</button>
-          <button class="theme-tile" type="button" data-theme-id="midnight" aria-pressed="false" style="--tb:#11192F;--tt:#E3EBFE;--tr:24px;--ts:var(--shape-sun)"><span aria-hidden="true"><i style="background:#FBCC4C"></i><i style="background:#DFC482"></i><i style="background:#EEB9FF"></i></span>Midnight</button>
-          <button class="theme-tile" type="button" data-theme-id="nord" aria-pressed="false" style="--tb:#2D3541;--tt:#E1ECFB;--tr:24px;--ts:var(--shape-frost)"><span aria-hidden="true"><i style="background:#91D4E2"></i><i style="background:#DFC482"></i><i style="background:#FCBCBB"></i></span>Nord</button>
-          <button class="theme-tile" type="button" data-theme-id="sand" aria-pressed="false" style="--tb:#F8EBD4;--tt:#221A0D;--tr:24px;--ts:var(--shape-arch)"><span aria-hidden="true"><i style="background:#A24822"></i><i style="background:#FDE497"></i><i style="background:#50661F"></i></span>Sand</button>
+          <button class="theme-tile" type="button" data-theme-id="light" aria-pressed="true" style="--tb:#EBECF5;--tt:#1B1B20;--tr:24px;--ts:var(--shape-square)"><span aria-hidden="true"><i style="background:#4C59C0"></i><i style="background:#FEE399"></i><i style="background:#A13959"></i></span>Daylight</button>
+          <button class="theme-tile" type="button" data-theme-id="dark" aria-pressed="false" style="--tb:#19191F;--tt:#EAEAF3;--tr:24px;--ts:var(--shape-square)"><span aria-hidden="true"><i style="background:#BEC6FD"></i><i style="background:#DFC38A"></i><i style="background:#FDB8D8"></i></span>Night</button>
+          <button class="theme-tile" type="button" data-theme-id="midnight" aria-pressed="false" style="--tb:#11192F;--tt:#E3EBFE;--tr:24px;--ts:var(--shape-square)"><span aria-hidden="true"><i style="background:#FBCC4C"></i><i style="background:#DFC482"></i><i style="background:#EEB9FF"></i></span>Midnight</button>
+          <button class="theme-tile" type="button" data-theme-id="nord" aria-pressed="false" style="--tb:#2D3541;--tt:#E1ECFB;--tr:24px;--ts:var(--shape-square)"><span aria-hidden="true"><i style="background:#91D4E2"></i><i style="background:#DFC482"></i><i style="background:#FCBCBB"></i></span>Nord</button>
+          <button class="theme-tile" type="button" data-theme-id="sand" aria-pressed="false" style="--tb:#F8EBD4;--tt:#221A0D;--tr:24px;--ts:var(--shape-square)"><span aria-hidden="true"><i style="background:#A24822"></i><i style="background:#FDE497"></i><i style="background:#50661F"></i></span>Sand</button>
           <button class="theme-tile" type="button" data-theme-id="carbon" aria-pressed="false" style="--tb:#191919;--tt:#EBEBEB;--tr:12px;--ts:var(--shape-square)"><span aria-hidden="true"><i style="background:#F3F3F3"></i><i style="background:#C6C6C6"></i><i style="background:#FDBDA7"></i></span>Carbon</button>
-          <button class="theme-tile" type="button" data-theme-id="ocean" aria-pressed="false" style="--tb:#062129;--tt:#D1F0FC;--tr:24px;--ts:var(--shape-clover)"><span aria-hidden="true"><i style="background:#36DEDE"></i><i style="background:#89D6B5"></i><i style="background:#FFBCAE"></i></span>Ocean</button>
-          <button class="theme-tile" type="button" data-theme-id="forest" aria-pressed="false" style="--tb:#172015;--tt:#E2EFE0;--tr:24px;--ts:var(--shape-leaf)"><span aria-hidden="true"><i style="background:#AAD851"></i><i style="background:#DBC58A"></i><i style="background:#FDC179"></i></span>Forest</button>
-          <button class="theme-tile" type="button" data-theme-id="plum" aria-pressed="false" style="--tb:#2A1A2F;--tt:#F8E5FE;--tr:24px;--ts:var(--shape-flower)"><span aria-hidden="true"><i style="background:#FDB1EE"></i><i style="background:#D2BCFC"></i><i style="background:#FDBF96"></i></span>Plum</button>
-          <button class="theme-tile" type="button" data-theme-id="mint" aria-pressed="false" style="--tb:#DDF1E9;--tt:#131E1A;--tr:24px;--ts:var(--shape-circle)"><span aria-hidden="true"><i style="background:#0E7153"></i><i style="background:#E8EB8A"></i><i style="background:#06658D"></i></span>Mint</button>
-          <button class="theme-tile" type="button" data-theme-id="blush" aria-pressed="false" style="--tb:#FBE8EB;--tt:#23191B;--tr:24px;--ts:var(--shape-gem)"><span aria-hidden="true"><i style="background:#C92562"></i><i style="background:#FEE0CC"></i><i style="background:#7747A6"></i></span>Blush</button>
+          <button class="theme-tile" type="button" data-theme-id="ocean" aria-pressed="false" style="--tb:#062129;--tt:#D1F0FC;--tr:24px;--ts:var(--shape-square)"><span aria-hidden="true"><i style="background:#36DEDE"></i><i style="background:#89D6B5"></i><i style="background:#FFBCAE"></i></span>Ocean</button>
+          <button class="theme-tile" type="button" data-theme-id="forest" aria-pressed="false" style="--tb:#172015;--tt:#E2EFE0;--tr:24px;--ts:var(--shape-square)"><span aria-hidden="true"><i style="background:#AAD851"></i><i style="background:#DBC58A"></i><i style="background:#FDC179"></i></span>Forest</button>
+          <button class="theme-tile" type="button" data-theme-id="plum" aria-pressed="false" style="--tb:#2A1A2F;--tt:#F8E5FE;--tr:24px;--ts:var(--shape-square)"><span aria-hidden="true"><i style="background:#FDB1EE"></i><i style="background:#D2BCFC"></i><i style="background:#FDBF96"></i></span>Plum</button>
+          <button class="theme-tile" type="button" data-theme-id="mint" aria-pressed="false" style="--tb:#DDF1E9;--tt:#131E1A;--tr:24px;--ts:var(--shape-square)"><span aria-hidden="true"><i style="background:#0E7153"></i><i style="background:#E8EB8A"></i><i style="background:#06658D"></i></span>Mint</button>
+          <button class="theme-tile" type="button" data-theme-id="blush" aria-pressed="false" style="--tb:#FBE8EB;--tt:#23191B;--tr:24px;--ts:var(--shape-square)"><span aria-hidden="true"><i style="background:#C92562"></i><i style="background:#FEE0CC"></i><i style="background:#7747A6"></i></span>Blush</button>
           <button class="theme-tile" id="surprise" type="button" style="--tb:var(--primary);--tt:var(--on-primary);--tr:var(--r);--ts:var(--shape)"><span aria-hidden="true"><i style="background:var(--on-primary)"></i></span>Surprise me</button>
           </div>
           <div class="frame reveal"><img src="assets/theme-light.webp" data-theme-shot id="themeShot" alt="The Sidekick Dashboard in the Daylight theme" loading="lazy" width="1360" height="860"></div>
@@ -517,30 +505,30 @@ paintTheme(savedTheme);
       <div class="sheet">
       <!-- release:whatsnew:start -->
 <div class="section-head reveal">
-  <span class="eyebrow">What's new in 3.3.0</span>
-  <h2>Nine new tools, one-click routines and an Undo for everything.</h2>
-  <p>Sidekick can now run a whole routine with one click, type long texts from a short word, put your windows back in place, work with PDF files and turn speech into text on your own computer. Everything from earlier releases is included, and your profiles, mappings and settings are kept. Windows Setup, the Windows zip and both Ubuntu Linux packages are attached to the 3.3.0 release.</p>
+  <span class="eyebrow">What's new in 3.5.1</span>
+  <h2>A calm new look, 25 voices and a Drop Shelf.</h2>
+  <p>Every page is redesigned to be simple and quiet, Voice FX is rebuilt with voices that aim for a real pitch, the Tools page is sorted by what you want to do, and the new Drop Shelf holds files while you move between apps. Everything from earlier releases is included, and your profiles, mappings and settings are kept. Windows Setup, the Windows zip and both Ubuntu Linux packages are attached to the 3.5.1 release.</p>
 </div>
 <div class="grid grid-4">
   <article class="card new-card reveal">
-    <h3>One-click routines</h3>
-    <p>• Routines do many things with one click, such as opening apps, setting the volume and starting a timer. They can also start at a time or when an app opens.<br>• Text Shortcuts turn a short word such as <code>;mail</code> into a whole text, in any app.<br>• Window Layouts save where your windows are and put them back.</p>
+    <h3>A calm new look</h3>
+    <p>• Every page, tool, dialog and popup has a new, minimal look: plain cards, thin lines, one colour and much less text.<br>• The Tools page is sorted into seven clear groups, such as Everyday, Automate and Files.<br>• Every tool has its switch, shortcut, pin, help and menu in the same place at the top.</p>
   </article>
   <article class="card new-card reveal">
-    <h3>File tools</h3>
-    <p>• PDF Tools join, split, turn, shrink, lock and unlock PDF files, and can remove pages. Your originals never change.<br>• Bulk Rename gives many files new names at once and shows them before you start.<br>• Folder Sorter tidies your Downloads with simple rules, by itself if you like.</p>
+    <h3>25 voices</h3>
+    <p>• Voice FX is rebuilt. It listens to how high you speak first, so “Woman” or “Child” lands on the same pitch for every speaker.<br>• New voices: Girl, Boy, Deep man, Old woman, Helium, Giant, Monster, Alien, Ghost, Whisper, Auto-Tune, Phone call, Walkie-talkie, Cave, Underwater and more.<br>• “Try it” records a few words and plays them back in the voice you choose.<br>• Quiet room turns down fans and keyboard noise between words.</p>
   </article>
   <article class="card new-card reveal">
-    <h3>Live captions</h3>
-    <p>• Live Captions show the speech in videos and calls as text, and can turn other languages into English.<br>• Voice Typing writes what you say into any text field.<br>• Both work on your own computer and need one download of about 65 MB. Your voice and sound never leave it.</p>
+    <h3>Drop Shelf</h3>
+    <p>• Drag files, a picture or text to the edge of the screen, go to another app or folder, and drag them out again.<br>• “Drag all” takes everything at once. Your files are never moved.</p>
   </article>
   <article class="card new-card reveal">
-    <h3>Easier to use</h3>
-    <p>• A welcome in three short steps, and a Simple mode that hides the harder tools.<br>• Ctrl+Z takes back the last change or delete in Sidekick.<br>• Settings have a search, a list of every shortcut, a health check with Fix buttons and a full backup.<br>• Every tool has the same menu: on or off, shortcut, reset and help.</p>
+    <h3>Shortcuts that do not clash</h3>
+    <p>• Sidekick warns when two things want the same keys, also when the Key Mapper uses them.<br>• You can move keys from one tool to another with one click.</p>
   </article>
 </div>
 <!-- release:whatsnew:end -->
-      <p class="footnote-line reveal">Everything from earlier releases is still here: low-level Windows remapping, per-app overrides, Profiles, Voice FX with 48 kHz WAV recording, App Launcher on Alt+Space, Print Screen capture, Find My Mouse anywhere, Explorer right-click tools, the built-in GitHub update checker, and all forty-one tools. Text Expander, Volume Controller and Window Manager were removed in 1.9.2. Spotlight only opens Google in your browser when you pick a web search, and the mouse-shake watcher stays on this computer. Background tools are off on a fresh install: App Launcher, Screenshot & Record, Find My Mouse and Clipboard Manager stay quiet until you turn them on.</p>
+      <p class="footnote-line reveal">Everything from earlier releases is still here: low-level Windows remapping, per-app overrides, Profiles, Voice FX with 48 kHz WAV recording, App Launcher on Alt+Space, Print Screen capture, Find My Mouse anywhere, Explorer right-click tools, the built-in GitHub update checker, and all forty-two tools. Text Expander, Volume Controller and Window Manager were removed in 1.9.2. Spotlight only opens Google in your browser when you pick a web search, and the mouse-shake watcher stays on this computer. Background tools are off on a fresh install: App Launcher, Screenshot & Record, Find My Mouse and Clipboard Manager stay quiet until you turn them on.</p>
       </div>
     </div>
   </section>
@@ -551,7 +539,7 @@ paintTheme(savedTheme);
       <div class="sheet">
       <div class="section-head reveal">
         <span class="eyebrow">Tools</span>
-        <h2>Forty-one desktop tools, and the best ones work from any app.</h2>
+        <h2>Forty-two desktop tools, and the best ones work from any app.</h2>
         <p>A separate App Store page installs about ninety popular apps from their makers. On Ubuntu, tools that need Windows say so on their page. Open Tools with Alt+6 or type Ctrl+K. Background tools are off by default: turn one on from the Dashboard or its own page to use Alt+Space for the App Launcher, Print Screen for the screenshot popup, Ctrl+Alt+M or a mouse shake for Find My Mouse, or background clipboard recording. Right-click a folder in Explorer to clean, compare or compress what is inside. Image Compressor opens HEIC images too. Pick a tool to read what it does.</p>
       </div>
       <div class="tools-grid">
@@ -559,51 +547,53 @@ paintTheme(savedTheme);
           <div class="tool-list" role="group" aria-label="Desktop tools">
             <div class="rail-group">Everyday</div>
             <button class="tool-btn" type="button" data-tool="launcher" aria-pressed="false"><span class="tool-no">01</span>App Launcher</button>
-            <button class="tool-btn" type="button" data-tool="screenshot" aria-pressed="false"><span class="tool-no">02</span>Screenshot &amp; Record</button>
-            <button class="tool-btn" type="button" data-tool="clipboard" aria-pressed="false"><span class="tool-no">03</span>Clipboard Manager</button>
-            <button class="tool-btn" type="button" data-tool="routines" aria-pressed="false"><span class="tool-no">04</span>Routines</button>
+            <button class="tool-btn" type="button" data-tool="clipboard" aria-pressed="false"><span class="tool-no">02</span>Clipboard Manager</button>
+            <button class="tool-btn" type="button" data-tool="screenshot" aria-pressed="false"><span class="tool-no">03</span>Screenshot &amp; Record</button>
+            <button class="tool-btn" type="button" data-tool="shelf" aria-pressed="false"><span class="tool-no">04</span>Drop Shelf</button>
             <button class="tool-btn" type="button" data-tool="pill" aria-pressed="false"><span class="tool-no">05</span>Floating Pill</button>
             <button class="tool-btn" type="button" data-tool="planner" aria-pressed="false"><span class="tool-no">06</span>Planner</button>
             <button class="tool-btn" type="button" data-tool="timer" aria-pressed="true"><span class="tool-no">07</span>Floating Timer</button>
             <button class="tool-btn" type="button" data-tool="focus" aria-pressed="false"><span class="tool-no">08</span>Focus Mode</button>
-            <button class="tool-btn" type="button" data-tool="findmouse" aria-pressed="false"><span class="tool-no">09</span>Find My Mouse</button>
-            <button class="tool-btn" type="button" data-tool="captions" aria-pressed="false"><span class="tool-no">10</span>Live Captions</button>
-            <button class="tool-btn" type="button" data-tool="soundboard" aria-pressed="false"><span class="tool-no">11</span>Soundboard</button>
-            <div class="rail-group">Files</div>
-            <button class="tool-btn" type="button" data-tool="storage" aria-pressed="false"><span class="tool-no">12</span>Storage Analyzer</button>
-            <button class="tool-btn" type="button" data-tool="convert" aria-pressed="false"><span class="tool-no">13</span>Word &amp; PDF Converter</button>
-            <button class="tool-btn" type="button" data-tool="pdftools" aria-pressed="false"><span class="tool-no">14</span>PDF Tools</button>
-            <button class="tool-btn" type="button" data-tool="youtube" aria-pressed="false"><span class="tool-no">15</span>YouTube Downloader</button>
-            <button class="tool-btn" type="button" data-tool="imagecompress" aria-pressed="false"><span class="tool-no">16</span>Image Compressor</button>
-            <button class="tool-btn" type="button" data-tool="videocompress" aria-pressed="false"><span class="tool-no">17</span>Video Compressor</button>
-            <button class="tool-btn" type="button" data-tool="rename" aria-pressed="false"><span class="tool-no">18</span>Bulk Rename</button>
-            <button class="tool-btn" type="button" data-tool="sorter" aria-pressed="false"><span class="tool-no">19</span>Folder Sorter</button>
-            <button class="tool-btn" type="button" data-tool="duplicates" aria-pressed="false"><span class="tool-no">20</span>Duplicate Files</button>
-            <button class="tool-btn" type="button" data-tool="empty" aria-pressed="false"><span class="tool-no">21</span>Empty Folders</button>
+            <button class="tool-btn" type="button" data-tool="captions" aria-pressed="false"><span class="tool-no">09</span>Live Captions</button>
+            <div class="rail-group">Automate</div>
+            <button class="tool-btn" type="button" data-tool="routines" aria-pressed="false"><span class="tool-no">10</span>Routines</button>
+            <button class="tool-btn" type="button" data-tool="snippets" aria-pressed="false"><span class="tool-no">11</span>Text Shortcuts</button>
+            <button class="tool-btn" type="button" data-tool="layouts" aria-pressed="false"><span class="tool-no">12</span>Window Layouts</button>
+            <button class="tool-btn" type="button" data-tool="switcher" aria-pressed="false"><span class="tool-no">13</span>Window Switcher</button>
+            <button class="tool-btn" type="button" data-tool="macropad" aria-pressed="false"><span class="tool-no">14</span>Macro Keyboard</button>
+            <button class="tool-btn" type="button" data-tool="autoclicker" aria-pressed="false"><span class="tool-no">15</span>Auto Clicker</button>
+            <div class="rail-group">Media and documents</div>
+            <button class="tool-btn" type="button" data-tool="youtube" aria-pressed="false"><span class="tool-no">16</span>YouTube Downloader</button>
+            <button class="tool-btn" type="button" data-tool="convert" aria-pressed="false"><span class="tool-no">17</span>Word &amp; PDF Converter</button>
+            <button class="tool-btn" type="button" data-tool="pdftools" aria-pressed="false"><span class="tool-no">18</span>PDF Tools</button>
+            <button class="tool-btn" type="button" data-tool="imagecompress" aria-pressed="false"><span class="tool-no">19</span>Image Compressor</button>
+            <button class="tool-btn" type="button" data-tool="videocompress" aria-pressed="false"><span class="tool-no">20</span>Video Compressor</button>
+            <button class="tool-btn" type="button" data-tool="soundboard" aria-pressed="false"><span class="tool-no">21</span>Soundboard</button>
+            <div class="rail-group">Files and storage</div>
+            <button class="tool-btn" type="button" data-tool="storage" aria-pressed="false"><span class="tool-no">22</span>Storage Analyzer</button>
+            <button class="tool-btn" type="button" data-tool="duplicates" aria-pressed="false"><span class="tool-no">23</span>Duplicate Files</button>
+            <button class="tool-btn" type="button" data-tool="empty" aria-pressed="false"><span class="tool-no">24</span>Empty Folders</button>
+            <button class="tool-btn" type="button" data-tool="rename" aria-pressed="false"><span class="tool-no">25</span>Bulk Rename</button>
+            <button class="tool-btn" type="button" data-tool="sorter" aria-pressed="false"><span class="tool-no">26</span>Folder Sorter</button>
+            <div class="rail-group">This computer</div>
+            <button class="tool-btn" type="button" data-tool="controls" aria-pressed="false"><span class="tool-no">27</span>Quick Controls</button>
+            <button class="tool-btn" type="button" data-tool="performance" aria-pressed="false"><span class="tool-no">28</span>Performance</button>
+            <button class="tool-btn" type="button" data-tool="systeminfo" aria-pressed="false"><span class="tool-no">29</span>System Info</button>
+            <button class="tool-btn" type="button" data-tool="startup" aria-pressed="false"><span class="tool-no">30</span>Startup Apps</button>
+            <button class="tool-btn" type="button" data-tool="power" aria-pressed="false"><span class="tool-no">31</span>Power Plans</button>
+            <button class="tool-btn" type="button" data-tool="screentime" aria-pressed="false"><span class="tool-no">32</span>Screen Time</button>
             <div class="rail-group">Network</div>
-            <button class="tool-btn" type="button" data-tool="speedtest" aria-pressed="false"><span class="tool-no">22</span>Network Speed Test</button>
-            <button class="tool-btn" type="button" data-tool="wifi" aria-pressed="false"><span class="tool-no">23</span>Wi-Fi</button>
-            <button class="tool-btn" type="button" data-tool="dns" aria-pressed="false"><span class="tool-no">24</span>DNS Switcher</button>
-            <button class="tool-btn" type="button" data-tool="bandwidth" aria-pressed="false"><span class="tool-no">25</span>Bandwidth Limiter</button>
-            <div class="rail-group">System</div>
-            <button class="tool-btn" type="button" data-tool="controls" aria-pressed="false"><span class="tool-no">26</span>Quick Controls</button>
-            <button class="tool-btn" type="button" data-tool="layouts" aria-pressed="false"><span class="tool-no">27</span>Window Layouts</button>
-            <button class="tool-btn" type="button" data-tool="switcher" aria-pressed="false"><span class="tool-no">28</span>Window Switcher</button>
-            <button class="tool-btn" type="button" data-tool="startup" aria-pressed="false"><span class="tool-no">29</span>Startup Apps</button>
-            <button class="tool-btn" type="button" data-tool="performance" aria-pressed="false"><span class="tool-no">30</span>Performance</button>
-            <button class="tool-btn" type="button" data-tool="systeminfo" aria-pressed="false"><span class="tool-no">31</span>System Info</button>
-            <button class="tool-btn" type="button" data-tool="power" aria-pressed="false"><span class="tool-no">32</span>Power Plans</button>
-            <button class="tool-btn" type="button" data-tool="screentime" aria-pressed="false"><span class="tool-no">33</span>Screen Time</button>
-            <div class="rail-group">Input</div>
-            <button class="tool-btn" type="button" data-tool="snippets" aria-pressed="false"><span class="tool-no">34</span>Text Shortcuts</button>
-            <button class="tool-btn" type="button" data-tool="dictation" aria-pressed="false"><span class="tool-no">35</span>Voice Typing</button>
-            <button class="tool-btn" type="button" data-tool="macropad" aria-pressed="false"><span class="tool-no">36</span>Macro Keyboard</button>
-            <button class="tool-btn" type="button" data-tool="numpad" aria-pressed="false"><span class="tool-no">37</span>Virtual Numpad</button>
-            <button class="tool-btn" type="button" data-tool="autoclicker" aria-pressed="false"><span class="tool-no">38</span>Auto Clicker</button>
-            <div class="rail-group">Tests</div>
-            <button class="tool-btn" type="button" data-tool="controller" aria-pressed="false"><span class="tool-no">39</span>Controller Tester</button>
-            <button class="tool-btn" type="button" data-tool="latency" aria-pressed="false"><span class="tool-no">40</span>Keyboard Latency</button>
-            <button class="tool-btn" type="button" data-tool="deadpixel" aria-pressed="false"><span class="tool-no">41</span>Dead Pixel Test</button>
+            <button class="tool-btn" type="button" data-tool="speedtest" aria-pressed="false"><span class="tool-no">33</span>Network Speed Test</button>
+            <button class="tool-btn" type="button" data-tool="wifi" aria-pressed="false"><span class="tool-no">34</span>Wi-Fi</button>
+            <button class="tool-btn" type="button" data-tool="dns" aria-pressed="false"><span class="tool-no">35</span>DNS Switcher</button>
+            <button class="tool-btn" type="button" data-tool="bandwidth" aria-pressed="false"><span class="tool-no">36</span>Bandwidth Limiter</button>
+            <div class="rail-group">Keyboard, mouse and tests</div>
+            <button class="tool-btn" type="button" data-tool="dictation" aria-pressed="false"><span class="tool-no">37</span>Voice Typing</button>
+            <button class="tool-btn" type="button" data-tool="findmouse" aria-pressed="false"><span class="tool-no">38</span>Find My Mouse</button>
+            <button class="tool-btn" type="button" data-tool="numpad" aria-pressed="false"><span class="tool-no">39</span>Virtual Numpad</button>
+            <button class="tool-btn" type="button" data-tool="controller" aria-pressed="false"><span class="tool-no">40</span>Controller Tester</button>
+            <button class="tool-btn" type="button" data-tool="latency" aria-pressed="false"><span class="tool-no">41</span>Keyboard Latency</button>
+            <button class="tool-btn" type="button" data-tool="deadpixel" aria-pressed="false"><span class="tool-no">42</span>Dead Pixel Test</button>
           </div>
         </div>
         <div class="card tool-detail tint2 reveal" id="toolDetail" aria-live="polite">
@@ -693,7 +683,7 @@ paintTheme(savedTheme);
         <article class="card tint2 reveal">
           <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v10"/><path d="M8 7a5 5 0 0 0-3 4.5 5 5 0 0 0 5 5h4a5 5 0 0 0 5-5A5 5 0 0 0 16 7"/><rect x="9" y="13" width="6" height="8" rx="3"/></svg></div>
           <h3>Voice FX</h3>
-          <p>Five microphone presets, pitch fine-tune, dry/wet mix and 48 kHz WAV recording. Works with VB-Cable in Discord, Zoom and games.</p>
+          <p>Twenty-five voices, from Woman, Child and Old man to Robot, Whisper and Walkie-talkie. They aim for a real pitch, whoever speaks. Works with VB-Cable in Discord, Zoom and games.</p>
         </article>
         <article class="card tint1 reveal">
           <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18" cy="17" r="2.4"/></svg></div>
@@ -743,16 +733,16 @@ paintTheme(savedTheme);
       <div class="gallery">
         <figure class="reveal"><img src="assets/dashboard.png" data-shot="dashboard" alt="Dashboard with the big power button, the mapping list, pinned tools and quick settings" loading="lazy" width="1360" height="860"><figcaption><b>Dashboard</b><span>One power button for all mappings</span></figcaption></figure>
         <figure class="reveal"><img src="assets/mapper.png" data-shot="mapper" alt="Key Mapper with six sample mappings, their keys and on/off switches" loading="lazy" width="1360" height="860"><figcaption><b>Key Mapper</b><span>Each mapping and its keys on one line</span></figcaption></figure>
-        <figure class="reveal"><img src="assets/tools.png" data-shot="tools" alt="Tools page with cards grouped as Everyday, Files, Network and more" loading="lazy" width="1360" height="860"><figcaption><b>Tools</b><span>Forty-one tools in six groups</span></figcaption></figure>
+        <figure class="reveal"><img src="assets/tools.png" data-shot="tools" alt="Tools page with cards grouped as Everyday, Automate, Files and more" loading="lazy" width="1360" height="860"><figcaption><b>Tools</b><span>Forty-two tools in seven groups</span></figcaption></figure>
         <figure class="reveal"><img src="assets/youtube.png" data-shot="youtube" alt="YouTube Downloader with the link field, quality, subtitles and the download list" loading="lazy" width="1360" height="860"><figcaption><b>YouTube Downloader</b><span>Videos, music and playlists</span></figcaption></figure>
         <figure class="reveal"><img src="assets/image-compressor.png" data-shot="image-compressor" alt="Image Compressor with three pictures in the list and the quality options" loading="lazy" width="1360" height="860"><figcaption><b>Image Compressor</b><span>Many photos at once</span></figcaption></figure>
         <figure class="reveal"><img src="assets/bandwidth.png" data-shot="bandwidth" alt="Bandwidth Limiter with an upload limit and a note that downloads are not slowed directly" loading="lazy" width="1360" height="860"><figcaption><b>Bandwidth Limiter</b><span>Caps uploads for one app</span></figcaption></figure>
         <figure class="reveal"><img src="assets/video-compressor.png" data-shot="video-compressor" alt="Video Compressor with a drop area, quality slider and size choice" loading="lazy" width="1360" height="860"><figcaption><b>Video Compressor</b><span>Smaller MP4 files</span></figcaption></figure>
-        <figure class="reveal"><img src="assets/voice-fx.png" data-shot="voice-fx" alt="Voice FX page with levels, five voice presets and pitch, mix and volume sliders" loading="lazy" width="1360" height="860"><figcaption><b>Voice FX</b><span>Presets, levels, recording</span></figcaption></figure>
+        <figure class="reveal"><img src="assets/voice-fx.png" data-shot="voice-fx" alt="Voice FX page with the voices in three groups, Record, Try it and Start" loading="lazy" width="1360" height="860"><figcaption><b>Voice FX</b><span>25 voices, try before you start</span></figcaption></figure>
         <figure class="reveal"><img src="assets/key-tester.png" data-shot="key-tester" alt="Key Tester with a full keyboard and details of the last key pressed" loading="lazy" width="1360" height="860"><figcaption><b>Key Tester</b><span>See every key Windows sends</span></figcaption></figure>
         <figure class="reveal"><img src="assets/mapping-editor.png" data-shot="mapping-editor" alt="Mapping editor with the trigger, the action and a review step" loading="lazy" width="912" height="792"><figcaption><b>Mapping editor</b><span>Capture, choose, save</span></figcaption></figure>
         <figure class="reveal"><img src="assets/capture.png" data-shot="capture" alt="Screenshot popup with region, window, full screen and recording choices" loading="lazy" width="1360" height="860"><figcaption><b>Screenshot popup</b><span>Print Screen, in any app</span></figcaption></figure>
-        <figure class="reveal"><img src="assets/settings.png" data-shot="settings" alt="Settings page with general switches and live theme previews" loading="lazy" width="1360" height="860"><figcaption><b>Settings</b><span>Eleven themes, each with its own shapes</span></figcaption></figure>
+        <figure class="reveal"><img src="assets/settings.png" data-shot="settings" alt="Settings page with general switches and live theme previews" loading="lazy" width="1360" height="860"><figcaption><b>Settings</b><span>Eleven themes</span></figcaption></figure>
       </div>
       </div>
     </div>
@@ -770,7 +760,7 @@ paintTheme(savedTheme);
       <div class="install-grid">
         <div class="steps reveal">
           <div class="step">
-            <div><h3>Download the installer</h3><p>Grab <a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.3.0/Sidekick-3.3.0-Setup.exe" style="color:var(--primary);font-weight:600">Sidekick-3.3.0-Setup.exe</a> (about 67 MB) for Windows from the release. On Ubuntu 24.04 (64-bit), get <a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.3.0/Sidekick-3.3.0-Ubuntu-amd64.deb" style="color:var(--primary);font-weight:600">Sidekick-3.3.0-Ubuntu-amd64.deb</a> (about 94 MB) or the portable <a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.3.0/Sidekick-3.3.0-Linux-x86_64.tar.gz" style="color:var(--primary);font-weight:600">.tar.gz</a> (about 123 MB), then run <code>sudo apt install ./Sidekick-3.3.0-Ubuntu-amd64.deb</code>. The Ubuntu build starts with the dashboard, profiles, themes, settings and cross-platform tools; key remapping, global shortcuts and the Windows-only tools stay off. Already have Sidekick by Amue? Open Settings → Updates and press Check now, or use the update card on the Dashboard.</p></div>
+            <div><h3>Download the installer</h3><p>Grab <a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.1/Sidekick-3.5.1-Setup.exe" style="color:var(--primary);font-weight:600">Sidekick-3.5.1-Setup.exe</a> (about 67 MB) for Windows from the release. On Ubuntu 24.04 (64-bit), get <a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.1/Sidekick-3.5.1-Ubuntu-amd64.deb" style="color:var(--primary);font-weight:600">Sidekick-3.5.1-Ubuntu-amd64.deb</a> (about 95 MB) or the portable <a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.1/Sidekick-3.5.1-Linux-x86_64.tar.gz" style="color:var(--primary);font-weight:600">.tar.gz</a> (about 123 MB), then run <code>sudo apt install ./Sidekick-3.5.1-Ubuntu-amd64.deb</code>. The Ubuntu build starts with the dashboard, profiles, themes, settings and cross-platform tools; key remapping, global shortcuts and the Windows-only tools stay off. Already have Sidekick by Amue? Open Settings → Updates and press Check now, or use the update card on the Dashboard.</p></div>
           </div>
           <div class="step">
             <div><h3>Run it</h3><p>It installs to <code>%LOCALAPPDATA%\Programs\Sidekick</code> and offers Start Menu and optional desktop shortcuts.</p></div>
@@ -814,7 +804,11 @@ paintTheme(savedTheme);
       <div id="relList">
 <!-- release:history:start -->
 <details class="rel" data-kind="stable" open>
-  <summary><span class="rel-head"><b>3.3.0</b><span class="rel-badge stable">Latest stable</span><time datetime="2027-01-02">2 January 2027</time><span class="rel-title">Nine new tools, routines and Undo</span></span></summary>
+  <summary><span class="rel-head"><b>3.5.1</b><span class="rel-badge stable">Latest stable</span><time datetime="2027-01-02">2 January 2027</time><span class="rel-title">A calm new look, 25 voices and a Drop Shelf</span></span></summary>
+  <div class="rel-body"><ul><li>Every page, tool, dialog and popup has a new, minimal look.</li><li>Voice FX is rebuilt: 25 voices that aim for a real pitch, a try-out, and a switch for quiet rooms.</li><li>New tool: Drop Shelf holds files, pictures and text at the edge of the screen while you change apps.</li><li>The Tools page is sorted into seven clear groups, and every tool has its switch, help and menu in the same place.</li><li>Sidekick warns when two shortcuts use the same keys, and can move them.</li><li>Fixed: a mapping that was held down could stop the change to another profile.</li></ul><div class="rel-links"><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.1/Sidekick-3.5.1-Setup.exe">Windows Setup</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.1/Sidekick-3.5.1-Windows-x86_64.zip">Windows zip</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.1/Sidekick-3.5.1-Ubuntu-amd64.deb">Ubuntu .deb</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.1/Sidekick-3.5.1-Linux-x86_64.tar.gz">Linux .tar.gz</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/tag/v3.5.1" rel="noopener">Full notes on GitHub</a></div></div>
+</details>
+<details class="rel" data-kind="stable">
+  <summary><span class="rel-head"><b>3.3.0</b><span class="rel-badge stable">Stable</span><time datetime="2027-01-02">2 January 2027</time><span class="rel-title">Nine new tools, routines and Undo</span></span></summary>
   <div class="rel-body"><ul><li>New tools: Routines, Text Shortcuts, Window Layouts, PDF Tools, Bulk Rename, Folder Sorter, Voice Typing, Live Captions and Startup Apps.</li><li>Voice Typing and Live Captions work on your own computer after one download of about 65 MB.</li><li>Ctrl+Z takes back the last change or delete in Sidekick.</li><li>Settings have a search, a list of every shortcut, a health check with Fix buttons and a full backup.</li><li>A short welcome on the first start, a Simple mode, and the same menu with reset and help in every tool.</li></ul><div class="rel-links"><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.3.0/Sidekick-3.3.0-Setup.exe">Windows Setup</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.3.0/Sidekick-3.3.0-Windows-x86_64.zip">Windows zip</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.3.0/Sidekick-3.3.0-Ubuntu-amd64.deb">Ubuntu .deb</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.3.0/Sidekick-3.3.0-Linux-x86_64.tar.gz">Linux .tar.gz</a><a href="https://github.com/amuejunankar/AmueKeyFlow/releases/tag/v3.3.0" rel="noopener">Full notes on GitHub</a></div></div>
 </details>
 <details class="rel" data-kind="stable">
@@ -983,12 +977,11 @@ paintTheme(savedTheme);
 
   <div class="wrap">
     <div class="cta reveal">
-      <span class="shape" aria-hidden="true"></span>
       <h2>Give your keys a new job</h2>
       <p>Free to use. Windows 10 and 11, and Ubuntu Linux, 64-bit.</p>
       <div class="cta-actions">
-        <a class="btn btn-primary" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.3.0/Sidekick-3.3.0-Setup.exe">Download for Windows <small>· 67 MB</small></a>
-        <a class="btn btn-ghost" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.3.0/Sidekick-3.3.0-Ubuntu-amd64.deb">Ubuntu .deb <small>· 94 MB</small></a>
+        <a class="btn btn-primary" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.1/Sidekick-3.5.1-Setup.exe">Download for Windows <small>· 67 MB</small></a>
+        <a class="btn btn-ghost" href="https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.1/Sidekick-3.5.1-Ubuntu-amd64.deb">Ubuntu .deb <small>· 95 MB</small></a>
       </div>
     </div>
   </div>
@@ -1169,47 +1162,48 @@ paintTheme(savedTheme);
 
   /* ---------- tools rail ---------- */
   var TOOL_INFO = {
-    routines: { name: "Routines", cat: "Everyday", desc: "One click does many things: open your apps, put the windows in place, set the volume, start a timer and more. A routine can also start at a time, or when an app opens.", tip: "Start from a ready-made one, such as Work or Evening, and change its steps." },
+    shelf: { name: "Drop Shelf", cat: "Everyday", desc: "A thin bar at the edge of the screen. Drag files, a picture or text to it, go to another app or folder, and drag them out again.", tip: "“Drag all” takes everything at once. Your files are never moved or deleted." },
+    routines: { name: "Routines", cat: "Automate", desc: "One click does many things: open your apps, put the windows in place, set the volume, start a timer and more. A routine can also start at a time, or when an app opens.", tip: "Start from a ready-made one, such as Work or Evening, and change its steps." },
     captions: { name: "Live Captions", cat: "Everyday", desc: "Speech from videos and calls appears as text above your windows. It can also turn other languages into English.", tip: "Windows only. Press Set up once, about 65 MB. After that, the sound never leaves your computer." },
-    pdftools: { name: "PDF Tools", cat: "Files", desc: "Join PDFs and pictures, split a PDF, remove or turn pages, make a PDF smaller, and add or remove a password.", tip: "You always get a new file. Your originals never change." },
-    rename: { name: "Bulk Rename", cat: "Files", desc: "Give many files new names at once. Replace words, count up, or change big and small letters, and see every new name first.", tip: "Changed your mind? Undo gives the old names back." },
-    sorter: { name: "Folder Sorter", cat: "Files", desc: "Moves pictures, documents, music and more from Downloads into their own folders, with rules you can change.", tip: "Press Sort now, or let it keep the folder tidy. Nothing is deleted." },
-    layouts: { name: "Window Layouts", cat: "System", desc: "Save where your windows are and put them all back with one click or a shortcut.", tip: "Windows only. It can also open the apps that are missing." },
-    startup: { name: "Startup Apps", cat: "System", desc: "See which apps start with your computer and how much memory they use, and switch off the ones you do not need.", tip: "Switching an app off does not remove it." },
-    snippets: { name: "Text Shortcuts", cat: "Input", desc: "Type a short word such as ;mail in any app and it becomes a whole text. The date, the copied text and the place of the cursor can be filled in.", tip: "Windows only, and off by default." },
-    dictation: { name: "Voice Typing", cat: "Input", desc: "Speak, and the words are written into the text field you are in. A sentence appears after you pause.", tip: "Windows only. It uses the same Set up as Live Captions and works without internet." },
+    pdftools: { name: "PDF Tools", cat: "Media and documents", desc: "Join PDFs and pictures, split a PDF, remove or turn pages, make a PDF smaller, and add or remove a password.", tip: "You always get a new file. Your originals never change." },
+    rename: { name: "Bulk Rename", cat: "Files and storage", desc: "Give many files new names at once. Replace words, count up, or change big and small letters, and see every new name first.", tip: "Changed your mind? Undo gives the old names back." },
+    sorter: { name: "Folder Sorter", cat: "Files and storage", desc: "Moves pictures, documents, music and more from Downloads into their own folders, with rules you can change.", tip: "Press Sort now, or let it keep the folder tidy. Nothing is deleted." },
+    layouts: { name: "Window Layouts", cat: "Automate", desc: "Save where your windows are and put them all back with one click or a shortcut.", tip: "Windows only. It can also open the apps that are missing." },
+    startup: { name: "Startup Apps", cat: "This computer", desc: "See which apps start with your computer and how much memory they use, and switch off the ones you do not need.", tip: "Switching an app off does not remove it." },
+    snippets: { name: "Text Shortcuts", cat: "Automate", desc: "Type a short word such as ;mail in any app and it becomes a whole text. The date, the copied text and the place of the cursor can be filled in.", tip: "Windows only, and off by default." },
+    dictation: { name: "Voice Typing", cat: "Keyboard, mouse and tests", desc: "Speak, and the words are written into the text field you are in. A sentence appears after you pause.", tip: "Windows only. It uses the same Set up as Live Captions and works without internet." },
     pill: { name: "Floating Pill", cat: "Everyday", desc: "A small bar that stays above other windows with the song that plays, a timer, volume and a bell. Its home panel has your day, music with lyrics, files at hand, alerts and quick controls.", tip: "Lyrics, Windows notifications and finished downloads are off until you turn them on." },
     planner: { name: "Planner", cat: "Everyday", desc: "To-dos, a month calendar and events typed in plain words, such as Dentist tomorrow 15:30. Reads .ics calendars, reminds you before an event and can show the weather.", tip: "The weather is off until you choose a place. It comes from <b>Open-Meteo.com</b>." },
-    storage: { name: "Storage Analyzer", cat: "Files", desc: "See what fills a drive or folder: a map of blocks sized by file, the largest files and folders, and the file types.", tip: "Delete moves files to the Recycle Bin, after you confirm." },
-    convert: { name: "Word & PDF Converter", cat: "Files", desc: "Turn Word files into PDF and PDF files into Word, many at once, on your computer. Join files, choose pages or add a password.", tip: "Scanned pages stay pictures. Your original files are never replaced." },
-    controls: { name: "Quick Controls", cat: "System", desc: "Volume for each app, screen brightness, Wi-Fi, Bluetooth, hotspot, night light and dark mode on one page.", tip: "Windows only. Brightness works on laptops, and on monitors that allow it over their cable." },
-    switcher: { name: "Window Switcher", cat: "System", desc: "Alt+Tab with live pictures of your windows and search.", tip: "Windows only, and off by default. Turn it off and the Windows Alt+Tab is back at once." },
-    screentime: { name: "Screen Time", cat: "System", desc: "See how long you use each app, day by day.", tip: "Off by default. The times stay on this computer." },
+    storage: { name: "Storage Analyzer", cat: "Files and storage", desc: "See what fills a drive or folder: a map of blocks sized by file, the largest files and folders, and the file types.", tip: "Delete moves files to the Recycle Bin, after you confirm." },
+    convert: { name: "Word & PDF Converter", cat: "Media and documents", desc: "Turn Word files into PDF and PDF files into Word, many at once, on your computer. Join files, choose pages or add a password.", tip: "Scanned pages stay pictures. Your original files are never replaced." },
+    controls: { name: "Quick Controls", cat: "This computer", desc: "Volume for each app, screen brightness, Wi-Fi, Bluetooth, hotspot, night light and dark mode on one page.", tip: "Windows only. Brightness works on laptops, and on monitors that allow it over their cable." },
+    switcher: { name: "Window Switcher", cat: "Automate", desc: "Alt+Tab with live pictures of your windows and search.", tip: "Windows only, and off by default. Turn it off and the Windows Alt+Tab is back at once." },
+    screentime: { name: "Screen Time", cat: "This computer", desc: "See how long you use each app, day by day.", tip: "Off by default. The times stay on this computer." },
     launcher: { name: "App Launcher", cat: "Everyday", desc: "A spotlight-style launcher with its own look. Turn on its global switch (off by default) and Alt+Space opens it in any app: favourites, recent apps, tools, maths like 20% of 50, timer 10 for a countdown and web search. Hide the apps you never use, and give any tool, action or app its own shortcut.", tip: "The Look section changes the grid or list, size, place, colours and opacity. A click outside closes it. Enter opens the first result; for maths, Enter copies the answer." },
     screenshot: { name: "Screenshot & Record", cat: "Everyday", desc: "Take a region, the front window or the full screen, or pick one pixel's colour. Mark up the picture, pin it above other windows or save it. Record a region or the full screen as MP4 or GIF, with a countdown, quality, frames a second, your voice, computer sound and the pointer.", tip: "Recording needs ffmpeg; press Get it once. <b>Take over Print Screen</b> replaces the Windows Snipping Tool. Win+Shift+S still opens it." },
     clipboard: { name: "Clipboard Manager", cat: "Everyday", desc: "Bring back something you copied earlier. Off by default: turn on <b>Remember what I copy</b> to keep the last 30 texts and the last 12 images, with search. Pin the clips you need often.", tip: "Text stays on this computer between sessions; images only until you close the app. Copied passwords are kept too, so turn it off before you copy one." },
-    findmouse: { name: "Find My Mouse", cat: "Everyday", desc: "Lost the pointer? Shake the mouse or press Ctrl+Alt+M in any app, and the screen dims while a light marks the spot. Off by default.", tip: "Choose the style, shake sensitivity, duration and dimming on its page." },
+    findmouse: { name: "Find My Mouse", cat: "Keyboard, mouse and tests", desc: "Lost the pointer? Shake the mouse or press Ctrl+Alt+M in any app, and the screen dims while a light marks the spot. Off by default.", tip: "Choose the style, shake sensitivity, duration and dimming on its page." },
     timer: { name: "Floating Timer", cat: "Everyday", desc: "A countdown that stays above other windows while you work. Drag the small window anywhere and click it to pause. There is a stopwatch and a work-and-breaks timer too.", tip: "Presets run from 1 to 45 minutes, or type your own length." },
     focus: { name: "Focus Mode", cat: "Everyday", desc: "Closes the apps you choose for 15 minutes to two hours, and closes them again if they reopen. Add any program, or use it as a timer only. See your focus time for today and the last 7 days.", tip: "Save your work in those apps first. You can stop a session at any time." },
-    soundboard: { name: "Soundboard", cat: "Everyday", desc: "Play your own sounds with one click. Drop files on the board, rename them and stop the sound when you want. Play with the keys 1 to 9 too.", tip: "Add MP3, WAV, OGG, FLAC, M4A or AIFF files." },
-    youtube: { name: "YouTube Downloader", cat: "Files", desc: "Paste a link and save the video in the quality you choose, or only its sound. Subtitles and one part of a video work too. For a playlist, Sidekick lists its videos so you tick only the ones you want (up to 500).", tip: "Press Set up once and Sidekick gets the free helpers it needs, about 107 MB. Only save videos that are yours or that you are allowed to download." },
-    imagecompress: { name: "Image Compressor", cat: "Files", desc: "Make many photos and pictures smaller at once. Choose Keep quality or Smaller file, save as JPEG, WebP or PNG, and resize if you like. Opens HEIC and HEIF photos too. A saved picture is never bigger than the original.", tip: "<b>Check the saving first</b> shows the new sizes without writing any file." },
-    videocompress: { name: "Video Compressor", cat: "Files", desc: "Make videos smaller and save them as MP4, with a quality slider and an optional smaller size. Add single files or a whole folder. Remove the sound or keep only a part.", tip: "It needs ffmpeg: press Get ffmpeg once. Keep quality keeps every frame exact, so that file often gets bigger." },
-    duplicates: { name: "Duplicate Files", cat: "Files", desc: "Find files with exactly the same content and choose which copy to keep. The other copies move to the Recycle Bin, and one copy always stays. Look at all files, or only pictures, videos or music.", tip: "Right-click a folder in Explorer → Find duplicate files with Sidekick." },
-    empty: { name: "Empty Folders", cat: "Files", desc: "Find folders with nothing inside and delete the ones you tick. Nothing is deleted until you confirm. It can find empty files too.", tip: "Right-click a folder in Explorer → Clean empty folders with Sidekick." },
+    soundboard: { name: "Soundboard", cat: "Media and documents", desc: "Play your own sounds with one click. Drop files on the board, rename them and stop the sound when you want. Play with the keys 1 to 9 too.", tip: "Add MP3, WAV, OGG, FLAC, M4A or AIFF files." },
+    youtube: { name: "YouTube Downloader", cat: "Media and documents", desc: "Paste a link and save the video in the quality you choose, or only its sound. Subtitles and one part of a video work too. For a playlist, Sidekick lists its videos so you tick only the ones you want (up to 500).", tip: "Press Set up once and Sidekick gets the free helpers it needs, about 107 MB. Only save videos that are yours or that you are allowed to download." },
+    imagecompress: { name: "Image Compressor", cat: "Media and documents", desc: "Make many photos and pictures smaller at once. Choose Keep quality or Smaller file, save as JPEG, WebP or PNG, and resize if you like. Opens HEIC and HEIF photos too. A saved picture is never bigger than the original.", tip: "<b>Check the saving first</b> shows the new sizes without writing any file." },
+    videocompress: { name: "Video Compressor", cat: "Media and documents", desc: "Make videos smaller and save them as MP4, with a quality slider and an optional smaller size. Add single files or a whole folder. Remove the sound or keep only a part.", tip: "It needs ffmpeg: press Get ffmpeg once. Keep quality keeps every frame exact, so that file often gets bigger." },
+    duplicates: { name: "Duplicate Files", cat: "Files and storage", desc: "Find files with exactly the same content and choose which copy to keep. The other copies move to the Recycle Bin, and one copy always stays. Look at all files, or only pictures, videos or music.", tip: "Right-click a folder in Explorer → Find duplicate files with Sidekick." },
+    empty: { name: "Empty Folders", cat: "Files and storage", desc: "Find folders with nothing inside and delete the ones you tick. Nothing is deleted until you confirm. It can find empty files too.", tip: "Right-click a folder in Explorer → Clean empty folders with Sidekick." },
     speedtest: { name: "Network Speed Test", cat: "Network", desc: "See how fast your internet is right now: download and upload, measured against Cloudflare’s test servers. It also shows ping and jitter, and keeps your earlier results.", tip: "Takes about ten seconds and uses up to 33 MB of data." },
     wifi: { name: "Wi-Fi", cat: "Network", desc: "Check your signal and connection details, and make a QR code that lets a phone join your network. It lists the networks near you too.", tip: "The code is made on this computer and never sent anywhere." },
     dns: { name: "DNS Switcher", cat: "Network", desc: "Choose who looks up website addresses for you: Cloudflare, Google, Quad9, OpenDNS, AdGuard, Control D, CleanBrowsing or automatic. Or type your own servers.", tip: "<b>DNS Benchmark</b> times each provider and can choose the fastest. Windows asks for administrator approval when you apply a change." },
     bandwidth: { name: "Bandwidth Limiter", cat: "Network", desc: "Limit how fast one app can upload, so a backup or sync program does not fill your connection.", tip: "Uploads only: Windows can limit what a program sends, not what it downloads. A limit stays until you remove it or restart Windows." },
-    performance: { name: "Performance", cat: "System", desc: "Live CPU, memory, network and GPU graphs for the last minute. The network graph shows download and upload as two lines. See the busiest apps and your free storage." },
-    systeminfo: { name: "System Info", cat: "System", desc: "Windows, processor, memory, graphics, network and battery details on one page, ready to copy when someone helps you. Save it as a file too.", tip: "The copied text includes your user name, computer name and addresses." },
-    power: { name: "Power Plans", cat: "System", desc: "Choose between speed and battery life by switching the Windows power plan. One more switch keeps the computer awake. Set screen and sleep times, or shut down later.", tip: "Many laptops only offer the Balanced plan." },
-    macropad: { name: "Macro Keyboard", cat: "Input", desc: "A floating pad of your own buttons. Each one types text, presses a shortcut or a single key, or does several of these in order. Save your keys to a file.", tip: "It stays above other windows. Click in your app first, then click a button." },
-    numpad: { name: "Virtual Numpad", cat: "Input", desc: "A floating number pad for keyboards without one, with Numbers, Phone and Small layouts. There are arrow keys too.", tip: "It types into the app you are using and stays above other windows." },
-    autoclicker: { name: "Auto Clicker", cat: "Input", desc: "Repeat left, right or middle clicks, single or double, at the speed you choose, with an optional limit. F6 starts and stops it while its page is open.", tip: "You get three seconds to move the mouse to the target. Esc always stops it, and it never clicks Sidekick itself." },
-    controller: { name: "Controller Tester", cat: "Tests", desc: "Try every button, trigger and stick on an Xbox-compatible controller, check the sticks for drift and test the vibration. A full check shows what is left to try.", tip: "Connect it with a cable or Bluetooth. It shows up by itself." },
-    latency: { name: "Keyboard Latency", cat: "Tests", desc: "Time a key press from the moment it reaches Sidekick until the picture is drawn, with average, fastest and slowest. It also shows how much the time varies.", tip: "The delay inside the keyboard, cable and screen comes on top. No app can see it." },
-    deadpixel: { name: "Dead Pixel Test", cat: "Tests", desc: "Fill the screen with ten solid colours, one after the other, to spot bad pixels. A small flashing square can wake up a stuck pixel.", tip: "Wipe the screen first. Dust looks just like a dead pixel." }
+    performance: { name: "Performance", cat: "This computer", desc: "Live CPU, memory, network and GPU graphs for the last minute. The network graph shows download and upload as two lines. See the busiest apps and your free storage." },
+    systeminfo: { name: "System Info", cat: "This computer", desc: "Windows, processor, memory, graphics, network and battery details on one page, ready to copy when someone helps you. Save it as a file too.", tip: "The copied text includes your user name, computer name and addresses." },
+    power: { name: "Power Plans", cat: "This computer", desc: "Choose between speed and battery life by switching the Windows power plan. One more switch keeps the computer awake. Set screen and sleep times, or shut down later.", tip: "Many laptops only offer the Balanced plan." },
+    macropad: { name: "Macro Keyboard", cat: "Automate", desc: "A floating pad of your own buttons. Each one types text, presses a shortcut or a single key, or does several of these in order. Save your keys to a file.", tip: "It stays above other windows. Click in your app first, then click a button." },
+    numpad: { name: "Virtual Numpad", cat: "Keyboard, mouse and tests", desc: "A floating number pad for keyboards without one, with Numbers, Phone and Small layouts. There are arrow keys too.", tip: "It types into the app you are using and stays above other windows." },
+    autoclicker: { name: "Auto Clicker", cat: "Automate", desc: "Repeat left, right or middle clicks, single or double, at the speed you choose, with an optional limit. F6 starts and stops it while its page is open.", tip: "You get three seconds to move the mouse to the target. Esc always stops it, and it never clicks Sidekick itself." },
+    controller: { name: "Controller Tester", cat: "Keyboard, mouse and tests", desc: "Try every button, trigger and stick on an Xbox-compatible controller, check the sticks for drift and test the vibration. A full check shows what is left to try.", tip: "Connect it with a cable or Bluetooth. It shows up by itself." },
+    latency: { name: "Keyboard Latency", cat: "Keyboard, mouse and tests", desc: "Time a key press from the moment it reaches Sidekick until the picture is drawn, with average, fastest and slowest. It also shows how much the time varies.", tip: "The delay inside the keyboard, cable and screen comes on top. No app can see it." },
+    deadpixel: { name: "Dead Pixel Test", cat: "Keyboard, mouse and tests", desc: "Fill the screen with ten solid colours, one after the other, to spot bad pixels. A small flashing square can wake up a stuck pixel.", tip: "Wipe the screen first. Dust looks just like a dead pixel." }
   };
   var toolBtns = Array.prototype.slice.call(document.querySelectorAll(".tool-btn"));
   var toolCat = document.getElementById("toolCat");

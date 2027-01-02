@@ -2,7 +2,7 @@
 
 **Keyboard mapper, voice toolkit and desktop utilities for Windows 10/11 and Ubuntu Linux — a native Python/PySide6 desktop app.**
 
-Version **3.3.0** — Sidekick can now run a whole routine with one click, type long texts from a short word, put your windows back in place, work with PDF files and turn speech into text on your own computer. Everything from earlier releases is included. Background tools are off by default until you turn them on from their tool pages.
+Version **3.5.1** — Every page is redesigned to be simple and quiet, Voice FX is rebuilt with voices that aim for a real pitch, the Tools page is sorted by what you want to do, and the new Drop Shelf holds files while you move between apps. Everything from earlier releases is included. Background tools are off by default until you turn them on from their tool pages.
 
 [**Download the latest installer**](https://github.com/amuejunankar/AmueKeyFlow/releases/latest) ·
 [Website](https://amuejunankar.github.io/AmueKeyFlow/) ·
@@ -22,7 +22,7 @@ import/export are all built in.
 
 ## Screens
 
-Eleven themes, each with its own colours, icon shape and corners:
+Eleven themes, each with its own colours and corners:
 
 ![The Dashboard in all eleven themes](assets/themes.png)
 
@@ -48,8 +48,8 @@ show sample data.
 
 - **Mapping editor** — record a physical combination or pick keys manually, then map to a key,
   a shortcut, a Windows action, typed text, or a multi-step macro.
-- **Voice FX** — real-time microphone presets (Child, Woman, Man, Elderly) built from pitch
-  shift plus formant-ish EQ, with monitoring, a virtual-cable guide and WAV recording.
+- **Voice FX** — twenty-five live voices for people, fun and places. They measure how high you speak, then move pitch
+  and throat size to a real target, with a try-out, monitoring, a virtual-cable guide and WAV recording.
 - **Key Tester** — a live 104-key diagram that lights up every held key with its virtual-key
   and scan code, plus a list of detected media, browser, OEM, IME and vendor keys that are
   outside a standard layout.
@@ -69,12 +69,14 @@ show sample data.
   line. Most come through winget. [Smooth](https://github.com/fursonek/smooth), a free taskbar and Start menu by
   another maker, is downloaded from its GitHub release and checked against its checksum. Windows only. Logos are from
   [Simple Icons](https://simpleicons.org) (CC0) and belong to their owners.
-- **Forty-one desktop tools** — in six groups (Everyday, Files, Network, System, Input, Tests) on one searchable Tools page. Pin up to four of them to the Dashboard.
+- **Forty-two desktop tools** — in seven groups (Everyday, Automate, Media and documents, Files and storage, This computer, Network, Keyboard, mouse and tests) on one searchable Tools page. Pin up to four of them to the Dashboard.
 - **Routines** — one click, a shortcut, a time or an app that opens starts up to twenty steps: open apps and websites,
   put windows in place, set the volume, start a timer or Focus Mode, and more.
 - **Speech on your computer** — Live Captions write down the sound of videos and calls, and Voice Typing writes what you
   say into any text field. **Set up** downloads [whisper.cpp](https://github.com/ggml-org/whisper.cpp) and a speech model
   once (about 65 MB, both MIT licence) and checks each file. No sound leaves the computer. Windows only.
+- **Drop Shelf** — drag files, pictures or text to the edge of the screen, change to another app or folder, and drag
+  them out again.
 - **Undo** — Ctrl+Z, or the button in the message, takes back the last change, reset or delete in Sidekick.
 - **YouTube Downloader** — paste a link and save the video (up to 4K) as MP4, or only its
   sound as MP3, M4A, Opus or WAV. Subtitles, whole playlists (pick the videos you want)
@@ -106,10 +108,10 @@ show sample data.
 - **Native Windows window** — a real title bar with working minimise, maximise and close,
   remembered window size, and a caption bar that follows the active theme.
 - **A Material You look** — every page and tool uses the same coloured cards, pill buttons,
-  round switches and shaped icons, with a navigation rail beside the workspace. Text is set
+  small switches and outlined icons, with a navigation rail beside the workspace. Text is set
   in Sidekick Sans, made from Google Sans Flex, with Material Symbols for icons.
   **Eleven themes** with live previews (Night, Daylight, Midnight, Nord, Sand, Carbon,
-  Ocean, Forest, Plum, Mint, Blush), each with its own colours, icon shape and corners, plus
+  Ocean, Forest, Plum, Mint, Blush), each with its own colours and corners, plus
   follow-Windows, six accent colours to mix in and a *Reduce motion* switch.
 - **Navigation built for speed** — a sidebar that collapses to an icon rail, a
   **Ctrl+K quick jump** across pages, tools, mappings and actions, and `Alt+1…9` page
@@ -155,21 +157,21 @@ show sample data.
 
 ### On Windows
 
-Download [Sidekick-3.3.0-Setup.exe](https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.3.0/Sidekick-3.3.0-Setup.exe) and run it. It needs no
+Download [Sidekick-3.5.1-Setup.exe](https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.1/Sidekick-3.5.1-Setup.exe) and run it. It needs no
 administrator rights. The installer is not code-signed yet, so Windows may say “unknown
 publisher”: choose **More info → Run anyway**.
 
 ### On Ubuntu / Linux
 
-Use [Sidekick-3.3.0-Ubuntu-amd64.deb](https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.3.0/Sidekick-3.3.0-Ubuntu-amd64.deb)
-(Ubuntu 24.04 or newer, about 94 MB) or the portable
-[Sidekick-3.3.0-Linux-x86_64.tar.gz](https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.3.0/Sidekick-3.3.0-Linux-x86_64.tar.gz)
+Use [Sidekick-3.5.1-Ubuntu-amd64.deb](https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.1/Sidekick-3.5.1-Ubuntu-amd64.deb)
+(Ubuntu 24.04 or newer, about 95 MB) or the portable
+[Sidekick-3.5.1-Linux-x86_64.tar.gz](https://github.com/amuejunankar/AmueKeyFlow/releases/download/v3.5.1/Sidekick-3.5.1-Linux-x86_64.tar.gz)
 (about 123 MB) from the
 [releases page](https://github.com/amuejunankar/AmueKeyFlow/releases).
 
 The `.deb` installs to `/opt/sidekick`, adds the `sidekick` command, a desktop
 entry and the app icon, and lists its system libraries as dependencies
-(`sudo apt install ./Sidekick-3.3.0-Ubuntu-amd64.deb`).
+(`sudo apt install ./Sidekick-3.5.1-Ubuntu-amd64.deb`).
 
 The app starts minimized only if you configured it to; otherwise the dashboard opens.
 **Settings → General** decides whether minimising and closing the window keep Sidekick in
@@ -253,17 +255,20 @@ name, output and trigger mode, so a mapping can be verified without leaving the 
 
 ## Voice FX
 
-Real-time microphone processing on its own page. Five presets — **Off, Child, Woman, Man,
-Elderly** — plus a pitch fine-tune (±12 semitones), a dry/wet mix and output volume.
-Press **Start listening** and the processed voice goes to the selected output; press
-**Record** for a WAV copy of exactly what the effect produces.
+Live microphone processing on its own page, with twenty-five voices in three groups:
 
-**What the presets actually do.** Each one is a pitch shift plus tone shaping (high/low
-pass, shelf and presence bands), with compression, light saturation or tremolo for
-character. That is how consumer voice changers work, and it is convincing on calls — but
-it is **not AI voice conversion**, so it still sounds like a processed version of you
-rather than a different speaker. Formant-accurate child/elderly voices would need an ML
-model, which this app does not include.
+- **People** — Clear, Woman, Girl, Child, Boy, Man, Deep man, Old man, Old woman.
+- **Fun** — Chipmunk, Helium, Giant, Monster, Robot, Alien, Ghost, Whisper, Auto-Tune.
+- **Places and devices** — Phone call, Walkie-talkie, Megaphone, Old radio, Big hall, Cave, Underwater.
+
+Press **Try it** to hear a few words in the chosen voice, **Start** to send the voice to the selected output, and
+**Record** for a WAV copy. Pitch, brightness, effect strength and volume can be fine-tuned, and **Quiet room** turns
+fans and keyboard noise down between words.
+
+**How it works.** Sidekick measures the pitch of your voice and learns how high you usually speak. A people voice has a
+real target, such as 205 Hz for Woman and 112 Hz for Man, so a low and a high speaker both land there. Pitch and throat
+size (the formants) are moved apart from each other, which keeps the words clear. It runs on the processor, needs no
+internet and is **not AI voice cloning**: it is still your way of speaking, and it does not copy a certain person.
 
 **Other apps (Discord, Zoom, games) need a virtual microphone.** Windows gives applications
 the audio of a *device*; a normal program cannot insert itself as one. Install
@@ -275,8 +280,7 @@ record WAV files.
 
 - **Nothing is captured until you press Start**, and the choice is remembered. Monitoring
   is off by default and warns about feedback when it would play through speakers.
-- **Latency** is about 43 ms from the effect window plus the device buffers (≈55 ms
-  measured here). The status line shows the live figure.
+- **Latency** is about 40 ms from the effect plus the device buffers. The status line shows the live figure.
 - **Recording** writes 48 kHz 16-bit mono WAVs to `%APPDATA%\AmueKeyFlow\recordings\`.
   While it runs the page shows a pulsing REC badge with elapsed time, file name and size,
   and the WAV header is updated continuously, so the file is playable before you stop.
@@ -293,7 +297,7 @@ record WAV files.
 
 ## Desktop tools
 
-The **Tools** page groups forty-one utilities behind one sidebar entry, with a search
+The **Tools** page groups forty-two utilities behind one sidebar entry, with a search
 box and one filter per group. Background tools stay off until you turn them on. Only the
 YouTube Downloader and the Video Compressor need helper programs, and Sidekick gets those
 when you press the button.
@@ -303,31 +307,57 @@ when you press the button.
 | Tool | What it does |
 |---|---|
 | App Launcher | A spotlight-style launcher with its own look. Its global switch (off by default) opens it with Alt+Space in any app: favourites, recent apps, tools, forms such as `12*8`, `timer 10` and web search. The Apps section hides the Start Menu items you never need, and the Shortcuts section gives any tool, action or app its own keys. The Look section changes the grid or list, size, place, colours and opacity. A click outside closes it. |
-| Screenshot & Record | Takes a region, the front window or the full screen; the region view can also copy one pixel's colour. Mark up the picture, pin it above other windows or save it. Record a region or the full screen as MP4 or GIF, with a countdown, quality, frames a second, your voice, computer sound and the pointer. The last captures appear as a small gallery. The global Print Screen shortcut is off by default, and so is **Take over Print Screen**. **Copy text from the screen** reads the words in a region on this computer. |
 | Clipboard Manager | Off by default; turn on **Remember what I copy**. Keeps the last 30 texts (saved on this computer) and the last 12 images (until you close Sidekick), with search. Copied passwords are saved too, so turn it off before you copy one. Pin clips to keep them, delete single ones, open links and save pictures. Copies the text in a picture, or makes a QR code of a clip. |
-| Routines | Runs up to twenty steps with one click: open or close apps, open a website or file, put windows in place, set volume, brightness or theme, start a timer or Focus Mode, or switch a background tool. Starts with a click, a shortcut, at a time on the days you choose, when Sidekick starts or when an app opens. |
-| Find My Mouse | Off by default. Shake the mouse or press Ctrl+Alt+M in any app to dim the screen and light up the pointer. Shake sensitivity (Low, Medium, High), style, duration and dimming are adjustable. Size and ring colour too. |
-| Live Captions | Shows speech from videos and calls as text above other windows, and can turn other languages into English. Press **Set up** once (about 65 MB); after that it works without internet. Windows only. |
-| Floating Timer | A countdown with presets from 1 to 45 minutes or your own length, plus a small window that stays above other windows. Click it to pause. Also a stopwatch with laps, a work-and-breaks timer and an alarm sound. |
+| Screenshot & Record | Takes a region, the front window or the full screen; the region view can also copy one pixel's colour. Mark up the picture, pin it above other windows or save it. Record a region or the full screen as MP4 or GIF, with a countdown, quality, frames a second, your voice, computer sound and the pointer. The last captures appear as a small gallery. The global Print Screen shortcut is off by default, and so is **Take over Print Screen**. **Copy text from the screen** reads the words in a region on this computer. |
+| Drop Shelf | A thin bar at the edge of the screen (off by default). Drag files, a picture or text to it, go to another app or folder and drag them out again, one by one or with **Drag all**. Files are copied, never moved. |
 | Floating Pill | A small bar above other windows with the song that plays, a timer, volume and a bell. It can also show volume changes, apps that start to use the camera or microphone, new screenshots, finished downloads and Windows notifications (the last two are off by default). A login code in a notification is copied with one click. Its home panel has pages for today, music with lyrics, files at hand, alerts and controls. |
 | Planner | To-dos, a month calendar and events typed in plain words, such as `Dentist tomorrow 15:30`. Reads `.ics` calendars from a link or file, and can show the weather and a GitHub user's public activity. Reminds you ten minutes before an event. |
+| Floating Timer | A countdown with presets from 1 to 45 minutes or your own length, plus a small window that stays above other windows. Click it to pause. Also a stopwatch with laps, a work-and-breaks timer and an alarm sound. |
 | Focus Mode | Closes the apps you choose for 15 minutes to 2 hours, and closes them again if they reopen. You can add any `.exe`, or use it as a timer only. Stop it at any time. It asks apps to close first, can add five minutes, and shows your focus time for today and the last 7 days. |
+| Live Captions | Shows speech from videos and calls as text above other windows, and can turn other languages into English. Press **Set up** once (about 65 MB); after that it works without internet. Windows only. |
+
+**Automate**
+
+| Tool | What it does |
+|---|---|
+| Routines | Runs up to twenty steps with one click: open or close apps, open a website or file, put windows in place, set volume, brightness or theme, start a timer or Focus Mode, or switch a background tool. Starts with a click, a shortcut, at a time on the days you choose, when Sidekick starts or when an app opens. |
+| Text Shortcuts | Type a short word such as `;mail` in any app and it becomes a whole text, with the date, the copied text or the cursor filled in. Off by default. Windows only. |
+| Window Layouts | Saves where your windows are and puts them back with one click or a shortcut. Can open missing apps. Windows only. |
+| Window Switcher | Live pictures of your open windows with search. Off by default; its switch takes the place of Alt+Tab while Sidekick runs. Windows only. |
+| Macro Keyboard | A floating pad of your own buttons. A button can type text, press a shortcut or press a single key, or do several of these in order. It can also wait or open something between steps, and save your keys to a file. |
+| Auto Clicker | Repeats left, right or middle clicks, single or double, with an optional click limit. It starts after a three-second countdown, stops with Esc (or any key), and never clicks Sidekick itself. It can vary the time, click a fixed spot, and start or stop with F6 while its page is open. |
+
+**Media and documents**
+
+| Tool | What it does |
+|---|---|
+| YouTube Downloader | Saves a video as MP4 in the quality you choose, or only its sound. Subtitles, whole playlists (up to 500 videos, and you tick the ones you want) and one part of a video work too. Downloads wait in a list with progress, **Cancel** and **Try again**. Press **Set up** once to get its helpers, and **Update downloader** if YouTube changes something. Only save videos that are yours or that you are allowed to download. |
+| Word & PDF Converter | Turns Word files into PDF and PDF files into Word, many at once, on your computer. **Word to PDF**: join files into one PDF, choose pages, add a password, a smaller file, bookmarks from headings. It uses Microsoft Word or LibreOffice when installed (also for `.doc`, `.rtf` and `.odt`); otherwise Sidekick converts `.docx` itself. **PDF to Word**: *Easy to edit* rebuilds text, lists, ruled tables, links and pictures; *Same look* stores pages as pictures. Choose pages, type a password, remove repeated headers and footers. Scanned pages stay pictures, as there is no text recognition. Originals are never replaced. |
+| PDF Tools | Joins PDFs and pictures, splits a PDF, removes or turns pages, makes a PDF smaller, and adds or removes a password. You always get a new file. |
+| Image Compressor | Makes many images smaller at once: *Keep quality* or *Smaller file*, save as Automatic, JPEG, WebP or PNG, optional resize, and **Check the saving first**. A result is never bigger than the original: when a setting would grow the file, Sidekick keeps the best smaller copy or the original. New files get `_compressed` in their name unless **Replace the originals** is on. Opens HEIC and HEIF too, and is in the Explorer right-click menu. You can keep the photo details and choose another output folder. |
+| Video Compressor | Makes videos smaller and saves them as MP4 (H.264), with a quality slider and an optional smaller size. *Keep quality* keeps every frame exact, so that file often gets bigger. Can remove the sound, keep only a part and save to another folder. Needs ffmpeg: press **Get ffmpeg** once. |
 | Soundboard | Plays your own MP3, WAV, OGG, FLAC, M4A or AIFF files from a board of buttons or the keys 1 to 9, with a volume slider. Drop files in, rename them, and stop the sound with one click. |
 
-**Files**
+**Files and storage**
 
 | Tool | What it does |
 |---|---|
 | Storage Analyzer | Shows what fills a drive or folder: a map of blocks sized by file, a folder tree with shares, the largest files and the file types. Delete moves files to the **Recycle Bin** after you confirm; Windows folders are protected. |
-| Word & PDF Converter | Turns Word files into PDF and PDF files into Word, many at once, on your computer. **Word to PDF**: join files into one PDF, choose pages, add a password, a smaller file, bookmarks from headings. It uses Microsoft Word or LibreOffice when installed (also for `.doc`, `.rtf` and `.odt`); otherwise Sidekick converts `.docx` itself. **PDF to Word**: *Easy to edit* rebuilds text, lists, ruled tables, links and pictures; *Same look* stores pages as pictures. Choose pages, type a password, remove repeated headers and footers. Scanned pages stay pictures, as there is no text recognition. Originals are never replaced. |
-| PDF Tools | Joins PDFs and pictures, splits a PDF, removes or turns pages, makes a PDF smaller, and adds or removes a password. You always get a new file. |
-| YouTube Downloader | Saves a video as MP4 in the quality you choose, or only its sound. Subtitles, whole playlists (up to 500 videos, and you tick the ones you want) and one part of a video work too. Downloads wait in a list with progress, **Cancel** and **Try again**. Press **Set up** once to get its helpers, and **Update downloader** if YouTube changes something. Only save videos that are yours or that you are allowed to download. |
-| Image Compressor | Makes many images smaller at once: *Keep quality* or *Smaller file*, save as Automatic, JPEG, WebP or PNG, optional resize, and **Check the saving first**. A result is never bigger than the original: when a setting would grow the file, Sidekick keeps the best smaller copy or the original. New files get `_compressed` in their name unless **Replace the originals** is on. Opens HEIC and HEIF too, and is in the Explorer right-click menu. You can keep the photo details and choose another output folder. |
-| Video Compressor | Makes videos smaller and saves them as MP4 (H.264), with a quality slider and an optional smaller size. *Keep quality* keeps every frame exact, so that file often gets bigger. Can remove the sound, keep only a part and save to another folder. Needs ffmpeg: press **Get ffmpeg** once. |
-| Bulk Rename | New names for many files at once: find and replace, a pattern with numbers such as `Holiday {n}`, and big or small letters. You see every new name first, and can undo it. |
-| Folder Sorter | Moves files into sub-folders by their ending, such as pictures or documents. Press **Sort now**, or switch on **Keep it sorted** (off by default). Nothing is deleted, and you can undo it. |
 | Duplicate Files | Finds files with exactly the same content. You choose which copy to keep; the ticked copies move to the **Recycle Bin**, and one copy always stays. Also in the Explorer right-click menu. Can look only at pictures, videos, music, documents or archives. |
 | Empty Folders | Lists folders with nothing inside and deletes the ticked ones after you confirm. A folder that got a file since the scan is left alone. Also in the Explorer right-click menu. Can also find empty files; those go to the Recycle Bin. |
+| Bulk Rename | New names for many files at once: find and replace, a pattern with numbers such as `Holiday {n}`, and big or small letters. You see every new name first, and can undo it. |
+| Folder Sorter | Moves files into sub-folders by their ending, such as pictures or documents. Press **Sort now**, or switch on **Keep it sorted** (off by default). Nothing is deleted, and you can undo it. |
+
+**This computer**
+
+| Tool | What it does |
+|---|---|
+| Quick Controls | Volume for the computer and for each app, screen brightness, Wi-Fi, Bluetooth, hotspot, night light, dark mode, microphone, second screen and virtual desktops. Battery saver and VPN open Windows Settings. Windows only. |
+| Performance | Live CPU, memory, network (download and upload) and GPU graphs for the last minute. On Linux, CPU, memory and network come from `/proc`; the GPU graph is Windows-only. Also shows the busiest apps, with a way to close one, and free storage. |
+| System Info | Windows, hardware, memory, network and battery details on one page, with **Copy all**. The copy includes your user name, computer name and addresses. Also shows storage, uptime and the maker of the computer, and saves it all as a file. |
+| Startup Apps | Lists the apps that start with the computer and the memory they use, and switches them on or off. Apps for every user need Windows Settings. |
+| Power Plans | Switches the Windows power plan, and has the switch that keeps the computer awake. Also sets screen and sleep times, and can sleep, shut down, restart or lock later. |
+| Screen Time | How long each app was in front of you, per day. Off by default; kept for 60 days on this computer. |
 
 **Network**
 
@@ -338,33 +368,13 @@ when you press the button.
 | DNS Switcher | Switches an adapter to automatic, Cloudflare, Google, Quad9, OpenDNS, AdGuard, Control D or CleanBrowsing. **DNS Benchmark** times each one several times, next to the DNS you use now, and can choose the fastest. You can type your own servers and clear remembered addresses. |
 | Bandwidth Limiter | Limits how fast **one app can upload**. Windows can only limit what a program sends, so **downloads are not limited**. A limit stays until you remove it or restart Windows. Choose the app from those that are running. |
 
-**System**
+**Keyboard, mouse and tests**
 
 | Tool | What it does |
 |---|---|
-| Performance | Live CPU, memory, network (download and upload) and GPU graphs for the last minute. On Linux, CPU, memory and network come from `/proc`; the GPU graph is Windows-only. Also shows the busiest apps, with a way to close one, and free storage. |
-| System Info | Windows, hardware, memory, network and battery details on one page, with **Copy all**. The copy includes your user name, computer name and addresses. Also shows storage, uptime and the maker of the computer, and saves it all as a file. |
-| Power Plans | Switches the Windows power plan, and has the switch that keeps the computer awake. Also sets screen and sleep times, and can sleep, shut down, restart or lock later. |
-| Quick Controls | Volume for the computer and for each app, screen brightness, Wi-Fi, Bluetooth, hotspot, night light, dark mode, microphone, second screen and virtual desktops. Battery saver and VPN open Windows Settings. Windows only. |
-| Window Layouts | Saves where your windows are and puts them back with one click or a shortcut. Can open missing apps. Windows only. |
-| Window Switcher | Live pictures of your open windows with search. Off by default; its switch takes the place of Alt+Tab while Sidekick runs. Windows only. |
-| Startup Apps | Lists the apps that start with the computer and the memory they use, and switches them on or off. Apps for every user need Windows Settings. |
-| Screen Time | How long each app was in front of you, per day. Off by default; kept for 60 days on this computer. |
-
-**Input**
-
-| Tool | What it does |
-|---|---|
-| Text Shortcuts | Type a short word such as `;mail` in any app and it becomes a whole text, with the date, the copied text or the cursor filled in. Off by default. Windows only. |
 | Voice Typing | Speak, and the words are written into the text field you are in. Uses the same **Set up** as Live Captions and works without internet. Windows only. |
-| Macro Keyboard | A floating pad of your own buttons. A button can type text, press a shortcut or press a single key, or do several of these in order. It can also wait or open something between steps, and save your keys to a file. |
+| Find My Mouse | Off by default. Shake the mouse or press Ctrl+Alt+M in any app to dim the screen and light up the pointer. Shake sensitivity (Low, Medium, High), style, duration and dimming are adjustable. Size and ring colour too. |
 | Virtual Numpad | A floating number pad with Numbers, Phone and Small layouts. It types into the app you are using. An Arrows layout and three key sizes are included. |
-| Auto Clicker | Repeats left, right or middle clicks, single or double, with an optional click limit. It starts after a three-second countdown, stops with Esc (or any key), and never clicks Sidekick itself. It can vary the time, click a fixed spot, and start or stop with F6 while its page is open. |
-
-**Tests**
-
-| Tool | What it does |
-|---|---|
 | Controller Tester | Shows the buttons, triggers and sticks of an Xbox-compatible controller, checks for stick drift and tests vibration. A full check shows what you have not tried yet. |
 | Keyboard Latency | Times a key press from the moment it reaches Sidekick until the picture is drawn, with average, fastest and slowest. The delay in the keyboard, cable and screen is not included. Also shows the typical time and how much it varies, and copies the results. |
 | Dead Pixel Test | Fills the screen with ten solid colours, one after the other, to spot bad pixels. Colours can change by themselves, and a small flashing square can wake up a stuck pixel. |
@@ -663,7 +673,7 @@ migrations without losing data.
 ## Ubuntu / Linux notes
 
 Sidekick builds and starts on Ubuntu 24.04 and newer (X11 and Wayland desktops with
-Qt 6 support). Linux packages are built from the same source as 3.3.0. What works and what does not:
+Qt 6 support). Linux packages are built from the same source as 3.5.1. What works and what does not:
 
 **Expected to work on Ubuntu**
 
@@ -690,7 +700,7 @@ Qt 6 support). Linux packages are built from the same source as 3.3.0. What work
   the Focus Mode app blocking and the Controller Tester need Windows commands or registry
   values; their pages show a message instead of changing anything.
 
-The 3.3.0 packages were built on Ubuntu 24.04, where all tests passed and the packaged app opened
+The 3.5.1 packages were built on Ubuntu 24.04, where all tests passed and the packaged app opened
 every page and tool on a virtual display. It was not used on a full Ubuntu desktop with a tray, so
 please report problems on the releases page.
 
